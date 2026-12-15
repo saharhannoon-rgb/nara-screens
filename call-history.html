@@ -121,7 +121,7 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 
 <section aria-label="Call list" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px">
-<div style="display: flex; align-items: baseline; gap: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Call history</h2><span style="font-size: 14px; color: #475569">Showing 10 of 64</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Call history</h2><span style="font-size: 14px; color: #475569">2,317 calls</span></div>
 <div style="display: flex; align-items: center; gap: 8px">
 <button style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Customize columns</button>
 <div role="group" aria-label="View" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px; background: #EEF2F6">
@@ -130,79 +130,165 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 </div>
 </div>
 </div>
-<div style="overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; min-width: 1240px">
+<style>
+.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:separate;border-spacing:0;min-width:1500px}
+.tw th,.tw td{background:#FFFFFF}
+.tw th{background:#F8FAFC}
+.st{position:sticky;z-index:1}
+.st1{left:0;width:160px;min-width:160px;max-width:160px;padding-left:16px!important}
+.st2{left:186px;width:120px;min-width:120px;max-width:120px}
+.st3{left:326px;width:110px;min-width:110px;max-width:110px;box-shadow:inset -1px 0 0 #E2E8F0}
+.tw tr.flag .st1{box-shadow:inset 3px 0 0 #DC2626}
+.tw tbody tr:hover td{background:#F8FBFD}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ag{display:flex;align-items:center;gap:10px}.ag b{white-space:nowrap}
+.av{width:32px;height:32px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.num{font-variant-numeric:tabular-nums;color:#334155;white-space:nowrap}
+.tm{display:flex;flex-direction:column;gap:2px;align-items:flex-start;white-space:nowrap}.tm span{font-size:12px;color:#64748B}
+.sc{display:flex;align-items:center;gap:8px}.sc b{width:36px}
+.bar{width:56px;height:6px;border-radius:999px;background:#E2E8F0;overflow:hidden;display:block}.bar i{display:block;height:100%;border-radius:999px}
+.obj{min-width:200px;max-width:240px;line-height:20px;color:#334155}
+.ai button{width:36px;height:36px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0B6E99;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ai button:hover{background:#E6F2F8}
+.pg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #E2E8F0}
+.pg label{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}
+.pg select{width:76px;height:36px}
+.pg .nav{display:flex;align-items:center;gap:6px}
+.pg .nav button{height:36px;min-width:36px;padding:0 12px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.pg .nav button.on{background:#0B6E99;border-color:#0B6E99;color:#FFFFFF;font-weight:600}
+.pg .nav button[aria-disabled=true]{color:#94A3B8;cursor:default}
+.pg .gap{color:#64748B;padding:0 4px}
+</style>
+<div class="tw">
+<table>
 <thead><tr>
-<th style="padding-left: 16px">Agent</th><th>Client ID</th><th>Time <span aria-hidden="true">↓</span></th><th>Call type</th><th>Score</th><th>Tips used</th><th>Client sentiment</th><th>Interaction quality</th><th>Primary objection</th><th>Effective</th><th style="padding-right: 16px">Risk</th>
+<th class="st st1">Agent</th><th class="st st2">Client ID</th><th class="st st3">Time <span aria-hidden="true">↓</span></th><th>Call type</th><th>Score</th><th>Client sentiment</th><th>Interaction quality</th><th>Primary objection</th><th>Effective</th><th>Risk profile</th><th>Close probability</th><th><span style="position:absolute;left:-9999px">AI insights</span>AI</th>
 </tr></thead>
 <tbody>
-
 <tr>
-<td style="padding-left: 16px; box-shadow: inset 3px 0 0 #DC2626">
-<div style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #E6F2F8; color: #0B4F6E; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0">SA</span><span style="font-weight: 600; white-space: nowrap">Samar Al</span></div>
-</td>
-<td style="font-variant-numeric: tabular-nums; color: #334155">9665•••01449</td>
-<td style="white-space: nowrap"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">12:10 PM</span><span style="font-size: 12px; color: #64748B">Dec 15 · 1:30</span><span style="align-self: flex-start; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 600">Ready</span></div></td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Sales</span></td>
-<td><div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; width: 34px">19%</span><span style="width: 56px; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; display: block"><span style="display: block; height: 100%; width: 19%; background: #DC2626; border-radius: 999px"></span></span></div></td>
-<td>14%</td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">Negative</span></td>
-<td>60%</td>
-<td style="max-width: 220px; line-height: 20px; color: #334155">Lack of interest / registration error</td>
-<td style="color: #B91C1C; font-weight: 600">No</td>
-<td style="padding-right: 16px"><span style="padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Flagged</span></td>
+<td class="st st1"><div class="ag"><span class="av">RK</span><b>Reham Kh</b></div></td>
+<td class="st st2 num">961•••70056</td>
+<td class="st st3"><div class="tm"><b>1:08 PM</b><span>Dec 15 · 1:02</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>42%</b><span class="bar"><i style="width:42%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Positive</span></td>
+<td>80%</td>
+<td class="obj">Accidental registration / no interest</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
+<td style="color:#B91C1C;font-weight:600">5%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Reham Kh's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
 </tr>
-
-<tr>
-<td style="padding-left: 16px; box-shadow: inset 3px 0 0 #DC2626">
-<div style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #E6F2F8; color: #0B4F6E; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0">SA</span><span style="font-weight: 600; white-space: nowrap">Salsabil Al…</span></div>
-</td>
-<td style="font-variant-numeric: tabular-nums; color: #334155">9665•••99671</td>
-<td style="white-space: nowrap"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">12:07 PM</span><span style="font-size: 12px; color: #64748B">Dec 15 · 1:10</span><span style="align-self: flex-start; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 600">Ready</span></div></td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Sales</span></td>
-<td><div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; width: 34px">3%</span><span style="width: 56px; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; display: block"><span style="display: block; height: 100%; width: 3%; background: #DC2626; border-radius: 999px"></span></span></div></td>
-<td>0%</td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">Negative</span></td>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">AA</span><b>Adliyeh Ai</b></div></td>
+<td class="st st2 num">9665•••90788</td>
+<td class="st st3"><div class="tm"><b>12:45 PM</b><span>Dec 15 · 1:30</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>25%</b><span class="bar"><i style="width:25%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span></td>
 <td>70%</td>
-<td style="max-width: 220px; line-height: 20px; color: #334155">Lack of interest / identity mismatch</td>
-<td style="color: #B91C1C; font-weight: 600">No</td>
-<td style="padding-right: 16px"><span style="padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Flagged</span></td>
+<td class="obj">Busy at work / not interested now</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
+<td style="color:#B91C1C;font-weight:600">0%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Adliyeh Ai's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
 </tr>
-
-<tr>
-<td style="padding-left: 16px; box-shadow: inset 3px 0 0 #DC2626">
-<div style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #E6F2F8; color: #0B4F6E; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0">FT</span><span style="font-weight: 600; white-space: nowrap">Fatima Ta</span></div>
-</td>
-<td style="font-variant-numeric: tabular-nums; color: #334155">9665•••73765</td>
-<td style="white-space: nowrap"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">12:06 PM</span><span style="font-size: 12px; color: #64748B">Dec 15 · 3:17</span><span style="align-self: flex-start; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 600">Ready</span></div></td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Sales</span></td>
-<td><div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; width: 34px">19%</span><span style="width: 56px; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; display: block"><span style="display: block; height: 100%; width: 19%; background: #DC2626; border-radius: 999px"></span></span></div></td>
-<td>15%</td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #F1F5F9; color: #334155; font-size: 12px; font-weight: 600">Neutral</span></td>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">AA</span><b>Ablaa Ali</b></div></td>
+<td class="st st2 num">9665•••95846</td>
+<td class="st st3"><div class="tm"><b>12:44 PM</b><span>Dec 15 · 3:27</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>44%</b><span class="bar"><i style="width:44%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span></td>
+<td>85%</td>
+<td class="obj">Customer busy / current meeting</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
+<td style="color:#B91C1C;font-weight:600">10%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Ablaa Ali's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+</tr>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">KM</span><b>Khadhir Mo</b></div></td>
+<td class="st st2 num">9665•••98408</td>
+<td class="st st3"><div class="tm"><b>12:43 PM</b><span>Dec 15 · 8:16</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>36%</b><span class="bar"><i style="width:36%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span></td>
 <td>70%</td>
-<td style="max-width: 220px; line-height: 20px; color: #334155">Accidental registration and lack of interest</td>
-<td style="color: #B91C1C; font-weight: 600">No</td>
-<td style="padding-right: 16px"><span style="padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Flagged</span></td>
+<td class="obj">Fear of fraud and manipulation</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
+<td style="color:#B91C1C;font-weight:600">5%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Khadhir Mo's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
 </tr>
-
-<tr>
-<td style="padding-left: 16px; box-shadow: inset 3px 0 0 #DC2626">
-<div style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #E6F2F8; color: #0B4F6E; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0">AK</span><span style="font-weight: 600; white-space: nowrap">Anwar Kh</span></div>
-</td>
-<td style="font-variant-numeric: tabular-nums; color: #334155">9665•••26619</td>
-<td style="white-space: nowrap"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">12:06 PM</span><span style="font-size: 12px; color: #64748B">Dec 15 · 1:15</span><span style="align-self: flex-start; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 600">Ready</span></div></td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600">Sales</span></td>
-<td><div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; width: 34px">14%</span><span style="width: 56px; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; display: block"><span style="display: block; height: 100%; width: 14%; background: #DC2626; border-radius: 999px"></span></span></div></td>
-<td>14%</td>
-<td><span style="padding: 3px 10px; border-radius: 999px; background: #FEE2E2; color: #991B1B; font-size: 12px; font-weight: 600">Negative</span></td>
-<td>60%</td>
-<td style="max-width: 220px; line-height: 20px; color: #334155">Lack of investment interest and cancellation request</td>
-<td style="color: #B91C1C; font-weight: 600">No</td>
-<td style="padding-right: 16px"><span style="padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Flagged</span></td>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">FT</span><b>Fatima Ta</b></div></td>
+<td class="st st2 num">9665•••88855</td>
+<td class="st st3"><div class="tm"><b>12:39 PM</b><span>Dec 15 · 6:56</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>58%</b><span class="bar"><i style="width:58%;background:#D97706"></i></span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Positive</span></td>
+<td>85%</td>
+<td class="obj">Lack of liquidity / funds</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
+<td style="color:#B45309;font-weight:600">65%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Fatima Ta's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
 </tr>
-
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">RK</span><b>Reham Kh</b></div></td>
+<td class="st st2 num">9665•••79534</td>
+<td class="st st3"><div class="tm"><b>12:35 PM</b><span>Dec 15 · 1:54</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>64%</b><span class="bar"><i style="width:64%;background:#D97706"></i></span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Positive</span></td>
+<td>85%</td>
+<td class="obj">Work schedule and inability to focus</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
+<td style="color:#B45309;font-weight:600">65%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Reham Kh's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+</tr>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">FT</span><b>Fatima Ta</b></div></td>
+<td class="st st2 num">9665•••97377</td>
+<td class="st st3"><div class="tm"><b>12:26 PM</b><span>Dec 15 · 1:28</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>0%</b><span class="bar"><i style="width:0%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span></td>
+<td>50%</td>
+<td class="obj">None detected</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
+<td style="color:#B91C1C;font-weight:600">0%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Fatima Ta's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+</tr>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">AA</span><b>Adliyeh Ai</b></div></td>
+<td class="st st2 num">961•••95932</td>
+<td class="st st3"><div class="tm"><b>12:26 PM</b><span>Dec 15 · 6:11</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>22%</b><span class="bar"><i style="width:22%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span></td>
+<td>70%</td>
+<td class="obj">Financial ineligibility (no bank account)</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
+<td style="color:#B91C1C;font-weight:600">5%</td>
+<td class="ai"><button type="button" aria-label="AI insights for Adliyeh Ai's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+</tr>
 </tbody>
 </table>
+</div>
+<div class="pg">
+<label>Rows per page <select aria-label="Rows per page"><option selected>10</option><option>25</option><option>50</option><option>100</option></select></label>
+<span style="font-size:14px;color:#475569">1–10 of 2,317 calls</span>
+<nav class="nav" aria-label="Pagination">
+<button type="button" aria-disabled="true" aria-label="Previous page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Prev</button>
+<button type="button" class="on" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><span class="gap">…</span><button type="button">232</button>
+<button type="button" aria-label="Next page">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
 </div>
 </section>
 
