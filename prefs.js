@@ -81,6 +81,9 @@
     'Search…': 'بحث…', 'Search agent, client or keyword…': 'ابحث عن موظف أو عميل أو كلمة…', 'Ask about calls, agents, scores or trends…': 'اسأل عن المكالمات أو الموظفين أو التقييمات أو الاتجاهات…',
     'Messages are closed for this call': 'الرسائل مغلقة لهذه المكالمة', 'you@company.com': 'you@company.com',
     'Collapse menu': 'طي القائمة', 'Expand menu': 'توسيع القائمة', 'Switch role': 'تبديل الدور', 'Table view': 'عرض الجدول', 'Card view': 'عرض البطاقات',
+    'Silent monitoring': 'مراقبة صامتة', 'Hear the call without being heard': 'استمع للمكالمة دون أن يسمعك أحد', 'Join conference': 'الانضمام للمكالمة',
+    'Agent and customer can hear you': 'يسمعك الموظف والعميل', 'End call': 'إنهاء المكالمة', 'Ends the call for the agent and customer': 'ينهي المكالمة للموظف والعميل',
+    'End this call?': 'إنهاء هذه المكالمة؟', 'Cancel': 'إلغاء', 'In conference': 'في المكالمة', 'Notifications': 'الإشعارات',
     'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];

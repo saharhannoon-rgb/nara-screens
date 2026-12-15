@@ -86,6 +86,22 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14px;color:#475569}
 .empty{grid-column:1/-1;padding:48px 16px;text-align:center;color:#475569;background:#FFFFFF;border:1px dashed #CBD5E1;border-radius:16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.menu{position:fixed;z-index:50;width:290px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.14);padding:6px}
+.menu button{display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 12px;border:none;background:none;border-radius:10px;text-align:start;color:#0F172A}
+.menu button:hover,.menu button:focus-visible{background:#F1F5F9;outline:none}
+.menu button b{display:block;font-size:14px;font-weight:600}
+.menu button small{display:block;font-size:13px;color:#64748B;margin-top:2px}
+.menu button svg{flex:none;margin-top:2px;color:#475569}
+.menu button.danger b,.menu button.danger svg{color:#B91C1C}
+.menu button.danger:hover{background:#FEF2F2}
+.menu hr{border:0;border-top:1px solid #EEF2F6;margin:4px 6px}
+.pill.mode{background:#E6F2F8;color:#0B4F6E;font-size:11px;vertical-align:middle;margin-left:4px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.4);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal>div{width:min(420px,100%);background:#FFFFFF;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(15,23,42,.2)}
+.modal h2{margin:0 0 8px;font-size:18px}.modal p{margin:0 0 18px;font-size:14px;line-height:1.55;color:#475569}
+.modal .row{display:flex;justify-content:flex-end;gap:8px}
+.btn.red{background:#DC2626;border-color:#DC2626;color:#FFFFFF;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0F172A;color:#FFFFFF;padding:10px 16px;border-radius:10px;font-size:14px}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -143,6 +159,16 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
 </div>
 </div>
 </div>
+<div class="menu" id="menu" role="menu" hidden>
+<button type="button" role="menuitem" data-act="silent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span><b>Silent monitoring</b><small>Hear the call without being heard</small></span></button>
+<button type="button" role="menuitem" data-act="conf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.6-1.6-4.7-4-5.6"/></svg><span><b>Join conference</b><small>Agent and customer can hear you</small></span></button>
+<hr>
+<button type="button" role="menuitem" data-act="end" class="danger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.9 9.8"/><path d="M22 2L2 22"/></svg><span><b>End call</b><small>Ends the call for the agent and customer</small></span></button>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT" hidden><div>
+<h2 id="mT">End this call?</h2><p id="mP"></p>
+<div class="row"><button class="btn" type="button" id="mNo">Cancel</button><button class="btn red" type="button" id="mYes">End call</button></div>
+</div></div>
 <script src="sidebar.js"></script>
 <script>
 {
@@ -165,6 +191,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
   let tab = 'all', view = 'cards';
   try { view = localStorage.getItem('liveView') || 'cards'; } catch (e) {}
   const listening = new Set();
+  const mode = {};
   const q = document.getElementById('q'), team = document.getElementById('team');
 
   const shown = () => C.filter(c => (tab === 'all' || (tab === 'att' && c.level !== 'normal') || (tab === 'comp' && c.comp))
@@ -172,13 +199,13 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
     && (!q.value.trim() || (c.name + ' ' + c.cid + ' ' + c.alert + ' ' + c.team).toLowerCase().includes(q.value.trim().toLowerCase())));
 
   const card = c => '<article class="lc ' + c.level + '" data-id="' + c.cid + '">' +
-    '<header><span class="av">' + c.ini + '</span><div><b>' + c.name + '</b><small>' + c.team + ' · Ext ' + c.ext + '</small><small class="mono">' + c.cid + ' · ' + c.pbx + '</small></div><span class="sev ' + c.level + '">' + LV[c.level] + '</span></header>' +
+    '<header><span class="av">' + c.ini + '</span><div><b>' + c.name + (mode[c.cid] ? ' <span class="pill mode">' + (mode[c.cid] === 'silent' ? 'Silent monitoring' : 'In conference') + '</span>' : '') + '</b><small>' + c.team + ' · Ext ' + c.ext + '</small><small class="mono">' + c.cid + ' · ' + c.pbx + '</small></div><span class="sev ' + c.level + '">' + LV[c.level] + '</span></header>' +
     '<div class="clock"><div><b class="t" data-cid="' + c.cid + '">' + fmt(c.dur) + '</b><small>Since ' + c.since + ' · ' + c.type + '</small></div>' + wave + '</div>' +
     '<div class="alert ' + c.level + '">' + icon(c.level) + '<span>' + (c.alert ? '<b>' + LV[c.level] + ' alert</b>' + c.alert : 'NaraFX is listening for the next meaningful signal.') + '</span></div>' +
     '<div class="meters"><span class="meter">' + ring(c.score) + 'Score</span><span class="meter">' + ring(c.q) + 'Interaction quality</span></div>' +
     '<div class="acts"><button class="btn lis" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button>' +
     '<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>Voice whisper</button>' +
-    '<button class="btn" type="button">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></article>';
+    '<button class="btn" type="button" data-menu="' + c.cid + '" aria-haspopup="menu" aria-expanded="false">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></article>';
 
   const row = c => '<tr class="' + c.level + '"><td style="padding-left:16px"><div class="ag"><span class="av">' + c.ini + '</span><div><b>' + c.name + '</b><div style="font-size:12px;color:#64748B">' + c.team + ' · Ext ' + c.ext + '</div></div></div></td>' +
     '<td class="mono" style="font-size:13px">' + c.cid + '</td>' +
@@ -188,7 +215,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
     '<td>' + (c.score == null ? '<span class="proc">Processing…</span>' : ring(c.score)) + '</td>' +
     '<td><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span></td>' +
     '<td>' + (c.q == null ? '<span class="proc">Processing…</span>' : '<span class="qbar"><b>' + c.q + '</b><i><em style="width:' + c.q + '%"></em></i></span>') + '</td>' +
-    '<td><button class="btn" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '" style="height:36px">' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button></td></tr>';
+    '<td><div style="display:flex;gap:6px"><button class="btn" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '" style="height:36px">' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button><button class="btn" type="button" data-menu="' + c.cid + '" aria-haspopup="menu" aria-expanded="false" aria-label="Call actions for ' + c.name + '" style="height:36px;width:36px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></td></tr>';
 
   const render = () => {
     const list = shown();
@@ -217,6 +244,49 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-listen]'); if (!b) return;
     const id = b.dataset.listen; listening.has(id) ? listening.delete(id) : listening.add(id); render();
+  });
+
+  const menu = document.getElementById('menu'), modal = document.getElementById('modal');
+  let menuFor = null, opener = null;
+  const closeMenu = () => { menu.hidden = true; if (opener) opener.setAttribute('aria-expanded', 'false'); menuFor = null; };
+  const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-menu]');
+    if (b) {
+      if (menuFor === b.dataset.menu && !menu.hidden) return closeMenu();
+      opener = b; menuFor = b.dataset.menu; b.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      const r = b.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+      const rtl = document.documentElement.dir === 'rtl';
+      let x = rtl ? r.right - w : r.left; x = Math.max(8, Math.min(x, innerWidth - w - 8));
+      let y = r.bottom + 6; if (y + h > innerHeight - 8) y = r.top - h - 6;
+      menu.style.left = x + 'px'; menu.style.top = y + 'px';
+      menu.querySelector('button').focus();
+      return;
+    }
+    const a = e.target.closest('[data-act]');
+    if (a && menuFor) {
+      const c = C.find(x => x.cid === menuFor), act = a.dataset.act; closeMenu();
+      if (act === 'end') {
+        document.getElementById('mP').textContent = 'This ends the call between ' + c.name + ' and the customer for both of them. You can\'t undo this.';
+        modal.hidden = false; modal.dataset.cid = c.cid; document.getElementById('mNo').focus();
+      } else {
+        mode[c.cid] = mode[c.cid] === act || (act === 'conf' && mode[c.cid] === 'conf') ? undefined : (act === 'silent' ? 'silent' : 'conf');
+        render(); toast(mode[c.cid] ? (act === 'silent' ? 'Silently monitoring ' + c.name + "'s call" : 'You joined ' + c.name + "'s call") : 'You left ' + c.name + "'s call");
+      }
+      return;
+    }
+    if (!menu.hidden && !e.target.closest('#menu')) closeMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (!menu.hidden) { closeMenu(); opener && opener.focus(); } if (!modal.hidden) modal.hidden = true; }
+    if (!menu.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const it = [...menu.querySelectorAll('button')]; let i = it.indexOf(document.activeElement); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length; it[i].focus(); }
+  });
+  addEventListener('scroll', closeMenu, true);
+  document.getElementById('mNo').addEventListener('click', () => { modal.hidden = true; });
+  document.getElementById('mYes').addEventListener('click', () => {
+    const i = C.findIndex(x => x.cid === modal.dataset.cid); const n = C[i].name; C.splice(i, 1); modal.hidden = true;
+    stats(); render(); toast('Call ended for ' + n);
   });
 
   setInterval(() => {
