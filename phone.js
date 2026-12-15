@@ -20,9 +20,9 @@
   #phone .ph-st small{display:block;font-size:12px;opacity:.85}#phone .ph-st b{font-size:18px}
   #phone .ph-call{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
   #phone .ph-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#DCFCE7;color:#166534;font-size:12px;font-weight:700}
-  #phone .ph-chip.listen{background:#E6F2F8;color:#0B4F6E}#phone .ph-chip.whisper{background:#EDE9FE;color:#5B21B6}
+  #phone .ph-chip.dial{background:#FEF3C7;color:#92400E}#phone .ph-chip.listen{background:#E6F2F8;color:#0B4F6E}#phone .ph-chip.whisper{background:#EDE9FE;color:#5B21B6}
   #phone .ph-av{width:60px;height:60px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin-top:6px}
-  #phone .ph-n{font-size:18px;font-weight:700}#phone .ph-e{font-size:13px;color:#64748B}
+  #phone .ph-num{font:700 24px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}#phone .ph-num em{font-style:normal;color:#0B6E99}#phone .ph-code{font-size:12px;color:#475569;background:#F1F5F9;border-radius:999px;padding:2px 10px}#phone .ph-e{font-size:13px;color:#64748B}
   #phone .ph-t{font:600 36px/1.1 "JetBrains Mono",ui-monospace,monospace;margin:4px 0 8px}
   #phone .ph-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
   #phone .ph-k button{height:64px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;color:#0F172A;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
@@ -49,7 +49,8 @@
     <div class="ph-c ph-call">
       <span class="ph-chip" id="phChip"></span>
       <span class="ph-av" id="phAv"></span>
-      <span class="ph-n" id="phN"></span>
+      <span class="ph-num" id="phNum"></span>
+      <span class="ph-code" id="phCode"></span>
       <span class="ph-e" id="phE"></span>
       <span class="ph-t" id="phT" role="timer">0:00</span>
       <p class="ph-note" id="phNote"></p>
@@ -67,18 +68,31 @@
   const $ = id => el.querySelector('#' + id);
   let timer = null, secs = 0, cur = null;
   const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  const MODE = { listen: ['Listening', 'listen', "You're listening silently. The agent and customer can't hear you."], whisper: ['Whispering', 'whisper', 'Only the agent can hear you. The customer can\'t.'], talk: ['Talking', '', 'Agent and customer can hear you.'] };
+  /* Feature codes dialled before the agent's extension */
+  const MODE = {
+    listen: ['Listening', 'listen', "You're listening silently. The agent and customer can't hear you.", '56', 'Silent monitoring'],
+    whisper: ['Whispering', 'whisper', "Only the agent can hear you. The customer can't.", '55', 'Voice whisper'],
+    talk: ['Talking', '', 'Agent and customer can hear you.', '57', 'Join conference']
+  };
   const stop = (fire) => { clearInterval(timer); timer = null; el.hidden = true; const c = cur; cur = null; if (fire && c && c.onEnd) c.onEnd(); };
   window.naraPhone = {
     open(c) {
       if (cur && cur.onEnd && cur !== c) cur.onEnd();
       cur = c; secs = 0;
       const m = MODE[c.mode || 'listen'];
-      const chip = $('phChip'); chip.className = 'ph-chip ' + m[1]; chip.textContent = m[0];
-      $('phAv').textContent = c.ini || ''; $('phN').textContent = c.name; $('phE').textContent = c.team ? c.team + ' · Ext ' + c.ext : 'Ext ' + c.ext;
-      $('phNote').textContent = m[2];
+      const chip = $('phChip'); chip.className = 'ph-chip dial'; chip.textContent = 'Dialing…';
+      $('phAv').textContent = m[3][0];
+      $('phNum').innerHTML = '<em>' + m[3] + '</em>' + String(c.ext).replace(/[^0-9]/g, '');
+      $('phCode').textContent = m[3] + ' ' + m[4] + ' + Ext ' + c.ext;
+      $('phE').textContent = c.name + (c.team ? ' · ' + c.team : '');
+      $('phNote').textContent = '';
       el.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false')); $('phPad').hidden = true;
-      $('phT').textContent = '0:00'; clearInterval(timer); timer = setInterval(() => { secs++; $('phT').textContent = fmt(secs); }, 1000);
+      $('phT').textContent = '0:00'; clearInterval(timer);
+      const token = c; setTimeout(() => {
+        if (cur !== token) return;
+        chip.className = 'ph-chip ' + m[1]; chip.textContent = m[0]; $('phNote').textContent = m[2];
+        timer = setInterval(() => { secs++; $('phT').textContent = fmt(secs); }, 1000);
+      }, 1500);
       el.hidden = false; el.querySelector('[data-ph=hang]').focus();
     },
     close() { stop(true); },

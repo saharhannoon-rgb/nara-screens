@@ -94,7 +94,7 @@
     'Your status': 'حالتك', 'Active': 'نشط', 'Good': 'جيد', 'Listening': 'استماع', 'Whispering': 'همس', 'Talking': 'تحدث', 'AFAQ Phone': 'هاتف آفاق', 'Status': 'الحالة',
     'Agent speaking': 'الموظف يتحدث', 'Client speaking': 'العميل يتحدث', 'Write a message to the agent…': 'اكتب رسالة للموظف…',
     "You're whispering. Only the agent can hear you.": 'أنت تهمس الآن. الموظف فقط يسمعك.',
-    'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
+    'Dialing…': 'جارٍ الاتصال…', 'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const orig = new WeakMap();
