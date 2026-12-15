@@ -40,6 +40,8 @@
   #nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;color:#334155;font-size:14px;font-weight:500;text-decoration:none}
   #nav a.on{background:#E6F2F8;color:#0B4F6E;font-weight:600}
   #nav a.on svg{color:#0B6E99}
+  #nav a .live{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#DC2626;color:#FFFFFF;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+  #nav.mini a{position:relative}#nav.mini a .live{position:absolute;top:2px;right:6px;margin:0;min-width:16px;height:16px;font-size:10px}
   #nav a .soon{margin-left:auto;font-size:11px;color:#94A3B8;font-weight:500}
   #nav .user{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #EEF2F6}
   #nav .av{width:34px;height:34px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
@@ -52,18 +54,24 @@
   #nav.mini h3+a,#nav.mini nav>a:first-child{margin-top:10px}
   @media(max-width:900px){.app{flex-direction:column}#nav{position:static;height:auto;width:100%}#nav nav{display:none}#nav.open nav{display:block}#nav .user{display:none}}
   `;
+  /* What each role does NOT see in the menu. */
+  const HIDE = { admin: [], manager: ['managers', 'cdr-report'], lead: [], agent: [] };
+  const BRAND = { manager: 'NaraFX' };
+  const LIVE_NOW = 6;
+  let ROLE = 'admin'; try { ROLE = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
+  const hidden = HIDE[ROLE] || [];
   const el = document.getElementById('nav');
   if (el) {
     const active = el.dataset.active;
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     el.setAttribute('aria-label', 'Main menu');
     el.innerHTML =
-      '<div class="top"><div class="brand"><b>AFAQ</b><small>Powered by Convext</small></div>' +
+      '<div class="top"><div class="brand"><b>' + (BRAND[ROLE] || 'AFAQ') + '</b><small>Powered by Convext</small></div>' +
       '<button class="toggle" type="button" aria-label="Collapse menu" title="Collapse menu">' + svg('panel') + '</button></div>' +
-      '<nav>' + MENU.map(([sec, items]) => '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
+      '<nav>' + MENU.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
         const ready = READY.includes(id);
-        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
-      }).join('')).join('') + '</nav>' +
+        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'live-calls' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
+      }).join('') : ''; }).join('') + '</nav>' +
       (() => {
         const R = { admin: ['Afaq Admin', 'Administrator', 'AA'], manager: ['Afaq Manager', 'Manager', 'AM'], lead: ['Afaq Team Lead', 'Team lead', 'TL'], agent: ['Afaq Agent', 'Agent', 'AG'] };
         let r = 'admin'; try { r = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
