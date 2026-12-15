@@ -74,18 +74,34 @@ a{color:#0B6E99}
 .br b{text-align:right}
 @media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
 .scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:40}
-#chat{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#FFFFFF;border-left:1px solid #E2E8F0;z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.12)}
-#chat[hidden],.scrim[hidden]{display:none}
-#chat .ch{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid #E2E8F0}
-#chat .ch b{display:block;font-size:17px}
-#chat .ch small{font-size:13px;color:#64748B}
-#chat .x{margin-left:auto;width:36px;height:36px;border-radius:8px;border:none;background:transparent;color:#475569;display:flex;align-items:center;justify-content:center}
-#chat .x:hover{background:#F1F5F9}
-#chat .cb{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
-#chat .none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border-radius:16px;background:#F3F8FB;color:#475569;font-size:14px}
-#chat .info{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#EEF4FF;border:1px solid #D6E2FB;font-size:14px;line-height:1.5;color:#1E3A6E}
-#chat .cf{padding:14px 20px;border-top:1px solid #E2E8F0;display:flex;gap:8px}
-#chat .cf input{flex:1;height:42px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;padding:0 12px;font-size:15px;color:#94A3B8}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#FFFFFF;border-left:1px solid #E2E8F0;z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.12)}
+.drawer[hidden],.scrim[hidden]{display:none}
+.drawer .ch{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid #E2E8F0}
+.drawer .ch b{display:block;font-size:17px}
+.drawer .ch small{font-size:13px;color:#64748B}
+.drawer .x{margin-left:auto;width:36px;height:36px;border-radius:8px;border:none;background:transparent;color:#475569;display:flex;align-items:center;justify-content:center}
+.drawer .x:hover{background:#F1F5F9}
+.drawer .cb{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.drawer .none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border-radius:16px;background:#F3F8FB;color:#475569;font-size:14px}
+.drawer .info{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#EEF4FF;border:1px solid #D6E2FB;font-size:14px;line-height:1.5;color:#1E3A6E}
+.drawer .cf{padding:14px 20px;border-top:1px solid #E2E8F0;display:flex;gap:8px}
+.drawer .cf input{flex:1;height:42px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;padding:0 12px;font-size:15px;color:#94A3B8}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;border-bottom:1px solid #E2E8F0}
+.ftabs button{height:34px;padding:0 14px;border-radius:999px;border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;font-size:13px;font-weight:500}
+.ftabs button[aria-pressed=true]{background:#0B6E99;border-color:#0B6E99;color:#FFFFFF;font-weight:600}
+.ln{display:flex;flex-direction:column;gap:4px}
+.ln .w{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.ln .w button{margin-left:auto;border:none;background:none;font:12px "JetBrains Mono",ui-monospace,monospace;color:#64748B;padding:2px 6px;border-radius:6px}
+.ln .w button:hover{background:#F1F5F9;color:#0B6E99}
+.ln p{margin:0;font-size:15px;line-height:1.55;color:#0F172A}
+.ln.agent .w{color:#0B6E99}.ln.client .w{color:#475569}
+.ln.client p{padding-left:0}
+.ln.coach{padding:12px 14px;border-radius:12px;background:#F0FAF4;border:1px solid #CDEBD8}
+.ln.coach .w{color:#15803D}
+.ln.coach p{font-size:14px}
+.ln.coach q{display:block;margin-top:6px;padding-left:10px;border-left:3px solid #86D3A5;font-size:13px;line-height:1.5;color:#475569;quotes:none}
+.drawer .exp{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid #9CC9DF;background:#FFFFFF;color:#0B6E99;font-size:13px;font-weight:600;margin-left:auto}
+.drawer .exp+.x{margin-left:4px}
 </style>
 </head>
 <body>
@@ -136,7 +152,7 @@ a{color:#0B6E99}
 <div class="leg"><span><i style="background:#7DB8D6"></i>Agent</span><span><i style="background:#9DD7C0"></i>Client</span><span><i style="background:#E2E8F0"></i>No speech</span></div>
 </div>
 <span class="time mono" id="time">0:00 / 1:04</span>
-<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Transcript</button>
+<button class="btn" type="button" id="trBtn" aria-controls="tr" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Transcript</button>
 <button class="btn" type="button" id="chatBtn" aria-controls="chat" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Call chat</button>
 <button class="btn" type="button" aria-label="Download recording" style="width:40px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
 </section>
@@ -197,7 +213,7 @@ a{color:#0B6E99}
 </div>
 </div>
 <div class="scrim" id="scrim" hidden></div>
-<aside id="chat" role="dialog" aria-modal="true" aria-labelledby="chatT" hidden>
+<aside id="chat" class="drawer" role="dialog" aria-modal="true" aria-labelledby="chatT" hidden>
 <div class="ch">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true" style="margin-top:2px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 <div><b id="chatT">Call chat</b><small>Call ended · read-only</small></div>
@@ -208,6 +224,18 @@ a{color:#0B6E99}
 <div class="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>This call has ended. You can read past messages, but you can't send new ones.</span></div>
 </div>
 <div class="cf"><input type="text" disabled aria-label="Message" placeholder="Messages are closed for this call"></div>
+</aside>
+<aside id="tr" class="drawer" role="dialog" aria-modal="true" aria-labelledby="trT" hidden>
+<div class="ch" style="align-items:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+<b id="trT">Transcript</b>
+<button class="exp" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button>
+<button class="x" type="button" data-close aria-label="Close transcript"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="ftabs" role="group" aria-label="Show">
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="msg" aria-pressed="false">Messages</button><button type="button" data-f="coach" aria-pressed="false">Coaching</button><button type="button" data-f="sig" aria-pressed="false">Signals</button>
+</div>
+<div class="cb" id="trList"></div>
 </aside>
 <script src="sidebar.js"></script>
 <script>
@@ -243,6 +271,41 @@ a{color:#0B6E99}
   cx.addEventListener('click', () => setChat(false));
   scrim.addEventListener('click', () => setChat(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) setChat(false); });
+  const T = [
+    ['agent', '1:26', "It's an artificial intelligence system. You don't need to have any experience in the matter, Mr. M."],
+    ['coach', '1:26', "Clarify that Afaq has no AI auto-trading tool and ask what he wants to do next.", "Actually, Mr. M., Afaq does not have an AI system that trades automatically, and you stay involved yourself, so what would you like to do next?"],
+    ['client', '1:29', "I swear I don't know anything about these things."],
+    ['agent', '1:31', "You don't need to. That's why I'm contacting you. You don't need to have either experience or time. Because it's an AI system."],
+    ['client', '1:38', "No, I don't have. Yeah, alright, thank you."],
+    ['coach', '1:38', "Stop selling and thank the customer for their time.", "Thank you for your time today, Mr. M., and we wish you all the best."],
+    ['coach', '1:39', "Explain that you are here to help him understand how simple our investment process is.", "Would you prefer that I explain step by step how we can get started simply together?"],
+    ['agent', '1:41', "You're welcome."]
+  ];
+  const esc = x => x.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const IC = {
+    agent: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>',
+    client: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+    coach: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>'
+  };
+  const NAME = { agent: 'Agent', client: 'Client', coach: 'Coaching' };
+  const list = document.getElementById('trList');
+  const render = f => {
+    const rows = T.filter(r => f === 'all' || (f === 'msg' && r[0] !== 'coach') || (f === 'coach' && r[0] === 'coach'));
+    list.innerHTML = f === 'sig' ? '<div class="none">Signals for this call show here.</div>' :
+      rows.map(r => '<div class="ln ' + r[0] + '"><div class="w">' + IC[r[0]] + NAME[r[0]] + '<button type="button" data-t="' + r[1] + '" aria-label="Play from ' + r[1] + '">' + r[1] + '</button></div><p>' + esc(r[2]) + '</p>' + (r[3] ? '<q>' + esc(r[3]) + '</q>' : '') + '</div>').join('');
+  };
+  render('all');
+  document.querySelectorAll('.ftabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ftabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render(b.dataset.f);
+  }));
+  list.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const [m, s] = b.dataset.t.split(':'); t = Math.min(D, +m * 60 + +s); draw(); });
+  const trp = document.getElementById('tr'), trb = document.getElementById('trBtn');
+  const setTr = on => { trp.hidden = !on; scrim.hidden = !on; trb.setAttribute('aria-expanded', on); if (on) trp.querySelector('[data-close]').focus(); else trb.focus(); };
+  trb.addEventListener('click', () => setTr(true));
+  trp.querySelector('[data-close]').addEventListener('click', () => setTr(false));
+  scrim.addEventListener('click', () => { if (!trp.hidden) setTr(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !trp.hidden) setTr(false); });
   draw();
 }
 </script>
