@@ -46,7 +46,7 @@
   #nav .user b{display:block;font-size:14px;color:#0F172A}
   #nav .user small{font-size:12px;color:#64748B}
   #nav.mini{width:68px}
-  #nav.mini .brand,#nav.mini h3,#nav.mini .lbl,#nav.mini .soon,#nav.mini .who{display:none}
+  #nav.mini .brand,#nav.mini h3,#nav.mini .lbl,#nav.mini .soon,#nav.mini .who,#nav.mini .out{display:none}
   #nav.mini .top{justify-content:center;padding:14px 0}
   #nav.mini a{justify-content:center;padding:0}
   #nav.mini h3+a,#nav.mini nav>a:first-child{margin-top:10px}
@@ -64,7 +64,13 @@
         const ready = READY.includes(id);
         return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('')).join('') + '</nav>' +
-      '<div class="user"><span class="av">AA</span><div class="who"><b>Afaq Admin</b><small>Administrator</small></div></div>';
+      (() => {
+        const R = { admin: ['Afaq Admin', 'Administrator', 'AA'], manager: ['Afaq Manager', 'Manager', 'AM'], lead: ['Afaq Team Lead', 'Team lead', 'TL'], agent: ['Afaq Agent', 'Agent', 'AG'] };
+        let r = 'admin'; try { r = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
+        const u = R[r] || R.admin;
+        return '<div class="user"><span class="av">' + u[2] + '</span><div class="who"><b>' + u[0] + '</b><small>' + u[1] + '</small></div>' +
+          '<a href="login.html" class="out" title="Switch role" aria-label="Switch role" style="margin-left:auto;min-height:36px;width:36px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></div>';
+      })();
     const btn = el.querySelector('.toggle');
     const setMini = (on) => {
       const mobile = matchMedia('(max-width:900px)').matches;
