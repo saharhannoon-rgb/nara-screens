@@ -154,8 +154,6 @@ button.ic{cursor:pointer}
   [em, pw].forEach(i => i.addEventListener('input', () => { err.textContent = ''; }));
   document.getElementById('f').addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!em.value.trim() || !em.checkValidity()) { err.textContent = 'Enter a valid email address.'; em.focus(); return; }
-    if (!pw.value) { err.textContent = 'Enter your password.'; pw.focus(); return; }
     go();
   });
   document.getElementById('g').addEventListener('click', go);
