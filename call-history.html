@@ -522,5 +522,18 @@ document.querySelectorAll('[aria-label="Date range"] button').forEach(function(b
   vt.addEventListener('click', () => set(false)); vc.addEventListener('click', () => set(true));
 }
 </script>
+<script>
+{
+  const open = () => { location.href = 'call-review.html'; };
+  document.querySelectorAll('.tw tbody tr, #cards .cc').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', e => { if (e.target.closest('summary, details, button, a, input, select')) return; open(); });
+  });
+  document.querySelectorAll('.tw tbody .ag b, #cards .cc .ag b').forEach(b => {
+    const a = document.createElement('a'); a.href = 'call-review.html'; a.textContent = b.textContent; a.style.cssText = 'color:inherit;text-decoration:none';
+    b.textContent = ''; b.appendChild(a);
+  });
+}
+</script>
 </body>
 </html>

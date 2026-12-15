@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARA — Call review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F8FB;color:#0F172A;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#0B6E99}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.pg{padding:16px 28px 48px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}
+.crumb a{color:#475569;text-decoration:none}.crumb a:hover{color:#0B6E99}
+.crumb b{color:#0F172A}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:500}
+.btn.pri{border:none;background:#0B6E99;color:#FFFFFF;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;background:#E8F7EE;border:1px solid #BFE6CD;color:#166534;font-size:13px;font-weight:600}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px}
+.head{padding:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.hwho{display:flex;gap:16px;align-items:center;min-width:0}
+.hwho .ic{width:52px;height:52px;border-radius:14px;background:#E6F2F8;color:#0B6E99;display:flex;align-items:center;justify-content:center;flex:none}
+.hwho small{display:block;font-size:12px;color:#64748B}
+.hwho h1{margin:2px 0 6px;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#475569}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{min-width:120px;padding:10px 14px;border-radius:12px;background:#F8FAFC;border:1px solid #EEF2F6}
+.kpi span{display:block;font-size:12px;color:#64748B}
+.kpi b{font-size:22px;line-height:1.3}
+.ring{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:12px;background:#F8FAFC;border:1px solid #EEF2F6}
+.ring .r{position:relative;width:56px;height:56px}.ring .r b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ring span{font-size:12px;color:#64748B}
+.player{padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.play{width:44px;height:44px;border-radius:50%;border:none;background:#0B6E99;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.track{flex:1 1 420px;min-width:0}
+.tl{position:relative;height:28px;border-radius:8px;background:#F1F5F9;overflow:hidden;cursor:pointer}
+.tl i{position:absolute;top:8px;height:12px;border-radius:3px}
+.tl .pos{position:absolute;top:0;bottom:0;width:2px;background:#0F172A;left:0}
+.leg{display:flex;gap:16px;margin-top:8px;font-size:12px;color:#475569}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.time{font-size:13px;color:#334155;min-width:90px;text-align:center}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sec{padding:18px 20px}
+.sec h2{margin:0;font-size:16px;font-weight:700}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.deb{border-left:0;background:linear-gradient(180deg,#F2F9FC,#FFFFFF 60%)}
+.deb .k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0B6E99}
+.deb p.sum{margin:10px 0 0;font-size:16px;line-height:1.6;color:#0F172A}
+.deb small{font-size:13px;color:#64748B}
+.focus{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#FFF8EB;border:1px solid #F5DEB0;font-size:14px;line-height:1.55;color:#5B4210;margin-bottom:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E2E8F0;margin-bottom:6px}
+.tabs button{height:40px;padding:0 12px;border:none;background:none;border-bottom:2px solid transparent;color:#475569;font-size:14px;font-weight:500;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:#0B6E99;border-bottom-color:#0B6E99;font-weight:600}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF2F6;font-size:14px}
+.sk:last-child{border-bottom:0}
+.dots{display:flex;gap:4px}.dots i{width:22px;height:10px;border-radius:3px;background:#E2E8F0}.dots i.on{background:#0B6E99}
+.sk b{font-size:13px;color:#475569;text-align:right}
+.empty{padding:24px 0;font-size:14px;color:#64748B;text-align:center}
+.kv{margin:0;display:grid;gap:10px}.kv div{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:14px}.kv dt{color:#64748B}.kv dd{margin:0}
+.step{display:flex;gap:12px;padding:12px;border-radius:12px;border:1px solid #E2E8F0}
+.step input{width:18px;height:18px;margin-top:2px;accent-color:#0B6E99;flex:none}
+.step b{display:block;font-size:14px}
+.step p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#475569}
+.bench{display:flex;flex-direction:column;gap:12px}
+.br{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;align-items:center;gap:10px;font-size:13px}
+.br .t{height:10px;border-radius:999px;background:#EEF2F6;overflow:hidden}.br .t i{display:block;height:100%;border-radius:999px}
+.br b{text-align:right}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="nav" data-active="call-history"></aside>
+<div class="page">
+<div class="pg">
+
+<div class="bar">
+<nav class="crumb" aria-label="Breadcrumb"><span>Calls</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><a href="call-history.html">Call history</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Call review</b></nav>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span class="live"><span style="width:8px;height:8px;border-radius:50%;background:#16A34A"></span>Live</span>
+<button class="btn" type="button">Phone</button>
+<button class="btn pri" type="button">Command view</button>
+</div>
+</div>
+
+<section class="card head" aria-label="Call summary">
+<div class="hwho">
+<a href="call-history.html" class="ic" aria-label="Back to call history" title="Back to call history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="min-width:0">
+<small class="mono">CALL REVIEW · #55c8d112-cad1-4d6f-beae-a312bf692368</small>
+<h1>Client 81••28</h1>
+<div class="meta">
+<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Agent: Lara Mo</span>
+<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dec 15, 2:07 PM</span>
+<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1:04 min</span>
+<span class="tag" style="background:#FEE2E2;color:#991B1B">Lost</span>
+</div>
+</div>
+</div>
+<div class="kpis">
+<div class="ring"><div class="r"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="84.3" transform="rotate(-90 28 28)"/></svg><b>39</b></div><span>Call<br>score</span></div>
+<div class="kpi"><span>Close probability</span><b style="color:#B91C1C">15%</b></div>
+<div class="kpi"><span>Tone signal</span><b style="color:#334155">Neutral</b></div>
+<div class="kpi"><span>Customer satisfaction</span><b style="color:#B45309">3.0</b></div>
+<div class="kpi"><span>Risk profile</span><b style="color:#15803D">Clear</b></div>
+</div>
+</section>
+
+<section class="card player" aria-label="Recording">
+<button class="play" type="button" id="play" aria-label="Play recording"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+<div class="track">
+<div class="tl" id="tl" role="slider" aria-label="Recording position" aria-valuemin="0" aria-valuemax="64" aria-valuenow="0" tabindex="0">
+<i style="left:2%;width:4%;background:#7DB8D6"></i><i style="left:13%;width:7%;background:#7DB8D6"></i><i style="left:23%;width:5%;background:#9DD7C0"></i><i style="left:46%;width:7%;background:#7DB8D6"></i><i style="left:54%;width:5%;background:#9DD7C0"></i><i style="left:66%;width:5%;background:#7DB8D6"></i><i style="left:73%;width:12%;background:#7DB8D6"></i><i style="left:87%;width:5%;background:#9DD7C0"></i>
+<span class="pos" id="pos"></span>
+</div>
+<div class="leg"><span><i style="background:#7DB8D6"></i>Agent</span><span><i style="background:#9DD7C0"></i>Client</span><span><i style="background:#E2E8F0"></i>No speech</span></div>
+</div>
+<span class="time mono" id="time">0:00 / 1:04</span>
+<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Transcript</button>
+<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Whisper history</button>
+<button class="btn" type="button" aria-label="Download recording" style="width:40px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
+</section>
+
+<div class="grid">
+<div class="col">
+
+<section class="card sec deb" aria-label="Debrief">
+<div class="sh" style="margin-bottom:0">
+<div><div class="k"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Narafx debrief</div><small>32 behavioral signals extracted</small></div>
+<span class="tag" style="background:#DCFCE7;color:#166534"><span style="width:6px;height:6px;border-radius:50%;background:#16A34A"></span>High-yield insight</span>
+</div>
+<p class="sum">The agent conducted a brief call involving confirmation of a specific level or temperature (125 degrees) and denial of any issue. The agent discussed potential customer dissatisfaction with a text, then closed the call by inviting future contact and offering warm greetings.</p>
+</section>
+
+<section class="card sec" aria-label="Performance evaluation">
+<div class="sh"><h2>Performance evaluation</h2><span class="tag" style="background:#FEF3C7;color:#92400E">2 coaching focus areas</span></div>
+<div class="focus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>The agent needs to improve active listening and objection handling skills. Instead of ignoring the customer's complaint about the text, they should explore the cause and provide solutions, building trust and preventing lost opportunities.</span></div>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" aria-selected="true" aria-controls="t1" id="b1">Agent proficiency and skills</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="t2" id="b2">Engagement and conversion</button>
+</div>
+<div id="t1" role="tabpanel" aria-labelledby="b1"></div>
+<div id="t2" role="tabpanel" aria-labelledby="b2" hidden><div class="empty">Engagement and conversion scores for this call show here.</div></div>
+</section>
+
+</div>
+<div class="col">
+
+<section class="card sec" aria-label="Client details">
+<div class="sh"><h2>Client details</h2></div>
+<dl class="kv">
+<div><dt>Name</dt><dd>Client 81••28</dd></div>
+<div><dt>TP number</dt><dd>81••28</dd></div>
+<div><dt>Notes</dt><dd>Did not speak</dd></div>
+</dl>
+</section>
+
+<section class="card sec" aria-label="Next steps">
+<div class="sh"><h2>Next steps</h2><span class="mono" id="cnt" style="font-size:13px;color:#475569">0/1</span></div>
+<label class="step"><input type="checkbox" id="st"><span><b>Follow up on open communication <span class="tag" style="background:#E6F2F8;color:#0B4F6E;margin-left:4px">Today</span></b><p>The agent invited the customer to reach out in the future without a specific date. Set a general reminder for a follow-up if the customer does not get in touch.</p></span></label>
+</section>
+
+<section class="card sec" aria-label="Benchmarks">
+<div class="sh"><h2>Benchmarks</h2><span style="font-size:12px;color:#64748B">Call score</span></div>
+<div class="bench">
+<div class="br"><span>This call</span><span class="t"><i style="width:39%;background:#0B6E99"></i></span><b>39</b></div>
+<div class="br"><span>Your average</span><span class="t"><i style="width:23%;background:#7DB8D6"></i></span><b>23</b></div>
+<div class="br"><span>Team average</span><span class="t"><i style="width:28%;background:#94A3B8"></i></span><b>28</b></div>
+</div>
+<p style="margin:12px 0 0;font-size:13px;color:#15803D;font-weight:500">16 points above your average, 11 above the team.</p>
+</section>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<script src="sidebar.js"></script>
+<script>
+{
+  const skills = [['Active listening', 2], ['Product knowledge', 3], ['Call strategy focus', 2], ['Negotiation skills', 2], ['Rapport and time management', 4]];
+  document.getElementById('t1').innerHTML = skills.map(([n, v]) => '<div class="sk"><span>' + n + '</span><span class="dots" role="img" aria-label="' + v + ' of 5">' + [1,2,3,4,5].map(i => '<i' + (i <= v ? ' class="on"' : '') + '></i>').join('') + '</span><b>' + v + '/5</b></div>').join('');
+
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }));
+
+  const st = document.getElementById('st'), cnt = document.getElementById('cnt');
+  st.addEventListener('change', () => { cnt.textContent = (st.checked ? 1 : 0) + '/1'; });
+
+  const D = 64, play = document.getElementById('play'), pos = document.getElementById('pos'), time = document.getElementById('time'), tl = document.getElementById('tl');
+  let t = 0, timer = null;
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const draw = () => { pos.style.left = (t / D * 100) + '%'; time.textContent = fmt(t) + ' / ' + fmt(D); tl.setAttribute('aria-valuenow', Math.round(t)); };
+  const icon = p => p ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+  const stop = () => { clearInterval(timer); timer = null; play.innerHTML = icon(false); play.setAttribute('aria-label', 'Play recording'); };
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    if (t >= D) t = 0;
+    play.innerHTML = icon(true); play.setAttribute('aria-label', 'Pause recording');
+    timer = setInterval(() => { t = Math.min(D, t + .25); draw(); if (t >= D) stop(); }, 250);
+  });
+  tl.addEventListener('click', e => { const r = tl.getBoundingClientRect(); t = (e.clientX - r.left) / r.width * D; draw(); });
+  tl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { t = Math.min(D, t + 5); draw(); } if (e.key === 'ArrowLeft') { t = Math.max(0, t - 5); draw(); } });
+  draw();
+}
+</script>
+</body>
+</html>
