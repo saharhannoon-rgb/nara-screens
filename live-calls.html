@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARA — Live calls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F3F8FB;color:#0F172A;font-family:Inter,system-ui,sans-serif}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.pg{padding:16px 28px 48px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}.crumb b{color:#0F172A}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:500}
+.btn.pri{border:none;background:#0B6E99;color:#FFFFFF;font-weight:600}
+.off{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;background:#F1F5F9;border:1px solid #E2E8F0;color:#475569;font-size:13px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.ttl{display:flex;align-items:center;gap:16px}
+.big{font-size:64px;line-height:1;font-weight:700;color:#0B6E99;letter-spacing:-.03em;min-width:44px}
+.ttl h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.stream{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0B6E99}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,110,153,.45)}100%{box-shadow:0 0 0 8px rgba(11,110,153,0)}}
+.stream i{width:8px;height:8px;border-radius:50%;background:#0B6E99;animation:pulse 1.6s infinite}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:10px}
+.stat{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:#475569;font-weight:500}
+.stat b{font-size:26px;line-height:1.3}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:12px}
+.search{position:relative;flex:1 1 260px}
+.search svg{position:absolute;left:12px;top:11px}
+.search input{width:100%;height:40px;border-radius:10px;border:1px solid #CBD5E1;padding:0 12px 0 36px;font-size:14px}
+.filters select{height:40px;border-radius:10px;border:1px solid #CBD5E1;padding:0 10px;font-size:14px;background:#FFFFFF;min-width:160px}
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:10px;background:#EEF2F6}
+.seg button{height:32px;padding:0 12px;border:none;border-radius:7px;background:transparent;color:#475569;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.seg .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.view{margin-left:auto}
+.view button{width:36px;padding:0;justify-content:center}
+.view button[aria-pressed=true]{color:#0B6E99}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.lc{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;border-top:4px solid #CBD5E1}
+.lc.critical{border-top-color:#DC2626}.lc.high{border-top-color:#EA580C}.lc.normal{border-top-color:#0B6E99}
+.lc header{display:flex;align-items:flex-start;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.lc header b{display:block;font-size:16px}
+.lc header small{display:block;font-size:12px;color:#64748B;margin-top:2px}
+.sev{margin-left:auto;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.sev.critical{background:#FEE2E2;color:#991B1B}.sev.high{background:#FFEDD5;color:#9A3412}.sev.normal{background:#E6F2F8;color:#0B4F6E}
+.clock{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clock b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.clock small{display:block;font-size:13px;color:#64748B;margin-top:6px}
+.wave{display:flex;align-items:center;gap:3px;height:32px}
+.wave i{width:3px;border-radius:2px;background:#7DB8D6;animation:w 1s ease-in-out infinite}
+.lc.critical .wave i{background:#F19999}.lc.high .wave i{background:#F5B37F}
+@keyframes w{0%,100%{height:6px}50%{height:28px}}
+.alert{display:flex;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45}
+.alert.critical{background:#FEF2F2;border:1px solid #FBD5D5;color:#7F1D1D}
+.alert.high{background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12}
+.alert.normal{background:#F8FAFC;border:1px solid #EEF2F6;color:#475569}
+.alert svg{flex:none;margin-top:2px}
+.alert b{display:block;font-size:12px;letter-spacing:.02em}
+.meters{display:flex;gap:18px}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:#475569}
+.ring{position:relative;display:inline-block;width:40px;height:40px;flex:none}.ring svg{display:block}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#0F172A}
+.acts{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #EEF2F6;padding-top:12px}
+.acts .btn{height:38px}
+.acts .lis{background:#0B6E99;border-color:#0B6E99;color:#FFFFFF;font-weight:600}
+.acts .lis[aria-pressed=true]{background:#064E6F}
+.tbl{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1200px}
+th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:12px 10px;border-bottom:1px solid #E2E8F0;background:#F8FAFC;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-child{box-shadow:inset 3px 0 0 #EA580C}
+.ag{display:flex;align-items:center;gap:10px}.ag .av{width:32px;height:32px;font-size:12px}
+.tm b{display:block}.tm span{font-size:12px;color:#15803D;font-family:"JetBrains Mono",ui-monospace,monospace}
+.att{max-width:320px;line-height:1.4}.att b{display:block;font-size:13px}.att span{font-size:13px;color:#475569}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.proc{font-size:13px;color:#94A3B8;font-style:italic}
+.qbar{display:flex;align-items:center;gap:8px}.qbar i{display:block;width:60px;height:6px;border-radius:999px;background:#E2E8F0;overflow:hidden}.qbar i em{display:block;height:100%;background:#0B6E99}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14px;color:#475569}
+.empty{grid-column:1/-1;padding:48px 16px;text-align:center;color:#475569;background:#FFFFFF;border:1px dashed #CBD5E1;border-radius:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="nav" data-active="live-calls"></aside>
+<div class="page">
+<div class="pg">
+
+<div class="bar">
+<nav class="crumb" aria-label="Breadcrumb"><span>Calls</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Live calls</b></nav>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span class="off"><span style="width:8px;height:8px;border-radius:50%;background:#94A3B8"></span>Phone offline</span>
+<button class="btn" type="button">Phone</button>
+<button class="btn pri" type="button">Command view</button>
+</div>
+</div>
+
+<section class="top">
+<div class="ttl">
+<span class="big" id="nLive">6</span>
+<div><span class="stream"><i></i>Streaming</span><h1>Live calls</h1></div>
+</div>
+<div class="stats">
+<div class="stat"><span>Need attention</span><b id="sAtt" style="color:#C2410C">4</b></div>
+<div class="stat"><span>Avg. score</span><b id="sAvg">58</b></div>
+<div class="stat"><span>Longest call</span><b id="sLong" class="mono">37:49</b></div>
+</div>
+</section>
+
+<section class="filters" aria-label="Filters">
+<label class="search"><span style="position:absolute;left:-9999px">Search</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search agent, client or keyword…"></label>
+<select id="team" aria-label="Team"><option value="">All teams</option><option>Ehab Team</option><option>Diab Team</option><option>Turki Team</option></select>
+<div class="seg" role="group" aria-label="Show">
+<button type="button" data-tab="all" aria-pressed="true">All calls</button>
+<button type="button" data-tab="att" aria-pressed="false">Needs attention <span class="n" id="tAtt">4</span></button>
+<button type="button" data-tab="comp" aria-pressed="false">Compliance</button>
+</div>
+<div class="seg view" role="group" aria-label="View">
+<button type="button" data-v="table" aria-pressed="false" aria-label="Table view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18"/></svg></button>
+<button type="button" data-v="cards" aria-pressed="true" aria-label="Card view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+</div>
+</section>
+
+<div id="cards"></div>
+
+<section class="tbl" id="tbl" hidden>
+<div class="tw"><table>
+<thead><tr><th style="padding-left:16px">Agent</th><th>Client ID</th><th>Started</th><th>Attention</th><th>Call type</th><th>Score</th><th>Client sentiment</th><th>Interaction quality</th><th>Actions</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="foot"><span id="cnt">1–6 of 6</span><span>Updates in real time</span></div>
+</section>
+
+</div>
+</div>
+</div>
+<script src="sidebar.js"></script>
+<script>
+{
+  // level: critical | high | normal ; dur = seconds on call when the page opened
+  const C = [
+    { ini: 'SI', name: 'Samir ib', cid: '818314', pbx: 'pbx-nara-1797347405.69000', team: 'Ehab Team', ext: '1019', since: '5:10 PM', type: 'Sales', dur: 8, level: 'normal', alert: '', score: null, q: null, comp: false },
+    { ini: 'HA', name: 'Haidar Al', cid: '818381', pbx: 'pbx-nara-1797347373.68985', team: 'Ehab Team', ext: '1026', since: '5:09 PM', type: 'Sales', dur: 40, level: 'normal', alert: '', score: null, q: null, comp: false },
+    { ini: 'KA', name: 'Khaled A', cid: '818956', pbx: 'pbx-nara-1797347265.68964', team: 'Diab Team', ext: '1251', since: '5:07 PM', type: 'Retention', dur: 148, level: 'high', alert: 'Agent stuck in the opening stage for 2 min', score: 70, q: 70, comp: false },
+    { ini: 'AA', name: 'Amir Ab', cid: '816418', pbx: 'pbx-nara-1797347001.68774', team: 'Ehab Team', ext: '1021', since: '5:03 PM', type: 'Sales', dur: 412, level: 'high', alert: 'Agent talking for 91 s without letting the client speak', score: 60, q: 60, comp: false },
+    { ini: 'RA', name: 'Razan Al', cid: '817431', pbx: 'pbx-nara-1797346793.68629', team: 'Turki Team', ext: '1032', since: '4:59 PM', type: 'Sales', dur: 621, level: 'critical', alert: 'Agent targets the offer at people in financial distress', score: 30, q: 30, comp: true },
+    { ini: 'JK', name: 'Jannat Ki', cid: '818418', pbx: 'pbx-nara-1797345144.67434', team: 'Turki Team', ext: '1036', since: '4:32 PM', type: 'Sales', dur: 2269, level: 'critical', alert: 'Agent asks for unnecessary sensitive details', score: 70, q: 70, comp: true }
+  ];
+  const LV = { critical: 'Critical', high: 'High', normal: 'Normal' };
+  const fmt = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+  const scol = n => n < 50 ? '#DC2626' : n < 70 ? '#D97706' : '#16A34A';
+  const ring = n => { const c = 2 * Math.PI * 16, o = n == null ? c : c * (1 - n / 100); return '<span class="ring"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#E2E8F0" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="' + (n == null ? '#E2E8F0' : scol(n)) + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + o.toFixed(1) + '" transform="rotate(-90 20 20)"/></svg><b>' + (n == null ? '–' : n) + '</b></span>'; };
+  const icon = l => l === 'critical' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>' : l === 'high' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg>';
+  const wave = '<span class="wave" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => '<i style="animation-delay:' + (i * 0.08).toFixed(2) + 's"></i>').join('') + '</span>';
+
+  let tab = 'all', view = 'cards';
+  try { view = localStorage.getItem('liveView') || 'cards'; } catch (e) {}
+  const listening = new Set();
+  const q = document.getElementById('q'), team = document.getElementById('team');
+
+  const shown = () => C.filter(c => (tab === 'all' || (tab === 'att' && c.level !== 'normal') || (tab === 'comp' && c.comp))
+    && (!team.value || c.team === team.value)
+    && (!q.value.trim() || (c.name + ' ' + c.cid + ' ' + c.alert + ' ' + c.team).toLowerCase().includes(q.value.trim().toLowerCase())));
+
+  const card = c => '<article class="lc ' + c.level + '" data-id="' + c.cid + '">' +
+    '<header><span class="av">' + c.ini + '</span><div><b>' + c.name + '</b><small>' + c.team + ' · Ext ' + c.ext + '</small><small class="mono">' + c.cid + ' · ' + c.pbx + '</small></div><span class="sev ' + c.level + '">' + LV[c.level] + '</span></header>' +
+    '<div class="clock"><div><b class="t" data-cid="' + c.cid + '">' + fmt(c.dur) + '</b><small>Since ' + c.since + ' · ' + c.type + '</small></div>' + wave + '</div>' +
+    '<div class="alert ' + c.level + '">' + icon(c.level) + '<span>' + (c.alert ? '<b>' + LV[c.level] + ' alert</b>' + c.alert : 'NaraFX is listening for the next meaningful signal.') + '</span></div>' +
+    '<div class="meters"><span class="meter">' + ring(c.score) + 'Score</span><span class="meter">' + ring(c.q) + 'Interaction quality</span></div>' +
+    '<div class="acts"><button class="btn lis" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button>' +
+    '<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>Voice whisper</button>' +
+    '<button class="btn" type="button">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></article>';
+
+  const row = c => '<tr class="' + c.level + '"><td style="padding-left:16px"><div class="ag"><span class="av">' + c.ini + '</span><div><b>' + c.name + '</b><div style="font-size:12px;color:#64748B">' + c.team + ' · Ext ' + c.ext + '</div></div></div></td>' +
+    '<td class="mono" style="font-size:13px">' + c.cid + '</td>' +
+    '<td class="tm"><b>' + c.since + '</b><span class="t" data-cid="' + c.cid + '">' + fmt(c.dur) + '</span></td>' +
+    '<td class="att">' + (c.alert ? '<b style="color:' + (c.level === 'critical' ? '#B91C1C' : '#C2410C') + '">' + LV[c.level] + '</b><span>' + c.alert + '</span>' : '<span style="color:#94A3B8">—</span>') + '</td>' +
+    '<td><span class="pill" style="background:' + (c.type === 'Sales' ? '#DCFCE7;color:#166534' : '#FEF3C7;color:#92400E') + '">' + c.type + '</span></td>' +
+    '<td>' + (c.score == null ? '<span class="proc">Processing…</span>' : ring(c.score)) + '</td>' +
+    '<td><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span></td>' +
+    '<td>' + (c.q == null ? '<span class="proc">Processing…</span>' : '<span class="qbar"><b>' + c.q + '</b><i><em style="width:' + c.q + '%"></em></i></span>') + '</td>' +
+    '<td><button class="btn" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '" style="height:36px">' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button></td></tr>';
+
+  const render = () => {
+    const list = shown();
+    document.getElementById('cards').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">No live calls match these filters.</div>';
+    document.getElementById('rows').innerHTML = list.length ? list.map(row).join('') : '<tr><td colspan="9" style="text-align:center;padding:32px;color:#475569">No live calls match these filters.</td></tr>';
+    document.getElementById('cnt').textContent = list.length ? '1–' + list.length + ' of ' + list.length : '0 calls';
+    document.getElementById('cards').hidden = view !== 'cards';
+    document.getElementById('tbl').hidden = view !== 'table';
+    document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+  };
+  const stats = () => {
+    const att = C.filter(c => c.level !== 'normal').length, sc = C.filter(c => c.score != null);
+    document.getElementById('nLive').textContent = C.length;
+    document.getElementById('sAtt').textContent = att; document.getElementById('tAtt').textContent = att;
+    document.getElementById('sAvg').textContent = Math.round(sc.reduce((a, c) => a + c.score, 0) / sc.length);
+    document.getElementById('sLong').textContent = fmt(Math.max(...C.map(c => c.dur)));
+  };
+
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+  }));
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.v; try { localStorage.setItem('liveView', view); } catch (e) {} render();
+  }));
+  q.addEventListener('input', render); team.addEventListener('change', render);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-listen]'); if (!b) return;
+    const id = b.dataset.listen; listening.has(id) ? listening.delete(id) : listening.add(id); render();
+  });
+
+  setInterval(() => {
+    C.forEach(c => c.dur++);
+    document.querySelectorAll('.t[data-cid]').forEach(el => { const c = C.find(x => x.cid === el.dataset.cid); if (c) el.textContent = fmt(c.dur); });
+    document.getElementById('sLong').textContent = fmt(Math.max(...C.map(c => c.dur)));
+  }, 1000);
+
+  stats(); render();
+}
+</script>
+</body>
+</html>
