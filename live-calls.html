@@ -170,6 +170,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
 <div class="row"><button class="btn" type="button" id="mNo">Cancel</button><button class="btn red" type="button" id="mYes">End call</button></div>
 </div></div>
 <script src="sidebar.js"></script>
+<script src="phone.js"></script>
 <script>
 {
   // level: critical | high | normal ; dur = seconds on call when the page opened
@@ -204,8 +205,8 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
     '<div class="alert ' + c.level + '">' + icon(c.level) + '<span>' + (c.alert ? '<b>' + LV[c.level] + ' alert</b>' + c.alert : 'NaraFX is listening for the next meaningful signal.') + '</span></div>' +
     '<div class="meters"><span class="meter">' + ring(c.score) + 'Score</span><span class="meter">' + ring(c.q) + 'Interaction quality</span></div>' +
     '<div class="acts"><button class="btn lis" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button>' +
-    '<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>Voice whisper</button>' +
-    '<button class="btn" type="button" data-menu="' + c.cid + '" aria-haspopup="menu" aria-expanded="false">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></article>';
+    '<a class="btn" data-sup style="text-decoration:none" href="active-call.html?id=' + c.cid + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>Voice whisper</a>' +
+    '<button class="btn" type="button" data-sup data-menu="' + c.cid + '" aria-haspopup="menu" aria-expanded="false">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></article>';
 
   const row = c => '<tr class="' + c.level + '"><td style="padding-left:16px"><div class="ag"><span class="av">' + c.ini + '</span><div><b>' + c.name + '</b><div style="font-size:12px;color:#64748B">' + c.team + ' · Ext ' + c.ext + '</div></div></div></td>' +
     '<td class="mono" style="font-size:13px">' + c.cid + '</td>' +
@@ -215,7 +216,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
     '<td>' + (c.score == null ? '<span class="proc">Processing…</span>' : ring(c.score)) + '</td>' +
     '<td><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span></td>' +
     '<td>' + (c.q == null ? '<span class="proc">Processing…</span>' : '<span class="qbar"><b>' + c.q + '</b><i><em style="width:' + c.q + '%"></em></i></span>') + '</td>' +
-    '<td><div style="display:flex;gap:6px"><button class="btn" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '" style="height:36px">' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button><button class="btn" type="button" data-menu="' + c.cid + '" aria-haspopup="menu" aria-expanded="false" aria-label="Call actions for ' + c.name + '" style="height:36px;width:36px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></td></tr>';
+    '<td><div style="display:flex;gap:6px"><button class="btn" type="button" data-listen="' + c.cid + '" aria-pressed="' + listening.has(c.cid) + '" style="height:36px">' + (listening.has(c.cid) ? 'Listening…' : 'Listen') + '</button><button class="btn" type="button" data-sup data-menu="' + c.cid + '" aria-haspopup="menu" aria-expanded="false" aria-label="Call actions for ' + c.name + '" style="height:36px;width:36px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></td></tr>';
 
   const render = () => {
     const list = shown();
@@ -243,7 +244,10 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
   q.addEventListener('input', render); team.addEventListener('change', render);
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-listen]'); if (!b) return;
-    const id = b.dataset.listen; listening.has(id) ? listening.delete(id) : listening.add(id); render();
+    const id = b.dataset.listen, c = C.find(x => x.cid === id);
+    if (listening.has(id)) { naraPhone.close(); return; }
+    listening.clear(); Object.keys(mode).forEach(k => delete mode[k]); listening.add(id); render();
+    naraPhone.open({ ini: c.ini, name: c.name, team: c.team, ext: c.ext, mode: 'listen', onEnd: () => { listening.delete(id); render(); } });
   });
 
   const menu = document.getElementById('menu'), modal = document.getElementById('modal');
@@ -271,8 +275,9 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
         document.getElementById('mP').textContent = 'This ends the call between ' + c.name + ' and the customer for both of them. You can\'t undo this.';
         modal.hidden = false; modal.dataset.cid = c.cid; document.getElementById('mNo').focus();
       } else {
-        mode[c.cid] = mode[c.cid] === act || (act === 'conf' && mode[c.cid] === 'conf') ? undefined : (act === 'silent' ? 'silent' : 'conf');
-        render(); toast(mode[c.cid] ? (act === 'silent' ? 'Silently monitoring ' + c.name + "'s call" : 'You joined ' + c.name + "'s call") : 'You left ' + c.name + "'s call");
+        Object.keys(mode).forEach(k => delete mode[k]); listening.clear();
+        mode[c.cid] = act === 'silent' ? 'silent' : 'conf'; render();
+        naraPhone.open({ ini: c.ini, name: c.name, team: c.team, ext: c.ext, mode: act === 'silent' ? 'listen' : 'talk', onEnd: () => { delete mode[c.cid]; render(); } });
       }
       return;
     }

@@ -5,9 +5,14 @@
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const root = document.documentElement;
 
+  /* ---------- Role: Voice whisper and call actions are for team leads and managers only ---------- */
+  const role = get('naraRole', 'admin');
+  if (role !== 'lead' && role !== 'manager') root.classList.add('no-sup');
+
   /* ---------- Dark mode ---------- */
   const css = document.createElement('style');
   css.textContent =
+    'html.no-sup [data-sup]{display:none!important}' +
     'html.dark{filter:invert(.9) hue-rotate(180deg);background:#fff}' +
     'html.dark img,html.dark video,html.dark .keep-color{filter:invert(1) hue-rotate(180deg)}' +
     '[style*="-9999px"],.sr{position:absolute!important;left:auto!important;right:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}' +
@@ -84,6 +89,11 @@
     'Silent monitoring': 'مراقبة صامتة', 'Hear the call without being heard': 'استمع للمكالمة دون أن يسمعك أحد', 'Join conference': 'الانضمام للمكالمة',
     'Agent and customer can hear you': 'يسمعك الموظف والعميل', 'End call': 'إنهاء المكالمة', 'Ends the call for the agent and customer': 'ينهي المكالمة للموظف والعميل',
     'End this call?': 'إنهاء هذه المكالمة؟', 'Cancel': 'إلغاء', 'In conference': 'في المكالمة', 'Notifications': 'الإشعارات',
+    'Send message': 'إرسال رسالة', 'Active call': 'مكالمة نشطة', 'Live transcript': 'النص المباشر', 'Voice activity': 'نشاط الصوت', 'Now · Live tip': 'الآن · نصيحة مباشرة',
+    'Guide': 'إرشاد', 'Say': 'قل', 'Tip history': 'سجل النصائح', 'Stop whisper': 'إيقاف الهمس', 'Send': 'إرسال', 'Hang up': 'إنهاء', 'Mute': 'كتم', 'Hold': 'انتظار', 'Keypad': 'لوحة الأرقام',
+    'Your status': 'حالتك', 'Active': 'نشط', 'Good': 'جيد', 'Listening': 'استماع', 'Whispering': 'همس', 'Talking': 'تحدث', 'AFAQ Phone': 'هاتف آفاق', 'Status': 'الحالة',
+    'Agent speaking': 'الموظف يتحدث', 'Client speaking': 'العميل يتحدث', 'Write a message to the agent…': 'اكتب رسالة للموظف…',
+    "You're whispering. Only the agent can hear you.": 'أنت تهمس الآن. الموظف فقط يسمعك.',
     'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];
