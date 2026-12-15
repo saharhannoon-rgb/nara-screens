@@ -55,8 +55,8 @@
   @media(max-width:900px){.app{flex-direction:column}#nav{position:static;height:auto;width:100%}#nav nav{display:none}#nav.open nav{display:block}#nav .user{display:none}}
   `;
   /* What each role does NOT see in the menu. */
-  const HIDE = { admin: [], manager: ['managers', 'cdr-report'], lead: [], agent: [] };
-  const BRAND = { manager: 'NaraFX' };
+  const HIDE = { admin: [], manager: ['managers', 'cdr-report'], lead: ['teams', 'managers', 'cdr-report'], agent: [] };
+  const BRAND = { manager: 'NaraFX', lead: 'NaraFX' };
   const LIVE_NOW = 6;
   let ROLE = 'admin'; try { ROLE = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
   const hidden = HIDE[ROLE] || [];
