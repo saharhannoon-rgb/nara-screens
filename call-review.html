@@ -73,6 +73,19 @@ a{color:#0B6E99}
 .br .t{height:10px;border-radius:999px;background:#EEF2F6;overflow:hidden}.br .t i{display:block;height:100%;border-radius:999px}
 .br b{text-align:right}
 @media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:40}
+#chat{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#FFFFFF;border-left:1px solid #E2E8F0;z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.12)}
+#chat[hidden],.scrim[hidden]{display:none}
+#chat .ch{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid #E2E8F0}
+#chat .ch b{display:block;font-size:17px}
+#chat .ch small{font-size:13px;color:#64748B}
+#chat .x{margin-left:auto;width:36px;height:36px;border-radius:8px;border:none;background:transparent;color:#475569;display:flex;align-items:center;justify-content:center}
+#chat .x:hover{background:#F1F5F9}
+#chat .cb{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+#chat .none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border-radius:16px;background:#F3F8FB;color:#475569;font-size:14px}
+#chat .info{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#EEF4FF;border:1px solid #D6E2FB;font-size:14px;line-height:1.5;color:#1E3A6E}
+#chat .cf{padding:14px 20px;border-top:1px solid #E2E8F0;display:flex;gap:8px}
+#chat .cf input{flex:1;height:42px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;padding:0 12px;font-size:15px;color:#94A3B8}
 </style>
 </head>
 <body>
@@ -124,7 +137,7 @@ a{color:#0B6E99}
 </div>
 <span class="time mono" id="time">0:00 / 1:04</span>
 <button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Transcript</button>
-<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Whisper history</button>
+<button class="btn" type="button" id="chatBtn" aria-controls="chat" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Call chat</button>
 <button class="btn" type="button" aria-label="Download recording" style="width:40px;padding:0;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
 </section>
 
@@ -183,6 +196,19 @@ a{color:#0B6E99}
 </div>
 </div>
 </div>
+<div class="scrim" id="scrim" hidden></div>
+<aside id="chat" role="dialog" aria-modal="true" aria-labelledby="chatT" hidden>
+<div class="ch">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true" style="margin-top:2px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+<div><b id="chatT">Call chat</b><small>Call ended · read-only</small></div>
+<button class="x" type="button" id="chatX" aria-label="Close call chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="cb">
+<div class="none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>No messages during this call</div>
+<div class="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>This call has ended. You can read past messages, but you can't send new ones.</span></div>
+</div>
+<div class="cf"><input type="text" disabled aria-label="Message" placeholder="Messages are closed for this call"></div>
+</aside>
 <script src="sidebar.js"></script>
 <script>
 {
@@ -211,6 +237,12 @@ a{color:#0B6E99}
   });
   tl.addEventListener('click', e => { const r = tl.getBoundingClientRect(); t = (e.clientX - r.left) / r.width * D; draw(); });
   tl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { t = Math.min(D, t + 5); draw(); } if (e.key === 'ArrowLeft') { t = Math.max(0, t - 5); draw(); } });
+  const chat = document.getElementById('chat'), scrim = document.getElementById('scrim'), cbtn = document.getElementById('chatBtn'), cx = document.getElementById('chatX');
+  const setChat = (on) => { chat.hidden = !on; scrim.hidden = !on; cbtn.setAttribute('aria-expanded', on); if (on) cx.focus(); else cbtn.focus(); };
+  cbtn.addEventListener('click', () => setChat(true));
+  cx.addEventListener('click', () => setChat(false));
+  scrim.addEventListener('click', () => setChat(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) setChat(false); });
   draw();
 }
 </script>
