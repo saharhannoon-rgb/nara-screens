@@ -148,7 +148,7 @@ button.ic{cursor:pointer}
   const go = () => {
     const r = document.querySelector('input[name=role]:checked').value;
     try { localStorage.setItem('naraRole', r); } catch (e) {}
-    location.href = 'advanced-dashboard.html';
+    location.href = r === 'agent' ? 'live-calls.html' : 'advanced-dashboard.html';
   };
   const em = document.getElementById('em'), err = document.getElementById('err');
   [em, pw].forEach(i => i.addEventListener('input', () => { err.textContent = ''; }));

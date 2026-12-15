@@ -56,10 +56,13 @@
   `;
   /* What each role does NOT see in the menu. */
   const HIDE = { admin: [], manager: ['managers', 'cdr-report'], lead: ['teams', 'managers', 'cdr-report'], agent: [] };
-  const BRAND = { manager: 'NaraFX', lead: 'NaraFX' };
+  const BRAND = { manager: 'NaraFX', lead: 'NaraFX', agent: 'NaraFX' };
   const LIVE_NOW = 6;
   let ROLE = 'admin'; try { ROLE = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
   const hidden = HIDE[ROLE] || [];
+  /* Agents get a single short section. */
+  const AGENT_MENU = [['My day', [['dashboard', 'Dashboard', 'grid'], ['live-calls', 'Live calls', 'live'], ['call-history', 'Call history', 'history']]]];
+  const menu = ROLE === 'agent' ? AGENT_MENU : MENU;
   const el = document.getElementById('nav');
   if (el) {
     const active = el.dataset.active;
@@ -68,12 +71,12 @@
     el.innerHTML =
       '<div class="top"><div class="brand"><b>' + (BRAND[ROLE] || 'AFAQ') + '</b><small>Powered by Convext</small></div>' +
       '<button class="toggle" type="button" aria-label="Collapse menu" title="Collapse menu">' + svg('panel') + '</button></div>' +
-      '<nav>' + MENU.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
+      '<nav>' + menu.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
         const ready = READY.includes(id);
-        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'live-calls' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
+        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'live-calls' && ROLE !== 'agent' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('') : ''; }).join('') + '</nav>' +
       (() => {
-        const R = { admin: ['Afaq Admin', 'Administrator', 'AA'], manager: ['Afaq Manager', 'Manager', 'AM'], lead: ['Afaq Team Lead', 'Team lead', 'TL'], agent: ['Afaq Agent', 'Agent', 'AG'] };
+        const R = { admin: ['Afaq Admin', 'Administrator', 'AA'], manager: ['Afaq Manager', 'Manager', 'AM'], lead: ['Afaq Team Lead', 'Team lead', 'TL'], agent: ['Afaq Agent', 'Retention agent', 'AG'] };
         let r = 'admin'; try { r = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
         const u = R[r] || R.admin;
         return '<div class="user"><span class="av">' + u[2] + '</span><div class="who"><b>' + u[0] + '</b><small>' + u[1] + '</small></div>' +
