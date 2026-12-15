@@ -1,0 +1,83 @@
+/* Shared side menu. Each page has <aside id="nav" data-active="page-id"></aside>. */
+{
+  const ICON = {
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    chart: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    leads: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h6"/>',
+    live: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    monitor: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+    agentDash: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+    agents: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.6-1.6-4.7-4-5.6"/>',
+    teams: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="8" width="7" height="12" rx="1.5"/>',
+    managers: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    report: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+    panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
+  };
+  const MENU = [
+    ['My day', [['dashboard', 'Dashboard', 'grid'], ['advanced-dashboard', 'Advanced dashboard', 'chart']]],
+    ['Clients', [['lead-management', 'Lead management', 'leads']]],
+    ['Calls', [['live-calls', 'Live calls', 'live'], ['call-history', 'Call history', 'history']]],
+    ['Agents', [['agent-monitoring', 'Agent monitoring', 'monitor'], ['agent-dashboard', 'Agent dashboard', 'agentDash'], ['agents', 'Agents', 'agents'], ['teams', 'Teams', 'teams'], ['managers', 'Managers', 'managers'], ['agent-targets', 'Agent targets', 'target']]],
+    ['Reports', [['cdr-report', 'CDR report', 'report']]]
+  ];
+  /* Pages that exist in this repo; others show as "soon". */
+  const READY = ['call-history'];
+
+  const svg = (k) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
+  const css = `
+  .app{display:flex;min-height:100vh}
+  .app>.page{flex:1;min-width:0}
+  #nav{position:sticky;top:0;height:100vh;width:248px;flex:none;box-sizing:border-box;background:#FFFFFF;border-right:1px solid #E2E8F0;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;transition:width .15s}
+  #nav .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 14px 16px;border-bottom:1px solid #EEF2F6}
+  #nav .brand b{display:block;font-size:16px;color:#0F172A;letter-spacing:-.01em}
+  #nav .brand small{font-size:11px;color:#64748B}
+  #nav .toggle{width:36px;height:36px;border-radius:8px;border:none;background:transparent;color:#475569;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  #nav .toggle:hover,#nav a:hover{background:#F1F5F9}
+  #nav nav{flex:1;overflow-y:auto;padding:8px 10px}
+  #nav h3{margin:14px 8px 6px;font-size:12px;font-weight:600;color:#64748B}
+  #nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;color:#334155;font-size:14px;font-weight:500;text-decoration:none}
+  #nav a.on{background:#E6F2F8;color:#0B4F6E;font-weight:600}
+  #nav a.on svg{color:#0B6E99}
+  #nav a .soon{margin-left:auto;font-size:11px;color:#94A3B8;font-weight:500}
+  #nav .user{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #EEF2F6}
+  #nav .av{width:34px;height:34px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+  #nav .user b{display:block;font-size:14px;color:#0F172A}
+  #nav .user small{font-size:12px;color:#64748B}
+  #nav.mini{width:68px}
+  #nav.mini .brand,#nav.mini h3,#nav.mini .lbl,#nav.mini .soon,#nav.mini .who{display:none}
+  #nav.mini .top{justify-content:center;padding:14px 0}
+  #nav.mini a{justify-content:center;padding:0}
+  #nav.mini h3+a,#nav.mini nav>a:first-child{margin-top:10px}
+  @media(max-width:900px){.app{flex-direction:column}#nav{position:static;height:auto;width:100%}#nav nav{display:none}#nav.open nav{display:block}#nav .user{display:none}}
+  `;
+  const el = document.getElementById('nav');
+  if (el) {
+    const active = el.dataset.active;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    el.setAttribute('aria-label', 'Main menu');
+    el.innerHTML =
+      '<div class="top"><div class="brand"><b>AFAQ</b><small>Powered by Convext</small></div>' +
+      '<button class="toggle" type="button" aria-label="Collapse menu" title="Collapse menu">' + svg('panel') + '</button></div>' +
+      '<nav>' + MENU.map(([sec, items]) => '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
+        const ready = READY.includes(id);
+        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
+      }).join('')).join('') + '</nav>' +
+      '<div class="user"><span class="av">AA</span><div class="who"><b>Afaq Admin</b><small>Administrator</small></div></div>';
+    const btn = el.querySelector('.toggle');
+    const setMini = (on) => {
+      const mobile = matchMedia('(max-width:900px)').matches;
+      if (mobile) { el.classList.toggle('open', on); return; }
+      el.classList.toggle('mini', on);
+      btn.setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu');
+      try { localStorage.setItem('navMini', on ? '1' : '0'); } catch (e) {}
+    };
+    let saved = false; try { saved = localStorage.getItem('navMini') === '1'; } catch (e) {}
+    if (saved && !matchMedia('(max-width:900px)').matches) setMini(true);
+    btn.addEventListener('click', () => {
+      const mobile = matchMedia('(max-width:900px)').matches;
+      setMini(mobile ? !el.classList.contains('open') : !el.classList.contains('mini'));
+    });
+  }
+}

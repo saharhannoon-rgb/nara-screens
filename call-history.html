@@ -18,12 +18,15 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 </style>
 </head>
 <body>
+<div class="app">
+<aside id="nav" data-active="call-history"></aside>
+<div class="page">
 <div style="font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F3F8FB; min-height: 1080px; box-sizing: border-box; padding: 16px 28px 40px">
 <div style="max-width: 1384px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px">
-<a href="#" style="color: #475569; text-decoration: none">Calls</a>
+<span style="color: #475569">Calls</span>
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 <span style="font-weight: 600">Call history</span>
 </nav>
@@ -204,6 +207,9 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 
 </div>
 </div>
+</div>
+</div>
+<script src="sidebar.js"></script>
 <script>
 document.querySelectorAll('[aria-label="Date range"] button').forEach(function(b,_,all){b.addEventListener('click',function(){all.forEach(function(x){x.style.background='transparent';x.style.color='#475569';x.style.fontWeight='500'});b.style.background='#0B6E99';b.style.color='#FFFFFF';b.style.fontWeight='600'})});
 </script>
