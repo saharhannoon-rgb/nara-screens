@@ -123,8 +123,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <div style="display: flex; align-items: center; gap: 8px">
 <button style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Customize columns</button>
 <div role="group" aria-label="View" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px; background: #EEF2F6">
-<button aria-label="Table view" style="width: 34px; height: 32px; border-radius: 7px; border: none; background: #FFFFFF; color: #0B6E99; box-shadow: 0 1px 2px rgba(15,23,42,.12); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18"/></svg></button>
-<button aria-label="Card view" style="width: 34px; height: 32px; border-radius: 7px; border: none; background: transparent; color: #475569; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+<button type="button" id="vt" aria-pressed="true" aria-label="Table view" style="width: 34px; height: 32px; border-radius: 7px; border: none; background: #FFFFFF; color: #0B6E99; box-shadow: 0 1px 2px rgba(15,23,42,.12); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18"/></svg></button>
+<button type="button" id="vc" aria-pressed="false" aria-label="Card view" style="width: 34px; height: 32px; border-radius: 7px; border: none; background: transparent; color: #475569; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
 </div>
 </div>
 </div>
@@ -319,6 +319,161 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 </tbody>
 </table>
 </div>
+<style>
+#cards{display:none;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start;gap:16px;padding:16px;background:#F8FAFC;border-top:1px solid #E2E8F0}
+.cv-on #cards{display:grid}.cv-on .tw{display:none}
+.cc{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cc:hover{border-color:#B6D7E8;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.cc header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cc .ag small{display:block;font-size:12px;color:#64748B;margin-top:2px}
+.cc .mid{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#F8FAFC}
+.ring{position:relative;width:56px;height:56px}.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.sl{font-size:13px;color:#64748B}
+.cp{text-align:right}.cp b{display:block;font-size:26px;line-height:1}.cp span{font-size:12px;color:#64748B}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.kv{margin:0;display:grid;gap:6px}.kv div{display:flex;justify-content:space-between;gap:12px;font-size:13px}.kv dt{color:#64748B}.kv dd{margin:0;text-align:right;color:#0F172A}
+.kv code{font-family:ui-monospace,monospace;font-size:11px;color:#475569;word-break:break-all}
+.cins{border:1px solid #D7EAF3;background:#F2F9FC;border-radius:12px;padding:10px 12px}
+.cins .h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#0B6E99;margin-bottom:4px}
+.cins p{margin:0;font-size:13px;line-height:19px;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cc details{border-top:1px solid #EEF2F6;padding-top:10px}
+.cc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:14px;font-weight:600;min-height:32px}
+.cc summary::-webkit-details-marker{display:none}
+.cc details[open] summary svg{transform:rotate(180deg)}
+.cc details .kv{margin-top:8px}
+</style>
+<div id="cards">
+<article class="cc">
+<header><div class="ag"><span class="av">KM</span><div><b>Khadhir Mo</b><small>12:43 PM · 8:16 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 36%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="88.5" transform="rotate(-90 28 28)"/></svg><span>36</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">5%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Fear of fraud and manipulation</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">The agent contacted the customer from Afaq Investment Company after finding his archived file with available financial support. The customer…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••98408</dd></div><div><dt>Interaction quality</dt><dd>70%</dd></div><div><dt>Call ID</dt><dd><code>f8c56389-6c22-49ca-964e-8d3a6dcdf80b</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">MH</span><div><b>Musa Ha</b><small>12:43 PM · 1:04 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 39%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="84.3" transform="rotate(-90 28 28)"/></svg><span>39</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">5%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Busyness / lack of time</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">The agent contacted the customer regarding a previous investment appointment, but the customer declined due to being…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••14323</dd></div><div><dt>Interaction quality</dt><dd>70%</dd></div><div><dt>Call ID</dt><dd><code>fa736e89-dca4-463b-bea2-0985a2aaa4f3</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">FT</span><div><b>Fatima Ta</b><small>12:39 PM · 6:56 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 58%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#D97706" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="58.1" transform="rotate(-90 28 28)"/></svg><span>58</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B45309">65%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#DCFCE7;color:#166534">Positive</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Lack of liquidity / funds</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">Agent Fatima contacted the customer to explain the trading mechanism at Afaq Trading Company, highlighting a minimum entry of 94…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••88855</dd></div><div><dt>Interaction quality</dt><dd>85%</dd></div><div><dt>Call ID</dt><dd><code>8a756fde-14b0-4738-a7e6-cbb4ede7220e</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">SA</span><div><b>Salsabil Al…</b><small>12:39 PM · 1:53 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 33%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="92.6" transform="rotate(-90 28 28)"/></svg><span>33</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">5%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Offer not suitable / lack of interest</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">The agent contacted the customer to activate her inactive wallet. The customer explained that she had previously declined the service in an…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••80430</dd></div><div><dt>Interaction quality</dt><dd>80%</dd></div><div><dt>Call ID</dt><dd><code>d31b42a4-1ab0-4a25-855b-d589d2ae8dd7</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">AA</span><div><b>Ablaa Ali</b><small>12:35 PM · 1:46 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 17%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="114.7" transform="rotate(-90 28 28)"/></svg><span>17</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">0%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Rejection of investment / preference for consumption</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">Agent Abla made a marketing call to the customer on behalf of Afak Global Trading and Investment Company. The customer immediately…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••39919</dd></div><div><dt>Interaction quality</dt><dd>70%</dd></div><div><dt>Call ID</dt><dd><code>ef4e21dc-c104-49bd-9db5-f77cf27c5275</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">RK</span><div><b>Reham Kh</b><small>12:35 PM · 1:54 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 64%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#D97706" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="49.8" transform="rotate(-90 28 28)"/></svg><span>64</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B45309">65%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#DCFCE7;color:#166534">Positive</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Work schedule and inability to focus</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">Agent Reham from Afaq Platform contacted the customer regarding his interest in trading. The customer explained he is currently at work and…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••79534</dd></div><div><dt>Interaction quality</dt><dd>85%</dd></div><div><dt>Call ID</dt><dd><code>58d52559-b3df-4d44-adac-641ebfb79988</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">WS</span><div><b>Wiam Sa</b><small>12:30 PM · 1:55 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 31%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="95.4" transform="rotate(-90 28 28)"/></svg><span>31</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">5%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Fear of capital loss (due to past experience)</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">Agent Wisam called the customer to follow up on a previous request to cancel his account. Wisam attempted to explore the reasons for…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">961•••58604</dd></div><div><dt>Interaction quality</dt><dd>70%</dd></div><div><dt>Call ID</dt><dd><code>a2f7118c-dedc-4295-9e56-06cada6c847d</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">SA</span><div><b>Salsabil Al…</b><small>12:30 PM · 1:32 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 58%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#D97706" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="58.1" transform="rotate(-90 28 28)"/></svg><span>58</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B45309">60%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Not ready / bad timing</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">The agent from Afaq Company called to verify the customer&#x27;s identity, discovering a mismatch between the registered name and her…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••77722</dd></div><div><dt>Interaction quality</dt><dd>85%</dd></div><div><dt>Call ID</dt><dd><code>70e54213-af8e-4f9a-8b6b-b17e4b5bce2b</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">MH</span><div><b>Musa Ha</b><small>12:29 PM · 1:24 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 0%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 28 28)"/></svg><span>0</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">0%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>None detected</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">A very short call was recorded containing only one word from the customer: &#x27;additional&#x27; (إضافية). There is no agent interaction or clear…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••82160</dd></div><div><dt>Interaction quality</dt><dd>20%</dd></div><div><dt>Call ID</dt><dd><code>1c7ec8ba-ad2d-4349-94bb-a7c2844ce578</code></dd></div></dl></details>
+</article>
+<article class="cc">
+<header><div class="ag"><span class="av">BA</span><div><b>Bechir Ab</b><small>12:29 PM · 1:18 min</small></div></div><span class="pill" style="background:#FEE2E2;color:#991B1B">Lost</span></header>
+<div class="mid">
+<div class="ring" role="img" aria-label="Score 47%"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="73.3" transform="rotate(-90 28 28)"/></svg><span>47</span></div>
+<div class="sl">Score</div>
+<div class="cp"><b style="color:#B91C1C">15%</b><span>Close probability</span></div>
+</div>
+<div class="chips"><span class="pill" style="background:#DCFCE7;color:#166534">Positive</span><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></div>
+<dl class="kv"><div><dt>Objection</dt><dd>Self-trial without account</dd></div><div><dt>Effective</dt><dd style="color:#B91C1C;font-weight:600">No</dd></div></dl>
+<div class="cins"><div class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Afaq insights</div><p dir="auto">Agent Salem called the customer to check on his well-being and follow up on opening a bank account for trading. The customer clarified…</p></div>
+<details><summary>Client details<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<dl class="kv"><div><dt>Client ID</dt><dd class="num">9665•••36573</dd></div><div><dt>Interaction quality</dt><dd>80%</dd></div><div><dt>Call ID</dt><dd><code>2390f240-b380-44f1-aa1d-f9b1ea02ae47</code></dd></div></dl></details>
+</article>
+</div>
 <div class="pg">
 <label>Rows per page <select aria-label="Rows per page"><option selected>10</option><option>25</option><option>50</option><option>100</option></select></label>
 <span style="font-size:14px;color:#475569">1–10 of 2,317 calls</span>
@@ -349,6 +504,21 @@ document.querySelectorAll('[aria-label="Date range"] button').forEach(function(b
   };
   fix();
   const ro = new ResizeObserver(fix); ro.observe(document.querySelector('.tw table'));
+}
+</script>
+<script>
+{
+  const sec = document.querySelector('.tw').closest('section'), vt = document.getElementById('vt'), vc = document.getElementById('vc');
+  const on = 'background:#FFFFFF;color:#0B6E99;box-shadow:0 1px 2px rgba(15,23,42,.12)', off = 'background:transparent;color:#475569;box-shadow:none';
+  const set = (cards) => {
+    sec.classList.toggle('cv-on', cards);
+    vt.style.cssText += ';' + (cards ? off : on); vc.style.cssText += ';' + (cards ? on : off);
+    vt.setAttribute('aria-pressed', !cards); vc.setAttribute('aria-pressed', cards);
+    try { localStorage.setItem('callView', cards ? 'cards' : 'table'); } catch (e) {}
+  };
+  let v = 'table'; try { v = localStorage.getItem('callView') || 'table'; } catch (e) {}
+  set(v === 'cards');
+  vt.addEventListener('click', () => set(false)); vc.addEventListener('click', () => set(true));
 }
 </script>
 </body>
