@@ -29,7 +29,7 @@
   const css = `
   .app{display:flex;min-height:100vh}
   .app>.page{flex:1;min-width:0}
-  #nav{position:sticky;top:0;height:100vh;width:248px;flex:none;box-sizing:border-box;background:#FFFFFF;border-right:1px solid #E2E8F0;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;transition:width .15s}
+  #nav{position:sticky;top:0;height:100vh;width:248px;flex:none;align-self:flex-start;box-sizing:border-box;background:#FFFFFF;border-right:1px solid #E2E8F0;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;transition:width .15s}
   #nav .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 14px 16px;border-bottom:1px solid #EEF2F6}
   #nav .brand b{display:block;font-size:16px;color:#0F172A;letter-spacing:-.01em}
   #nav .brand small{font-size:11px;color:#64748B}

@@ -15,6 +15,7 @@ button{cursor:pointer}
 select,input{height:38px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;padding:0 10px;box-sizing:border-box}
 th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:12px 10px;border-bottom:1px solid #E2E8F0;white-space:nowrap;background:#F8FAFC}
 td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+.fl>select,.fl>label{flex:0 1 168px}
 </style>
 </head>
 <body>
@@ -22,7 +23,7 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <aside id="nav" data-active="call-history"></aside>
 <div class="page">
 <div style="font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F3F8FB; min-height: 1080px; box-sizing: border-box; padding: 16px 28px 40px">
-<div style="max-width: 1384px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 18px">
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px">
@@ -70,7 +71,7 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <button style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 9px; border: none; background: transparent; color: #475569; font-size: 14px; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset filters</button>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">
+<div class="fl" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 <label style="position: relative; display: flex">
 <span style="position: absolute; left: -9999px">Search calls</span>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true" style="position: absolute; left: 10px; top: 11px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -84,9 +85,6 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <select aria-label="Sentiment"><option>All sentiment</option><option>Positive</option><option>Neutral</option><option>Negative</option></select>
 <select aria-label="Risk profile"><option>All risk profiles</option><option>Clear</option><option>Flagged</option></select>
 <select aria-label="Outcome"><option>All outcomes</option><option>Yes</option><option>No</option></select>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 
 <div style="display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border: 1px solid #E2E8F0; border-radius: 10px; background: #F8FAFC">
 <span style="font-size: 13px; font-weight: 600; color: #334155; white-space: nowrap">Score %</span>
@@ -132,7 +130,7 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 </div>
 <style>
 .tw{overflow-x:auto}
-.tw table{width:100%;border-collapse:separate;border-spacing:0;min-width:1500px}
+.tw table{width:100%;border-collapse:separate;border-spacing:0;min-width:2000px}
 .tw th,.tw td{background:#FFFFFF}
 .tw th{background:#F8FAFC}
 .st{position:sticky;z-index:1}
@@ -149,6 +147,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 .sc{display:flex;align-items:center;gap:8px}.sc b{width:36px}
 .bar{width:56px;height:6px;border-radius:999px;background:#E2E8F0;overflow:hidden;display:block}.bar i{display:block;height:100%;border-radius:999px}
 .obj{min-width:200px;max-width:240px;line-height:20px;color:#334155}
+.ins{display:flex;gap:8px;align-items:flex-start;width:420px}.ins svg{flex:none;margin-top:3px}.ins p{margin:0;font-size:13px;line-height:19px;color:#334155;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cid code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#475569;white-space:nowrap}
 .ai button{width:36px;height:36px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0B6E99;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ai button:hover{background:#E6F2F8}
 .pg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #E2E8F0}
@@ -163,7 +163,7 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <div class="tw">
 <table>
 <thead><tr>
-<th class="st st1">Agent</th><th class="st st2">Client ID</th><th class="st st3">Time <span aria-hidden="true">↓</span></th><th>Call type</th><th>Score</th><th>Client sentiment</th><th>Interaction quality</th><th>Primary objection</th><th>Effective</th><th>Risk profile</th><th>Close probability</th><th><span style="position:absolute;left:-9999px">AI insights</span>AI</th>
+<th class="st st1">Agent</th><th class="st st2">Client ID</th><th class="st st3">Time <span aria-hidden="true">↓</span></th><th>Call type</th><th>Score</th><th>Client sentiment</th><th>Interaction quality</th><th>Primary objection</th><th>Effective</th><th>Risk profile</th><th>Close probability</th><th>Afaq insights</th><th>Call ID</th>
 </tr></thead>
 <tbody>
 <tr>
@@ -178,7 +178,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
 <td style="color:#B91C1C;font-weight:600">5%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Reham Kh's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><span style="color:#94A3B8">—</span></td>
+<td class="cid"><span style="color:#94A3B8">—</span></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">AA</span><b>Adliyeh Ai</b></div></td>
@@ -192,7 +193,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
 <td style="color:#B91C1C;font-weight:600">0%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Adliyeh Ai's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><span style="color:#94A3B8">—</span></td>
+<td class="cid"><span style="color:#94A3B8">—</span></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">AA</span><b>Ablaa Ali</b></div></td>
@@ -206,7 +208,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
 <td style="color:#B91C1C;font-weight:600">10%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Ablaa Ali's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><span style="color:#94A3B8">—</span></td>
+<td class="cid"><span style="color:#94A3B8">—</span></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">KM</span><b>Khadhir Mo</b></div></td>
@@ -220,7 +223,23 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
 <td style="color:#B91C1C;font-weight:600">5%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Khadhir Mo's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><div class="ins"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><p>The agent contacted the customer from Afaq Investment Company after finding his archived file with available financial support. The customer…</p></div></td>
+<td class="cid"><code>f8c56389-6c22-49ca-964e-8d3a6dcdf80b</code></td>
+</tr>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">MH</span><b>Musa Ha</b></div></td>
+<td class="st st2 num">9665•••14323</td>
+<td class="st st3"><div class="tm"><b>12:43 PM</b><span>Dec 15 · 1:04</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>39%</b><span class="bar"><i style="width:39%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#F1F5F9;color:#334155">Neutral</span></td>
+<td>70%</td>
+<td class="obj">Busyness / lack of time</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
+<td style="color:#B91C1C;font-weight:600">5%</td>
+<td class="insc"><div class="ins"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><p>The agent contacted the customer regarding a previous investment appointment, but the customer declined due to being…</p></div></td>
+<td class="cid"><code>fa736e89-dca4-463b-bea2-0985a2aaa4f3</code></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">FT</span><b>Fatima Ta</b></div></td>
@@ -234,7 +253,23 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
 <td style="color:#B45309;font-weight:600">65%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Fatima Ta's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><div class="ins"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><p>Agent Fatima contacted the customer to explain the trading mechanism at Afaq Trading Company, highlighting a minimum entry of 94…</p></div></td>
+<td class="cid"><code>8a756fde-14b0-4738-a7e6-cbb4ede7220e</code></td>
+</tr>
+<tr class="flag">
+<td class="st st1"><div class="ag"><span class="av">SA</span><b>Salsabil Al…</b></div></td>
+<td class="st st2 num">9665•••80430</td>
+<td class="st st3"><div class="tm"><b>12:39 PM</b><span>Dec 15 · 1:53</span><span class="pill" style="background:#DCFCE7;color:#166534">Ready</span></div></td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Sales</span></td>
+<td><div class="sc"><b>33%</b><span class="bar"><i style="width:33%;background:#DC2626"></i></span></div></td>
+<td><span class="pill" style="background:#FEE2E2;color:#991B1B">Negative</span></td>
+<td>80%</td>
+<td class="obj">Offer not suitable / lack of interest</td>
+<td style="color:#B91C1C;font-weight:600">No</td>
+<td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
+<td style="color:#B91C1C;font-weight:600">5%</td>
+<td class="insc"><div class="ins"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><p>The agent contacted the customer to activate her inactive wallet. The customer explained that she had previously declined the service in an…</p></div></td>
+<td class="cid"><code>d31b42a4-1ab0-4a25-855b-d589d2ae8dd7</code></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">RK</span><b>Reham Kh</b></div></td>
@@ -248,7 +283,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#DCFCE7;color:#166534">Clear</span></td>
 <td style="color:#B45309;font-weight:600">65%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Reham Kh's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><span style="color:#94A3B8">—</span></td>
+<td class="cid"><span style="color:#94A3B8">—</span></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">FT</span><b>Fatima Ta</b></div></td>
@@ -262,7 +298,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
 <td style="color:#B91C1C;font-weight:600">0%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Fatima Ta's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><span style="color:#94A3B8">—</span></td>
+<td class="cid"><span style="color:#94A3B8">—</span></td>
 </tr>
 <tr class="flag">
 <td class="st st1"><div class="ag"><span class="av">AA</span><b>Adliyeh Ai</b></div></td>
@@ -276,7 +313,8 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <td style="color:#B91C1C;font-weight:600">No</td>
 <td><span class="pill" style="background:#FEF3C7;color:#92400E">Flagged</span></td>
 <td style="color:#B91C1C;font-weight:600">5%</td>
-<td class="ai"><button type="button" aria-label="AI insights for Adliyeh Ai's call" title="AI insights"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></td>
+<td class="insc"><span style="color:#94A3B8">—</span></td>
+<td class="cid"><span style="color:#94A3B8">—</span></td>
 </tr>
 </tbody>
 </table>
@@ -299,6 +337,19 @@ td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-ali
 <script src="sidebar.js"></script>
 <script>
 document.querySelectorAll('[aria-label="Date range"] button').forEach(function(b,_,all){b.addEventListener('click',function(){all.forEach(function(x){x.style.background='transparent';x.style.color='#475569';x.style.fontWeight='500'});b.style.background='#0B6E99';b.style.color='#FFFFFF';b.style.fontWeight='600'})});
+</script>
+<script>
+{
+  const fix = () => {
+    const h = document.querySelectorAll('.tw thead th');
+    if (h.length < 3) return;
+    const l2 = h[0].offsetWidth, l3 = l2 + h[1].offsetWidth;
+    document.querySelectorAll('.tw .st2').forEach(c => c.style.left = l2 + 'px');
+    document.querySelectorAll('.tw .st3').forEach(c => c.style.left = l3 + 'px');
+  };
+  fix();
+  const ro = new ResizeObserver(fix); ro.observe(document.querySelector('.tw table'));
+}
 </script>
 </body>
 </html>
