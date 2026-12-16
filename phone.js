@@ -52,6 +52,8 @@
   #phTab .t i{width:8px;height:8px;border-radius:50%;background:currentColor}
   #phTab.break .t{color:#B45309}#phTab.offline .t{color:#475569}#phTab.oncall .t{color:#0B6E99}
   #phTab[hidden]{display:none}
+  #phTab{transition:right .15s,left .15s}#phTab.open{right:min(380px,100%);z-index:46}
+  html[dir=rtl] #phTab.open{right:auto;left:min(380px,100%)}
   #phone .ph-note{font-size:13px;color:#475569;line-height:1.5;text-align:center}
   `;
   document.head.appendChild(css);
@@ -139,7 +141,7 @@
   const canDial = role === 'lead' || role === 'manager' || role === 'agent';
   const canSupervise = role === 'lead' || role === 'manager';
   let tab = null;
-  function setTabText() { if (!tab) return; tab.querySelector('.t span').textContent = cur ? 'On call' : ST[status][0]; tab.className = cur ? 'oncall' : ST[status][1]; tab.setAttribute('aria-label', 'Phone: ' + (cur ? 'On call' : ST[status][0])); }
+  function setTabText() { if (!tab) return; tab.querySelector('.t span').textContent = cur ? 'On call' : ST[status][0]; tab.className = (cur ? 'oncall' : ST[status][1]) + (el.hidden ? '' : ' open'); tab.setAttribute('aria-label', 'Phone: ' + (cur ? 'On call' : ST[status][0])); }
   const setStatus = s2 => {
     status = s2; try { localStorage.setItem('naraStatus', s2); } catch (e) {}
     $('phSt').className = 'ph-st ' + ST[s2][1]; $('phStT').textContent = ST[s2][0];
@@ -160,6 +162,8 @@
     tab.innerHTML = '<span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="t"><i></i><span></span></span>';
     document.body.appendChild(tab);
     tab.addEventListener('click', () => el.hidden ? naraPhone.openIdle() : hide());
+    const sync = () => { if (tab) { tab.classList.toggle('open', !el.hidden); tab.setAttribute('aria-expanded', !el.hidden); } };
+    new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['hidden'] }); sync();
     setTabText();
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount();
