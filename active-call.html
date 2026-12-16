@@ -20,6 +20,8 @@ a{color:#0B6E99}
 .btn:hover{border-color:#94A3B8}
 .btn.pri{border:none;background:#0B6E99;color:#FFFFFF}
 .btn[aria-pressed=true]{background:#0B6E99;border-color:#0B6E99;color:#fff}
+.btn.play{border-color:#0B6E99;color:#0B6E99;font-weight:600}
+.btn.play[aria-pressed=true]{background:#E8F3F8;color:#064E6F}
 .btn.wh[aria-pressed=true]{background:#6D28D9;border-color:#6D28D9}
 .card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px}
 .hero{padding:20px 22px;display:flex;flex-direction:column;gap:18px}
@@ -152,6 +154,7 @@ html[dir=rtl] .clock{text-align:left}
 <div class="acts">
 <button class="btn" type="button" id="trBtn" aria-controls="tr" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Transcript</button>
 <button class="btn" type="button" id="lis" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span>Listen</span></button>
+<button class="btn play" type="button" id="play" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play recording</span></button>
 <button class="btn" type="button" id="msgBtn" aria-controls="chat" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Send message</button>
 <button class="btn wh" data-sup type="button" id="wh" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span>Voice whisper</span></button>
 <button class="btn" data-sup type="button" id="actBtn" aria-haspopup="menu" aria-expanded="false">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -299,11 +302,14 @@ html[dir=rtl] .clock{text-align:left}
 
   // Listen and whisper use the shared phone panel
   const lis = document.getElementById('lis'), wh = document.getElementById('wh'), whOn = document.getElementById('whOn');
-  const reset = () => { lis.setAttribute('aria-pressed', 'false'); lis.querySelector('span').textContent = 'Listen'; wh.setAttribute('aria-pressed', 'false'); wh.querySelector('span').textContent = 'Voice whisper'; whOn.hidden = true; };
+  const play = document.getElementById('play');
+  const setPlay = on => { play.setAttribute('aria-pressed', on); play.querySelector('span').textContent = on ? 'Pause recording' : 'Play recording'; play.querySelector('svg').innerHTML = on ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M8 5v14l11-7z"/>'; };
+  play.addEventListener('click', () => setPlay(play.getAttribute('aria-pressed') !== 'true'));
+  const reset = () => { lis.setAttribute('aria-pressed', 'false'); lis.querySelector('span').textContent = 'Listen'; wh.setAttribute('aria-pressed', 'false'); wh.querySelector('span').textContent = 'Voice whisper'; whOn.hidden = true; setPlay(false); play.hidden = true; };
   const start = mode => {
     reset();
     naraPhone.open({ ini, name, team, ext, mode, onEnd: reset });
-    if (mode === 'listen') { lis.setAttribute('aria-pressed', 'true'); lis.querySelector('span').textContent = 'Listening…'; }
+    if (mode === 'listen') { lis.setAttribute('aria-pressed', 'true'); lis.querySelector('span').textContent = 'Listening…'; play.hidden = false; }
     if (mode === 'whisper') { wh.setAttribute('aria-pressed', 'true'); wh.querySelector('span').textContent = 'Stop whisper'; whOn.hidden = false; }
   };
   lis.addEventListener('click', () => lis.getAttribute('aria-pressed') === 'true' ? naraPhone.close() : start('listen'));

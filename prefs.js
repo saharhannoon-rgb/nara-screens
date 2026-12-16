@@ -75,7 +75,7 @@
     'Sales': 'مبيعات', 'Retention': 'احتفاظ', 'Risk': 'مخاطر', 'Positive': 'إيجابي', 'Neutral': 'محايد', 'Negative': 'سلبي',
     'Clear': 'سليم', 'Flagged': 'مُعلَّم', 'Lost': 'خسارة', 'Won': 'ربح', 'Processing…': 'قيد المعالجة…',
     'Need attention': 'تحتاج انتباه', 'Needs attention': 'تحتاج انتباه', 'Avg. score': 'متوسط التقييم', 'Longest call': 'أطول مكالمة',
-    'Compliance': 'الامتثال', 'Started': 'البداية', 'Attention': 'التنبيه', 'Actions': 'الإجراءات', 'Listen': 'استماع', 'Listening…': 'جارٍ الاستماع…',
+    'Compliance': 'الامتثال', 'Started': 'البداية', 'Attention': 'التنبيه', 'Actions': 'الإجراءات', 'Listen': 'استماع', 'Listening…': 'جارٍ الاستماع…', 'Play recording': 'تشغيل التسجيل', 'Pause recording': 'إيقاف التسجيل مؤقتاً',
     'Voice whisper': 'همس صوتي', 'Call actions': 'إجراءات المكالمة', 'Updates in real time': 'يتحدّث لحظياً',
     'Critical': 'حرج', 'High': 'عالٍ', 'Normal': 'عادي', 'Critical alert': 'تنبيه حرج', 'High alert': 'تنبيه عالٍ',
     'NaraFX is listening for the next meaningful signal.': 'NaraFX يستمع بانتظار الإشارة المهمة التالية.',
