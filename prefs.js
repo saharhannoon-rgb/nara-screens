@@ -106,7 +106,7 @@
     'Follow-up due': 'متابعة مستحقة', 'Any last call': 'أي آخر مكالمة', 'Show cold': 'إظهار البارد', 'Why this score': 'سبب التقييم', 'What the lead said': 'ما قاله العميل', 'Market': 'السوق',
     'Suggested opening': 'افتتاحية مقترحة', 'Assigned agent': 'الموظف المسؤول', 'Reassign': 'إعادة التعيين', 'Lead history': 'سجل العميل', 'Play recording': 'تشغيل التسجيل', 'Total': 'المجموع',
     "You don't have access to this page": 'ليس لديك صلاحية لهذه الصفحة', 'Turn on month-end demo': 'تشغيل عرض نهاية الشهر', 'Turn off demo': 'إيقاف العرض',
-    'Billing': 'الفوترة', 'Settings': 'الإعدادات', 'IP allow-list': 'قائمة عناوين IP المسموحة', 'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
+    'Billing': 'الفوترة', 'Settings': 'الإعدادات', 'IP allow-list': 'قائمة عناوين IP المسموحة', 'Break': 'استراحة', 'Offline': 'غير متصل', 'Available': 'متاح', 'On call': 'في مكالمة', 'Dial a number or extension': 'اطلب رقماً أو تحويلة', 'Number or Ext': 'رقم أو تحويلة', 'Direct call': 'اتصال مباشر', 'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const orig = new WeakMap();
