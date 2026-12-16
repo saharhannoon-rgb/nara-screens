@@ -94,6 +94,21 @@ html[dir=rtl] .say{border-left:0;border-right:4px solid #0B8FC6;padding:4px 18px
 html[dir=rtl] .drawer{right:auto;left:0;border-left:0;border-right:1px solid #E2E8F0}
 html[dir=rtl] .clock{text-align:left}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.colL,.colR{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+.side{padding:18px 20px}.side h2{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:10px}
+.si{width:32px;height:32px;border-radius:10px;background:#E6F2F8;color:#0B6E99;display:flex;align-items:center;justify-content:center}
+.kv{margin:0;display:grid;gap:10px}.kv div{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:14px}.kv dt{color:#64748B;font-weight:600;font-size:12px}.kv dd{margin:0;font-weight:600}
+.ci{margin:0;font-size:14px;line-height:1.55;color:#475569}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #EEF2F6}
+.fbr{display:flex;gap:8px}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.fbr [data-fb=up][aria-pressed=true]{background:#DCFCE7;border-color:#16A34A;color:#166534}
+.fbr [data-fb=down][aria-pressed=true]{background:#FEE2E2;border-color:#DC2626;color:#991B1B}
+.fbc{display:flex;gap:8px;flex:1 1 240px}.fbc input{flex:1;min-width:0;height:36px;border-radius:9px;border:1px solid #CBD5E1;padding:0 10px;font-size:14px}
+.lvl{height:28px;border-radius:999px;border:1px solid #F5DEB0;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:600;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0F172A;color:#FFFFFF;padding:10px 16px;border-radius:10px;font-size:14px}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -114,7 +129,7 @@ html[dir=rtl] .clock{text-align:left}
 <span class="av" id="av">BA</span>
 <div>
 <h1><span id="nm" style="font-size:inherit;font-weight:inherit;color:inherit">Bechir Ab</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg><span id="cl">Client 9661•••8134</span></h1>
-<div class="tags"><span class="tag" id="tm">Muazz Team · Ext 2024</span><span class="tag" id="ty">Sales</span><span class="tag" style="background:#FEF3C7;color:#92400E">Experience level: Beginner</span></div>
+<div class="tags"><span class="tag" id="tm">Muazz Team · Ext 2024</span><span class="tag" id="ty">Sales</span><label class="tag" style="background:#FEF3C7;color:#92400E">Experience level <select class="lvl" aria-label="Experience level"><option>Beginner</option><option>Intermediate</option><option>Expert</option></select></label></div>
 </div>
 </div>
 <div class="clock"><b id="clock" role="timer">9:03</b><small id="since">Since 7:02 PM</small></div>
@@ -131,17 +146,34 @@ html[dir=rtl] .clock{text-align:left}
 <div class="whisper-on" id="whOn" hidden><i></i><span>You're whispering. Only the agent can hear you.</span></div>
 </section>
 
+<div class="cols"><div class="colL">
 <section class="card tip" aria-label="Live tip">
 <div class="k"><b><i></i>Now · Live tip</b><span class="mono" style="font-size:13px;color:#64748B">8:43</span></div>
 <span class="tag" style="background:#E6F2F8;color:#0B4F6E">Guide</span>
 <p class="do">Acknowledge the worry and use the approved risk statement, then offer a small first step they can take at their own pace.</p>
-<div class="say"><small>Say</small><q>I cannot guarantee you a 100% profit, but if we monitor the market carefully and make informed decisions, there is a good opportunity to generate profits. However, profits are never guaranteed.</q></div>
+<div class="say"><small>Say</small><q id="tipSay">I cannot guarantee you a 100% profit, but if we monitor the market carefully and make informed decisions, there is a good opportunity to generate profits. However, profits are never guaranteed.</q></div>
+<div class="fb" id="fb" hidden>
+<button class="btn pri" type="button" id="done">Mark as addressed</button>
+<div class="fbr" role="group" aria-label="Was this tip helpful?"><button class="btn sm" type="button" data-fb="up" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18 21H7"/></svg>Helpful</button><button class="btn sm" type="button" data-fb="down" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 6 3h11"/></svg>Not helpful</button></div>
+<form class="fbc" id="fbc"><label for="fbIn" style="position:absolute;left:-9999px">Comment on this tip</label><input id="fbIn" type="text" placeholder="Optional comment…" autocomplete="off"><button class="btn sm" type="submit">Save</button></form>
+</div>
 </section>
 
 <section class="card hist" aria-label="Tip history">
 <h2>Tip history</h2>
-<div class="hi"><span>8:43</span><div>Acknowledge the worry and use the approved risk statement, then offer a small first step they can take at their own pace.</div></div>
+<div id="histList"><div class="hi"><span>8:43</span><div>Acknowledge the worry and use the approved risk statement, then offer a small first step they can take at their own pace.</div></div></div>
 </section>
+</div>
+<div class="colR">
+<section class="card side" aria-label="Caller profile">
+<h2><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>Caller profile</h2>
+<dl class="kv"><div><dt>Name</dt><dd id="cpName">Client 9661•••8134</dd></div><div><dt>Language</dt><dd>Arabic</dd></div><div><dt>Calls so far</dt><dd>2</dd></div></dl>
+</section>
+<section class="card side" aria-label="Customer intelligence">
+<h2><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span>Customer intelligence</h2>
+<p class="ci">Customer insights show here when they're available, for example from call analysis.</p>
+</section>
+</div></div>
 
 </div>
 </div>
@@ -279,6 +311,41 @@ html[dir=rtl] .clock{text-align:left}
   document.getElementById('mNo').addEventListener('click', () => { modal.hidden = true; actBtn.focus(); });
   document.getElementById('mYes').addEventListener('click', () => { location.href = 'live-calls.html'; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); modal.hidden = true; closeAll(); } });
+}
+</script>
+<script>
+{
+  if (naraScope.role === 'agent') {
+    const me = { ini: 'FT', name: naraScope.me, ext: '1026', team: 'Ehab Team' };
+    document.querySelector('.crumb').innerHTML = '<span>My day</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Active call</b>';
+    document.getElementById('av').textContent = me.ini; document.getElementById('nm').textContent = me.name;
+    document.getElementById('cl').textContent = 'CID:10••';
+    document.getElementById('cpName').textContent = 'CID:10••';
+    document.getElementById('tm').textContent = me.team + ' · Ext ' + me.ext;
+    document.getElementById('since').textContent = 'Since ' + new Date().toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' });
+    document.getElementById('histList').innerHTML = '<p class="ci" id="noHist">Tips you mark as addressed show here.</p>';
+    document.querySelector('.tip .k .mono').textContent = '00:00';
+    document.getElementById('lis').hidden = true;
+    document.getElementById('chT').textContent = 'Message your team lead';
+    document.getElementById('ci').placeholder = 'Write a message to your team lead…';
+    document.getElementById('fb').hidden = false;
+    document.querySelector('.tip .do').hidden = true;
+    document.getElementById('tipSay').textContent = 'Start with the opening.';
+    document.title = 'NARA — Your call';
+    const o = document.getElementById('clock'), t = o.cloneNode(true); o.replaceWith(t); let s = 0; const tick = () => { t.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); s++; }; tick(); setInterval(tick, 1000);
+    const toast = m => { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); };
+    document.querySelectorAll('[data-fb]').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; document.querySelectorAll('[data-fb]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', on); }));
+    document.getElementById('fbc').addEventListener('submit', e => { e.preventDefault(); document.getElementById('fbIn').value = ''; toast('Thanks, your feedback was saved'); });
+    document.getElementById('done').addEventListener('click', () => {
+      document.getElementById('noHist')?.remove(); const h = document.createElement('div'); h.className = 'hi'; h.innerHTML = '<span>' + t.textContent + '</span><div></div>'; h.lastChild.textContent = document.getElementById('tipSay').textContent + ' (addressed)';
+      document.getElementById('histList').prepend(h);
+      document.getElementById('tipSay').textContent = 'Ask what made them interested in trading.'; document.querySelector('.tip .k .mono').textContent = t.textContent;
+      document.querySelectorAll('[data-fb]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      toast('Tip marked as addressed');
+    });
+    const startCall = () => naraPhone.open({ ini: '9', name: 'Client', number: '9661•••79300', ext: '', mode: 'call' });
+    window.addEventListener('load', startCall);
+  }
 }
 </script>
 </body>

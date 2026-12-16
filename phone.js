@@ -32,7 +32,7 @@
   #phone .ph-pad button{height:44px;border:1px solid #E2E8F0;border-radius:10px;background:#fff;font-size:18px;font-weight:600;cursor:pointer}
   #phone .ph-hang{width:100%;height:50px;border:none;border-radius:12px;background:#DC2626;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-top:4px}
   #phone .ph-hang:hover{background:#B91C1C}
-  #phone .ph-sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+  #phone .ph-sts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
   #phone .ph-sts button{height:34px;border-radius:9px;border:1px solid #E2E8F0;background:#fff;font-size:13px;font-weight:600;color:#334155;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
   #phone .ph-sts button i{width:8px;height:8px;border-radius:50%}
   #phone .ph-sts button[aria-pressed=true]{border-color:#0F172A;color:#0F172A;box-shadow:0 0 0 1px #0F172A}
@@ -61,12 +61,12 @@
   el.id = 'phone'; el.hidden = true; el.setAttribute('aria-label', 'AFAQ Phone');
   el.innerHTML = `
   <div class="ph-h"><span class="ph-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-  <div><b>AFAQ Phone</b><small>${ROLE[role] || 'Administrator'} · Ext 1999</small></div>
+  <div><b>NaraFX Phone</b><small>${role === 'agent' ? 'Fatima Ta · Ext 1026' : (ROLE[role] || 'Administrator') + ' · Ext 1999'}</small></div>
   <span class="ph-q" title="Connection quality"><i></i>Good</span>
   <button class="ph-x" type="button" aria-label="Close phone" data-ph="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
   <div class="ph-b">
     <div class="ph-c"><div class="ph-l">Status</div><div class="ph-st" id="phSt"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Your status</small><b id="phStT">Available</b></div></div>
-      <div class="ph-sts" role="group" aria-label="Set your status"><button type="button" data-st="available" aria-pressed="true"><i style="background:#16A34A"></i>Available</button><button type="button" data-st="break" aria-pressed="false"><i style="background:#D97706"></i>Break</button><button type="button" data-st="offline" aria-pressed="false"><i style="background:#64748B"></i>Offline</button></div></div>
+      <div class="ph-sts" role="group" aria-label="Set your status"><button type="button" data-st="available" aria-pressed="true"><i style="background:#16A34A"></i>Available</button><button type="button" data-st="away" aria-pressed="false"><i style="background:#D97706"></i>Away</button></div></div>
     <form class="ph-c ph-dial" id="phDial" novalidate>
       <label class="ph-l" for="phIn" style="margin:0">Dial a number or extension</label>
       <input id="phIn" inputmode="tel" autocomplete="off" placeholder="Number or Ext">
@@ -102,7 +102,7 @@
     listen: ['Listening', 'listen', "You're listening silently. The agent and customer can't hear you.", '56', 'Silent monitoring'],
     whisper: ['Whispering', 'whisper', "Only the agent can hear you. The customer can't.", '55', 'Voice whisper'],
     talk: ['Talking', '', 'Agent and customer can hear you.', '57', 'Join conference'],
-    call: ['Talking', '', "You're on a call with the lead.", '', 'Direct call']
+    call: ['Talking', '', "You're on the call.", '', 'Direct call']
   };
   const view = (inCall) => { $('phCall').hidden = !inCall; $('phDial').hidden = inCall; if (tab) tab.classList.toggle('oncall', inCall); setTabText(); };
   const stop = (fire) => { clearInterval(timer); timer = null; el.hidden = true; const c = cur; cur = null; view(false); if (fire && c && c.onEnd) c.onEnd(); };
@@ -131,8 +131,9 @@
     current() { return cur; }
   };
   /* Status, side tab and dial pad. The dialer is for team leads and managers. */
-  const ST = { available: ['Available', ''], break: ['Break', 'break'], offline: ['Offline', 'offline'] };
+  const ST = { available: ['Available', ''], away: ['Away', 'break'] };
   let status = 'available'; try { status = localStorage.getItem('naraStatus') || 'available'; } catch (e) {}
+  if (!ST[status]) status = 'available';
   const canDial = role === 'lead' || role === 'manager' || role === 'agent';
   const canSupervise = role === 'lead' || role === 'manager';
   let tab = null;
