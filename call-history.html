@@ -547,7 +547,7 @@ document.querySelectorAll('[aria-label="Date range"] button').forEach(function(b
   document.querySelectorAll('select[aria-label="Agent"] option').forEach(o => { if (o.index && !naraScope.can(o.textContent)) o.remove(); });
   const tSel = document.querySelector('select[aria-label="Team"]');
   if (tSel) { tSel.innerHTML = '<option>All teams</option>' + (naraScope.teams || ['Ehab Team', 'Diab Team', 'Turki Team', 'Muazz Team']).map(t => '<option>' + t + '</option>').join(''); if (naraScope.role === 'agent' || (naraScope.teams && naraScope.teams.length === 1)) tSel.hidden = true; }
-  if (naraScope.role === 'agent') { const a = document.querySelector('select[aria-label="Agent"]'); if (a) a.hidden = true; }
+  if (naraScope.role === 'agent') ['Agent', 'Agent type'].forEach(l => { const a = document.querySelector('select[aria-label="' + l + '"]'); if (a) a.hidden = true; });
   if (naraScope.role !== 'admin') {
     const vis = [...document.querySelectorAll('.tw tbody tr:not([hidden])')];
     const txt = tr => tr.textContent;
