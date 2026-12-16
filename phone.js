@@ -3,7 +3,13 @@
   const css = document.createElement('style');
   css.textContent = `
   #phone{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);z-index:45;background:#F8FAFC;border-left:1px solid #E2E8F0;box-shadow:-12px 0 32px rgba(15,23,42,.12);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#0F172A}
-  #phone[hidden],#phone [hidden]{display:none!important}
+  #phone [hidden]{display:none!important}
+  #phone{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,visibility 0s linear 0s}
+  #phone[hidden]{display:flex!important;transform:translateX(100%);box-shadow:none;visibility:hidden;transition:transform .22s cubic-bezier(.4,0,1,1),box-shadow .22s,visibility 0s linear .22s}
+  html[dir=rtl] #phone[hidden]{transform:translateX(-100%)}
+  #phMini{transition:opacity .2s,transform .2s}
+  #phMini[hidden]{display:flex!important;opacity:0;transform:translate(-50%,16px);pointer-events:none;visibility:hidden}
+  @media(prefers-reduced-motion:reduce){#phone,#phone[hidden],#phTab,#phMini{transition:none!important}}
   html[dir=rtl] #phone{right:auto;left:0;border-left:0;border-right:1px solid #E2E8F0}
   #phone .ph-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#FFFFFF;border-bottom:1px solid #E2E8F0}
   #phone .ph-ic{width:40px;height:40px;border-radius:10px;background:#0B6E99;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
@@ -52,10 +58,9 @@
   #phTab .t i{width:8px;height:8px;border-radius:50%;background:currentColor}
   #phTab.break .t{color:#B45309}#phTab.offline .t{color:#475569}#phTab.oncall .t{color:#0B6E99}
   #phTab[hidden]{display:none}
-  #phTab{transition:right .15s,left .15s}#phTab.open{right:min(380px,100%);z-index:46}
+  #phTab{transition:right .28s cubic-bezier(.2,.8,.2,1),left .28s cubic-bezier(.2,.8,.2,1)}#phTab.open{right:min(380px,100%);z-index:46}
   html[dir=rtl] #phTab.open{right:auto;left:min(380px,100%)}
   #phMini{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:49;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;background:#0F172A;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.3);font-family:Inter,system-ui,sans-serif;max-width:calc(100vw - 24px)}
-  #phMini[hidden]{display:none}
   #phMini .d{width:8px;height:8px;border-radius:50%;background:#4ADE80;flex:none;animation:phP 1.6s infinite}
   @keyframes phP{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
   #phMini .n{font-size:13px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
