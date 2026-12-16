@@ -109,6 +109,20 @@ html[dir=rtl] .clock{text-align:left}
 .fbc{display:flex;gap:8px;flex:1 1 240px}.fbc input{flex:1;min-width:0;height:36px;border-radius:9px;border:1px solid #CBD5E1;padding:0 10px;font-size:14px}
 .lvl{height:28px;border-radius:999px;border:1px solid #F5DEB0;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:600;padding:0 8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0F172A;color:#FFFFFF;padding:10px 16px;border-radius:10px;font-size:14px}
+.th{margin-top:22px;padding-top:16px;border-top:1px solid #EEF2F6}
+.thh{margin:0 0 6px;font-size:13px;font-weight:600;color:#64748B}
+.hi.now{background:#EEF7FB;border-radius:10px;padding:10px;border-top:0}
+.hi.now span{color:#0B6E99}
+.hi.now+.hi{border-top:0}
+.sig{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-6px}
+.sg{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.sg.up{background:#DCFCE7;color:#166534}.sg.heat{background:#FFEDD5;color:#9A3412}
+.coll{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.coll>svg{margin-inline-start:auto;color:#64748B;transition:transform .2s}
+.coll[aria-expanded=false]>svg{transform:rotate(180deg)}
+.side .kv div{grid-template-columns:120px 1fr}
+.side .kv dd{font-weight:500;line-height:1.45}
+.sub2{margin:12px 0 0;font-size:12px;color:#94A3B8}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -148,30 +162,45 @@ html[dir=rtl] .clock{text-align:left}
 
 <div class="cols"><div class="colL">
 <section class="card tip" aria-label="Live tip">
-<div class="k"><b><i></i>Now · Live tip</b><span class="mono" style="font-size:13px;color:#64748B">8:43</span></div>
+<div class="k"><b><i></i>Now · Live tip</b><span class="mono" id="tipT" style="font-size:13px;color:#64748B">13:38</span></div>
 <span class="tag" style="background:#E6F2F8;color:#0B4F6E">Guide</span>
-<p class="do">Acknowledge the worry and use the approved risk statement, then offer a small first step they can take at their own pace.</p>
-<div class="say"><small>Say</small><q id="tipSay">I cannot guarantee you a 100% profit, but if we monitor the market carefully and make informed decisions, there is a good opportunity to generate profits. However, profits are never guaranteed.</q></div>
+<p class="do" id="tipDo">Acknowledge the executed trade and guide the customer to the next position.</p>
+<div class="say"><small>Say</small><q id="tipSay">Great, that oil trade is set, let's look at the next position.</q></div>
 <div class="fb" id="fb" hidden>
 <button class="btn pri" type="button" id="done">Mark as addressed</button>
 <div class="fbr" role="group" aria-label="Was this tip helpful?"><button class="btn sm" type="button" data-fb="up" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18 21H7"/></svg>Helpful</button><button class="btn sm" type="button" data-fb="down" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 6 3h11"/></svg>Not helpful</button></div>
 <form class="fbc" id="fbc"><label for="fbIn" style="position:absolute;left:-9999px">Comment on this tip</label><input id="fbIn" type="text" placeholder="Optional comment…" autocomplete="off"><button class="btn sm" type="submit">Save</button></form>
 </div>
-</section>
-
-<section class="card hist" aria-label="Tip history">
-<h2>Tip history</h2>
-<div id="histList"><div class="hi"><span>8:43</span><div>Acknowledge the worry and use the approved risk statement, then offer a small first step they can take at their own pace.</div></div></div>
+<div class="th">
+<h2 class="thh">Tip history</h2>
+<div id="histList">
+<div class="hi now"><span>13:38</span><div>“Great, that oil trade is set, let's look at the next position.”</div></div>
+<div class="hi"><span>9:47</span><div>“Try opening the platform directly in your browser, or type the ticker MSFT to find Microsoft.”</div></div>
+<div class="hi"><span>9:11</span><div>“Would you like us to continue together now on this call, or would you prefer to do it later on your own?”</div></div>
+<div class="hi"><span>7:10</span><div>“If it doesn't appear for you, could you open the platform from another browser so we can search for Tesla together?”</div></div>
+</div>
+</div>
 </section>
 </div>
 <div class="colR">
+<div class="sig" aria-label="Call signals"><span class="sg up"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Strong buying signal</span><span class="sg heat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg>Heating up</span></div>
 <section class="card side" aria-label="Caller profile">
-<h2><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>Caller profile</h2>
-<dl class="kv"><div><dt>Name</dt><dd id="cpName">Client 9661•••8134</dd></div><div><dt>Language</dt><dd>Arabic</dd></div><div><dt>Calls so far</dt><dd>2</dd></div></dl>
+<h2><button type="button" class="coll" aria-expanded="true" aria-controls="cpBody"><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span>Caller profile</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></h2>
+<dl class="kv" id="cpBody">
+<div><dt>Name</dt><dd id="cpName">Client 9661•••8134</dd></div>
+<div><dt>Country</dt><dd>Lebanon</dd></div>
+<div><dt>Experience</dt><dd>Had an account manager who sent daily trading signals (gold, silver), which the customer followed in the app</dd></div>
+<div><dt>Goal</dt><dd>Learn safe trading and recover losses</dd></div>
+<div><dt>Assets</dt><dd>EUR/JPY</dd></div>
+<div><dt>Availability</dt><dd>At the office in about 10 minutes</dd></div>
+<div><dt>Notes</dt><dd>Current balance is 1,252 dollars</dd></div>
+<div><dt>Confidence level</dt><dd>Worried about losing money</dd></div>
+</dl>
+<p class="sub2">Sample profile for the design.</p>
 </section>
 <section class="card side" aria-label="Customer intelligence">
-<h2><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span>Customer intelligence</h2>
-<p class="ci">Customer insights show here when they're available, for example from call analysis.</p>
+<h2><button type="button" class="coll" aria-expanded="true" aria-controls="ciBody"><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><span>Customer intelligence</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></h2>
+<p class="ci" id="ciBody">Customer insights show here when they're available, for example from call analysis.</p>
 </section>
 </div></div>
 
@@ -205,6 +234,7 @@ html[dir=rtl] .clock{text-align:left}
 <div class="row"><button class="btn" type="button" id="mNo">Cancel</button><button class="btn red" type="button" id="mYes">End call</button></div>
 </div></div>
 
+<script>document.addEventListener('click', e => { const b = e.target.closest('.coll'); if (!b) return; const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); const t = document.getElementById(b.getAttribute('aria-controls')); if (t) t.hidden = !on; });</script>
 <script src="sidebar.js"></script>
 <script src="phone.js"></script>
 <script>

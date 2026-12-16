@@ -95,7 +95,7 @@
         return '<a ' + (off ? 'href="hot-leads.html" class="off' + (id === active ? ' on' : '') + '" title="Available from ' + HOT_FROM + ' ' + MON + '"' + (id === active ? ' aria-current="page"' : '') : 'href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '"') + '>' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? '<span class="addon">Paid add-on</span>' + (HOT_ON ? '<span class="live" aria-label="' + HOT_COUNT + ' hot leads">' + HOT_COUNT + '</span>' : '') : '') + (id === 'live-calls' ? '<span class="live" aria-label="' + (ROLE === 'agent' ? 1 : LIVE_NOW) + ' live calls">' + (ROLE === 'agent' ? 1 : LIVE_NOW) + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('') : ''; }).join('') + '</nav>' +
       (() => {
-        const R = { admin: ['Nara Admin', 'Administrator', 'NA'], manager: ['Nara Manager', 'Manager', 'AM'], lead: ['Nara Team Lead', 'Team lead', 'TL'], agent: ['Fatima Ta', 'Retention agent', 'FT'] };
+        const R = { admin: ['Nara Admin', 'Administrator', 'NA'], manager: ['Nara Manager', 'Manager', 'NM'], lead: ['Nara Team Lead', 'Team lead', 'TL'], agent: ['Fatima Ta', 'Retention agent', 'FT'] };
         let r = 'admin'; try { r = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
         const u = R[r] || R.admin;
         return '<div class="user"><span class="av">' + u[2] + '</span><div class="who"><b>' + u[0] + '</b><small>' + u[1] + '</small></div>' +
