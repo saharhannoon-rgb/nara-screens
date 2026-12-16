@@ -151,7 +151,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
 <section class="lock" id="lock" hidden>
 <span class="fl" style="width:72px;height:72px;border-radius:20px;filter:grayscale(.5)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/></svg></span>
 <h2 id="lockT">Hot leads opens soon</h2>
-<p>Hot leads is active in the last 10 days of each month. Signals are scored in the background now, so the list is ready on day one.</p>
+<p>Hot leads is active from the 21st to the end of each month. Signals are scored in the background now, so the list is ready on day one.</p>
 <div class="cd"><div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">0</b><span>hours</span></div></div>
 <button class="btn" type="button" id="demoOn">Turn on month-end demo</button>
 </section>
@@ -172,7 +172,6 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
 </section>
 
 <section class="filters" aria-label="Filters">
-<input id="q" type="search" placeholder="Search lead…" aria-label="Search">
 <select id="fBand" aria-label="Score band"><option value="hw">Hot and warm</option><option value="hot">Hot only</option><option value="warm">Warm only</option></select>
 <select id="fSig" aria-label="Signal type"><option value="">All signals</option><option value="cb">Month-end callback</option><option value="gold">Gold</option><option value="oil">Oil</option><option value="fu">Follow-up due</option></select>
 <select id="fTeam" aria-label="Team" data-admin><option value="">All teams</option><option>Ehab Team</option><option>Diab Team</option><option>Turki Team</option></select>
@@ -204,7 +203,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
 <script src="sidebar.js"></script>
 <script src="phone.js"></script>
 <script>
-{
+(() => {
   /* Scoring from the PRD. Follow-up points (+10) are an assumption: the PRD gives none. */
   const SIG = {
     cb:     { label: 'Asked to be called at month end', pts: 30, monthEnd: true },
@@ -262,7 +261,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
   ];
 
   /* Window and role */
-  const now = new Date(), last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), from = last - 9, day = now.getDate();
+  const now = new Date(), last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), from = last - 10, day = now.getDate();
   const mon = now.toLocaleString('en', { month: 'short' });
   let demo = false; try { demo = localStorage.getItem('naraMonthEnd') === 'on'; } catch (e) {}
   const real = day >= from, on = real || demo;
@@ -276,7 +275,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
   }
   if (!admin) document.querySelectorAll('[data-admin]').forEach(e => e.hidden = true);
   document.getElementById('scope').textContent = admin ? 'The leads most likely to close before month end, across all teams.' : 'The leads most likely to close before month end, for agents in ' + MY_TEAM + '.';
-  document.getElementById('days').innerHTML = Array.from({ length: 10 }, (_, i) => '<i class="' + (real && from + i <= day ? 'on' : '') + (from + i === day ? ' today' : '') + '"></i>').join('');
+  document.getElementById('days').innerHTML = Array.from({ length: last - from + 1 }, (_, i) => '<i class="' + (real && from + i <= day ? 'on' : '') + (from + i === day ? ' today' : '') + '"></i>').join('');
   document.getElementById('wTitle').textContent = real ? 'Month-end mode · ' + (last - day + 1) + (last - day ? ' days left' : ' day left') : demo ? 'Month-end mode (demo)' : 'Available from ' + from + ' ' + mon;
   document.getElementById('wSub').textContent = 'Active ' + from + '–' + last + ' ' + mon;
   document.getElementById('lock').hidden = on;
@@ -323,7 +322,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
   const inScope = l => scope.some(a => a.name === owner(l));
 
   const visible = () => {
-    const q = document.getElementById('q').value.trim().toLowerCase(), band = document.getElementById('fBand').value, sig = document.getElementById('fSig').value,
+    const band = document.getElementById('fBand').value, sig = document.getElementById('fSig').value,
       team = document.getElementById('fTeam').value, ag = pick || fAg.value, lc = +document.getElementById('fLast').value, cold = document.getElementById('fCold').checked;
     return LEADS.filter(l => inScope(l) && !l.conv
       && (l.band !== 'cold' ? (band === 'hw' || l.band === band) : cold)
@@ -331,7 +330,6 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
       && (!team || AG.find(a => a.name === owner(l)).team === team)
       && (!ag || owner(l) === ag)
       && (!lc || l.ago <= lc)
-      && (!q || (l.name + ' ' + l.id + ' ' + l.country).toLowerCase().includes(q))
     ).sort((a, b) => b.score - a.score);
   };
 
@@ -367,7 +365,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
     ).join('') : '<tr><td colspan="8" class="empty">No leads match these filters.</td></tr>';
   };
 
-  ['q', 'fBand', 'fSig', 'fTeam', 'fAg', 'fLast', 'fCold'].forEach(id => document.getElementById(id).addEventListener(id === 'q' ? 'input' : 'change', () => { if (id === 'fAg') pick = ''; render(); }));
+  ['fBand', 'fSig', 'fTeam', 'fAg', 'fLast', 'fCold'].forEach(id => document.getElementById(id).addEventListener('change', () => { if (id === 'fAg') pick = ''; render(); }));
   document.getElementById('team').addEventListener('click', e => { const b = e.target.closest('[data-ag]'); if (!b) return; pick = pick === b.dataset.ag ? '' : b.dataset.ag; fAg.value = pick; render(); });
 
   const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
@@ -427,7 +425,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
   });
   render();
   }
-}
+})();
 </script>
 </body>
 </html>

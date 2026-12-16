@@ -68,7 +68,7 @@
   const LIVE_NOW = 6;
   /* Hot leads opens in the last 10 days of each month */
   const NOW = new Date(), LAST = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0).getDate();
-  const HOT_FROM = LAST - 9;
+  const HOT_FROM = LAST - 10;
   let HOT_DEMO = false; try { HOT_DEMO = localStorage.getItem('naraMonthEnd') === 'on'; } catch (e) {}
   const HOT_ON = HOT_DEMO || NOW.getDate() >= HOT_FROM, HOT_COUNT = 7;
   const MON = NOW.toLocaleString('en', { month: 'short' });
