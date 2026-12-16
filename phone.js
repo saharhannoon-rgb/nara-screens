@@ -72,7 +72,8 @@
   const MODE = {
     listen: ['Listening', 'listen', "You're listening silently. The agent and customer can't hear you.", '56', 'Silent monitoring'],
     whisper: ['Whispering', 'whisper', "Only the agent can hear you. The customer can't.", '55', 'Voice whisper'],
-    talk: ['Talking', '', 'Agent and customer can hear you.', '57', 'Join conference']
+    talk: ['Talking', '', 'Agent and customer can hear you.', '57', 'Join conference'],
+    call: ['Talking', '', "You're on a call with the lead.", '', 'Direct call']
   };
   const stop = (fire) => { clearInterval(timer); timer = null; el.hidden = true; const c = cur; cur = null; if (fire && c && c.onEnd) c.onEnd(); };
   window.naraPhone = {
@@ -81,9 +82,9 @@
       cur = c; secs = 0;
       const m = MODE[c.mode || 'listen'];
       const chip = $('phChip'); chip.className = 'ph-chip dial'; chip.textContent = 'Dialing…';
-      $('phAv').textContent = m[3][0];
-      $('phNum').innerHTML = '<em>' + m[3] + '</em>' + String(c.ext).replace(/[^0-9]/g, '');
-      $('phCode').textContent = m[3] + ' ' + m[4] + ' + Ext ' + c.ext;
+      $('phAv').textContent = m[3] ? m[3][0] : (c.ini || '');
+      if (m[3]) { $('phNum').innerHTML = '<em>' + m[3] + '</em>' + String(c.ext).replace(/[^0-9]/g, ''); $('phCode').textContent = m[3] + ' ' + m[4] + ' + Ext ' + c.ext; }
+      else { $('phNum').textContent = c.number || c.ext; $('phCode').textContent = m[4]; }
       $('phE').textContent = c.name + (c.team ? ' · ' + c.team : '');
       $('phNote').textContent = '';
       el.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false')); $('phPad').hidden = true;

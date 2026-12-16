@@ -12,56 +12,104 @@
 body{margin:0;background:#F3F8FB;color:#0F172A;font-family:Inter,system-ui,sans-serif}
 button,select,input{font-family:inherit}
 button{cursor:pointer}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .pg{padding:16px 28px 48px;display:flex;flex-direction:column;gap:18px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}.crumb b{color:#0F172A}
-.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
 .btn.pri{border:none;background:#0B6E99;color:#FFFFFF}
-.btn.hot{border:1px solid #FDBA74;background:#FFF7ED;color:#9A3412}.btn.hot:hover{background:#FFEDD5}.lead.top .btn.hot{border:none;background:#EA580C;color:#FFFFFF}
+.btn.call{border:none;background:#EA580C;color:#FFFFFF;height:36px}
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 .ttl{display:flex;align-items:center;gap:14px}
 .fl{width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#FDBA74,#EA580C);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
-.ttl h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.addon{padding:3px 10px;border-radius:999px;background:#F5F3FF;color:#5B21B6;font-size:12px;font-weight:700}
+.ttl h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.addon{padding:3px 10px;border-radius:999px;background:#FFEDD5;color:#9A3412;font-size:12px;font-weight:700}
 .ttl p{margin:4px 0 0;font-size:15px;color:#475569}
 .window{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12}
 .window b{display:block;font-size:15px}.window small{font-size:13px}
 .days{display:flex;gap:3px}.days i{width:10px;height:22px;border-radius:3px;background:#FED7AA}.days i.on{background:#EA580C}.days i.today{outline:2px solid #7C2D12;outline-offset:1px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#F5F3FF;border:1px solid #DDD6FE;color:#4C1D95;font-size:14px}
+.demo .btn{margin-inline-start:auto;height:34px}
+h2{margin:0;font-size:18px;font-weight:700}
+.sub{font-size:13px;color:#64748B}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .stat{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px}
 .stat span{display:block;font-size:13px;color:#475569;font-weight:500}.stat b{display:block;font-size:26px;line-height:1.3}.stat small{display:block;font-size:12px;color:#64748B}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ag{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:start;color:#0F172A}
+.ag:hover{border-color:#94A3B8}.ag[aria-pressed=true]{border-color:#EA580C;box-shadow:0 0 0 1px #EA580C}
+.ag .top{display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.ag b{display:block;font-size:15px}.ag small{font-size:12px;color:#64748B}
+.prog{display:block;height:8px;border-radius:999px;background:#EEF2F6;overflow:hidden}.prog em{display:block;height:100%;border-radius:999px;background:#0B6E99}
+.ag .row{display:flex;justify-content:space-between;font-size:13px;color:#475569}
+.ag .row b{display:inline;font-size:13px}
+.flames{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#FFF7ED;color:#9A3412;font-size:12px;font-weight:700}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:12px}
 .filters select,.filters input{height:40px;border-radius:10px;border:1px solid #CBD5E1;padding:0 10px;font-size:14px;background:#FFFFFF}
-.filters input{flex:1 1 220px;min-width:0}
-.seg{display:inline-flex;padding:4px;gap:2px;border-radius:10px;background:#EEF2F6}
-.seg button{height:32px;padding:0 12px;border:none;border-radius:7px;background:transparent;color:#475569;font-size:14px;font-weight:500}
-.seg button[aria-pressed=true]{background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.12)}
-.grp{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
-.gh{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #EEF2F6;background:#FCFDFE}
-.av{width:38px;height:38px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
-.gh b{font-size:16px}.gh small{display:block;font-size:12px;color:#64748B}
-.tgt{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#475569}
-.tgt i{display:block;width:140px;height:8px;border-radius:999px;background:#EEF2F6;overflow:hidden}.tgt i em{display:block;height:100%;background:#0B6E99;border-radius:999px}
-.lead{display:grid;grid-template-columns:44px minmax(180px,1.2fr) 150px minmax(220px,2fr) 140px auto;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #EEF2F6}
-.lead:last-child{border-bottom:0}
-.rk{width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
-.lead.top .rk{background:#FFEDD5;color:#9A3412}
-.ln b{display:block;font-size:15px}.ln small{font-size:12px;color:#64748B}
-.prob b{font-size:20px}.prob small{display:block;font-size:12px;color:#64748B}
-.bar2{display:block;height:6px;border-radius:999px;background:#EEF2F6;margin-top:6px;overflow:hidden}.bar2 em{display:block;height:100%;border-radius:999px}
-.why{display:flex;flex-wrap:wrap;gap:6px}
-.why span{padding:3px 9px;border-radius:999px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:500}
-.when b{display:block;font-size:14px}.when small{font-size:12px;color:#64748B}
-.empty{padding:40px 16px;text-align:center;color:#475569;background:#FFFFFF;border:1px dashed #CBD5E1;border-radius:16px}
-.note{font-size:12px;color:#64748B}
+.filters input[type=search]{flex:1 1 200px;min-width:0}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#334155}
+.chk input{width:18px;height:18px;accent-color:#EA580C}
+.tbl{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1240px}
+th{font-size:12px;font-weight:600;color:#475569;text-align:start;padding:12px 10px;border-bottom:1px solid #E2E8F0;background:#F8FAFC;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#FFFBF7}
+.lead b{display:block}.lead small{font-size:12px;color:#64748B}
+.sc{display:flex;align-items:center;gap:10px}.sc b{font-size:20px;min-width:30px}
+.band{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.band.hot{background:#FFEDD5;color:#9A3412}.band.warm{background:#FEF3C7;color:#92400E}.band.cold{background:#F1F5F9;color:#475569}
+.band small{display:block;font-weight:500;font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;max-width:300px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:500;background:#F1F5F9;color:#334155;white-space:nowrap}
+.chip.cb{background:#E6F2F8;color:#0B4F6E}.chip.mk{background:#ECFDF5;color:#065F46}.chip.dn{background:#FEE2E2;color:#991B1B}.chip.fu{background:#FEF3C7;color:#92400E}
+.ast{display:flex;gap:6px}
+.as{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:600}
+.as.gold{background:#FEF9C3;color:#854D0E}.as.oil{background:#E2E8F0;color:#1E293B}
+.next{max-width:240px;font-size:13px;line-height:1.45;color:#334155}
+.acts{display:flex;gap:6px;align-items:center}
+.acts select{height:36px;border-radius:9px;border:1px solid #CBD5E1;padding:0 6px;font-size:13px;background:#FFFFFF;max-width:140px}
+.empty{padding:36px 16px;text-align:center;color:#475569}
 .lock{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.lock .fl{width:72px;height:72px;border-radius:20px;filter:grayscale(.4)}
-.lock h2{margin:0;font-size:24px}.lock p{margin:0;max-width:520px;font-size:15px;line-height:1.6;color:#475569}
+.lock h2{font-size:24px}.lock p{margin:0;max-width:540px;font-size:15px;line-height:1.6;color:#475569}
 .cd{display:flex;gap:10px}.cd div{min-width:84px;padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #EEF2F6}.cd b{display:block;font-size:26px}.cd span{font-size:12px;color:#64748B}
-.prev{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#F5F3FF;border:1px solid #DDD6FE;color:#4C1D95;font-size:14px}
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#FFFFFF;border-left:1px solid #E2E8F0;z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.12)}
+html[dir=rtl] .drawer{right:auto;left:0;border-left:0;border-right:1px solid #E2E8F0}
+.dh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid #E2E8F0}
+.dh b{display:block;font-size:18px}.dh small{font-size:13px;color:#64748B}
+.x{margin-inline-start:auto;width:36px;height:36px;border:none;background:none;border-radius:8px;color:#475569;display:flex;align-items:center;justify-content:center;flex:none}
+.x:hover{background:#F1F5F9}
+.db{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:18px}
+.db h3{margin:0 0 8px;font-size:14px;font-weight:700}
+.big{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA}
+.big b{font-size:36px;line-height:1;color:#9A3412}
+.brk{width:100%;border-collapse:collapse;min-width:0}
+.brk td{padding:8px 0;border-bottom:1px solid #EEF2F6;font-size:14px;cursor:default}
+.brk td:last-child{text-align:end;font-weight:700;white-space:nowrap}
+.brk .x2{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:999px;background:#EDE9FE;color:#5B21B6;font-size:11px;font-weight:700}
+.brk tfoot td{border-bottom:0;font-weight:700}
+.quote{padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #EEF2F6;font-size:14px;line-height:1.5}
+.quote q{display:block;color:#0F172A}
+.quote small{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:#64748B}
+.quote a{color:#0B6E99;font-weight:600;text-decoration:none}
+.mkt{padding:14px;border-radius:14px;border:1px solid #E2E8F0}
+.mkt .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.mkt .r span{display:block;font-size:12px;color:#64748B}.mkt .r b{font-size:16px}
+.mkt svg{display:block;width:100%;height:70px}
+.say{padding:12px 14px;border-radius:12px;background:#F2F9FC;border:1px solid #D7EAF3}
+.say q{display:block;font-size:16px;line-height:1.5;font-weight:500}
+.say ul{margin:10px 0 0;padding-inline-start:18px;font-size:14px;line-height:1.6;color:#334155}
+.hist{list-style:none;margin:0;padding:0;border-inline-start:2px solid #E2E8F0}
+.hist li{position:relative;padding:0 0 12px 16px;font-size:14px;line-height:1.45}
+html[dir=rtl] .hist li{padding:0 16px 12px 0}
+.hist li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+html[dir=rtl] .hist li::before{left:auto;right:-6px}
+.hist li small{display:block;font-size:12px;color:#64748B}
+.assign{display:flex;gap:8px;align-items:center}
+.assign select{flex:1;height:40px;border-radius:10px;border:1px solid #CBD5E1;padding:0 10px;font-size:14px}
+.df{display:flex;gap:8px;padding:14px 20px;border-top:1px solid #E2E8F0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0F172A;color:#FFFFFF;padding:10px 16px;border-radius:10px;font-size:14px}
-@media(max-width:1100px){.lead{grid-template-columns:44px minmax(0,1fr) 120px;}.lead .why,.lead .when{grid-column:2/-1}.lead .act{grid-column:2/-1}}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -72,140 +120,313 @@ button{cursor:pointer}
 <div class="pg">
 
 <div class="bar">
-<nav class="crumb" aria-label="Breadcrumb"><span>Clients</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Hot leads</b></nav>
+<nav class="crumb" aria-label="Breadcrumb"><span>Agents</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Hot leads</b></nav>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
 <button class="btn" type="button">Phone</button>
 <button class="btn pri" type="button">Command view</button>
 <button type="button" data-pref="lang" class="btn" style="padding:0 12px"><span class="lbl-lang">ع</span></button>
-<button type="button" data-pref="theme" class="btn" style="width:40px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button type="button" data-pref="theme" class="btn" style="width:40px;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div>
 </div>
 
 <section class="hero">
 <div class="ttl">
 <span class="fl"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-1.9 1.5-2.9 3-4.9 1.5 2 3 3 3 4.9 0 1.8-1.3 3.1-3 3.1z"/></svg></span>
-<div><h1>Hot leads <span class="addon">Add-on</span></h1><p>Each agent's leads most likely to convert now, ranked for the end-of-month push.</p></div>
+<div><h1>Hot leads <span class="addon">Paid add-on</span></h1><p id="scope">The leads most likely to close before month end, by agent.</p></div>
 </div>
-<div class="window" aria-label="Active window">
+<div class="window" aria-label="Month-end mode">
 <div class="days" id="days" aria-hidden="true"></div>
 <div><b id="wTitle"></b><small id="wSub"></small></div>
 </div>
 </section>
 
-<!-- Locked state, outside the last 10 days -->
+<div class="demo" id="demoBar" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span>Demo: month-end mode is switched on so you can review the design. The real feature turns on by itself.</span><button class="btn" type="button" id="demoOff">Turn off demo</button></div>
+
+<section class="lock" id="noAccess" hidden>
+<h2>You don't have access to this page</h2>
+<p>Hot leads is for admins and managers. Your manager shares the leads to call with you.</p>
+<a class="btn pri" href="live-calls.html">Go to Live calls</a>
+</section>
+
 <section class="lock" id="lock" hidden>
-<span class="fl"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/></svg></span>
+<span class="fl" style="width:72px;height:72px;border-radius:20px;filter:grayscale(.5)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/></svg></span>
 <h2 id="lockT">Hot leads opens soon</h2>
-<p>Hot leads is active in the last 10 days of each month, when your teams push to hit their monthly targets. Rankings refresh from the latest calls when it opens.</p>
+<p>Hot leads is active in the last 10 days of each month. Signals are scored in the background now, so the list is ready on day one.</p>
 <div class="cd"><div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">0</b><span>hours</span></div></div>
-<button class="btn" type="button" id="preview">See a preview</button>
+<button class="btn" type="button" id="demoOn">Turn on month-end demo</button>
 </section>
 
-<!-- Active state -->
-<div id="live" hidden>
-<div class="prev" id="prevNote" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Preview. Hot leads isn't active yet, so these rankings are for a look only.</span><button class="btn" type="button" id="exitPrev" style="margin-inline-start:auto;height:34px">Close preview</button></div>
+<div id="live" hidden style="display:flex;flex-direction:column;gap:18px">
 
-<section class="stats" aria-label="Summary" style="margin-top:18px">
-<div class="stat"><span>Hot leads</span><b id="sN">0</b><small>Across all agents</small></div>
-<div class="stat"><span>Very likely (80%+)</span><b id="sHi" style="color:#C2410C">0</b><small>Call these first</small></div>
-<div class="stat"><span>Agents with hot leads</span><b id="sA">0</b><small>Of the selected team</small></div>
-<div class="stat"><span>Avg. close probability</span><b id="sAvg">0%</b><small>Of listed leads</small></div>
+<section class="stats" aria-label="Summary">
+<div class="stat"><span>Hot leads</span><b id="sHot" style="color:#C2410C">0</b><small>Call today</small></div>
+<div class="stat"><span>Warm leads</span><b id="sWarm" style="color:#B45309">0</b><small>Call this week</small></div>
+<div class="stat"><span>Month-end callbacks</span><b id="sCb">0</b><small>Asked to be called at month end</small></div>
+<div class="stat"><span>No call in 24 hours</span><b id="sLate" style="color:#B91C1C">0</b><small>Need a call now</small></div>
+<div class="stat" data-admin><span>Converted this window</span><b id="sConv" style="color:#15803D">0</b><small>Of leads shown in the list</small></div>
 </section>
 
-<section class="filters" aria-label="Filters" style="margin-top:18px">
-<input id="q" type="search" placeholder="Search lead or agent…" aria-label="Search">
-<select id="team" aria-label="Team"><option value="">All teams</option><option>Ehab Team</option><option>Diab Team</option><option>Turki Team</option></select>
-<select id="ag" aria-label="Agent"><option value="">All agents</option></select>
-<div class="seg" role="group" aria-label="Likelihood"><button type="button" data-min="0" aria-pressed="true">All</button><button type="button" data-min="80" aria-pressed="false">80%+</button><button type="button" data-min="60" aria-pressed="false">60%+</button></div>
+<section aria-label="Team summary" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:baseline;gap:10px"><h2>Team summary</h2><span class="sub">Pick an agent to see only their leads</span></div>
+<div class="team" id="team"></div>
 </section>
-<p class="note" style="margin:10px 2px 0">Sample leads for the design. Real rankings come from each lead's call history and recent activity.</p>
 
-<div id="groups" style="display:flex;flex-direction:column;gap:16px;margin-top:12px"></div>
+<section class="filters" aria-label="Filters">
+<input id="q" type="search" placeholder="Search lead…" aria-label="Search">
+<select id="fBand" aria-label="Score band"><option value="hw">Hot and warm</option><option value="hot">Hot only</option><option value="warm">Warm only</option></select>
+<select id="fSig" aria-label="Signal type"><option value="">All signals</option><option value="cb">Month-end callback</option><option value="gold">Gold</option><option value="oil">Oil</option><option value="fu">Follow-up due</option></select>
+<select id="fTeam" aria-label="Team" data-admin><option value="">All teams</option><option>Ehab Team</option><option>Diab Team</option><option>Turki Team</option></select>
+<select id="fAg" aria-label="Agent"><option value="">All agents</option></select>
+<select id="fLast" aria-label="Last call"><option value="">Any last call</option><option value="1">Last call today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+<label class="chk"><input type="checkbox" id="fCold">Show cold</label>
+</section>
+
+<section class="tbl" aria-label="Hot leads list">
+<div class="tw"><table>
+<thead><tr><th style="padding-inline-start:16px">#</th><th>Lead</th><th>Score</th><th>Why this lead</th><th>Interest</th><th>Last call</th><th>Next action</th><th>Actions</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+<p class="sub" style="margin:0">Sample leads and market prices for the design.</p>
 </div>
 
 </div>
 </div>
 </div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="det" role="dialog" aria-modal="true" aria-labelledby="dT" hidden>
+<div class="dh"><span class="av" id="dAv"></span><div><b id="dT"></b><small id="dS"></small></div><button class="x" type="button" id="dX" aria-label="Close lead details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<div class="db" id="dB"></div>
+<div class="df"><button class="btn call" type="button" id="dCall" style="flex:1;height:42px">Call lead</button></div>
+</aside>
+
 <script src="sidebar.js"></script>
+<script src="phone.js"></script>
 <script>
 {
+  /* Scoring from the PRD. Follow-up points (+10) are an assumption: the PRD gives none. */
+  const SIG = {
+    cb:     { label: 'Asked to be called at month end', pts: 30, monthEnd: true },
+    gold:   { label: 'Interest in gold', pts: 15 },
+    oil:    { label: 'Interest in oil', pts: 15 },
+    intent: { label: 'Buying intent', pts: 10 },
+    soft:   { label: 'Objection softened', pts: 5 },
+    fu:     { label: 'Follow-up due before month end', pts: 10, monthEnd: true },
+    mv3:    { label: 'Price moved 3% or more since last call', pts: 20 },
+    mv24:   { label: 'Price moved 2% or more in 24 hours', pts: 10 },
+    news:   { label: 'Market news event', pts: 5 }
+  };
+  const MKT = {
+    gold: { name: 'Gold', at: { '2 Dec': 2611, '5 Dec': 2634, '9 Dec': 2658, '11 Dec': 2662, '14 Dec': 2690, '15 Dec': 2694 }, now: 2700, d1: 2.3, news: 'Fed rate decision this week' },
+    oil:  { name: 'Brent', at: { '2 Dec': 73.4, '5 Dec': 72.9, '9 Dec': 71.1, '11 Dec': 70.6, '14 Dec': 69.2, '15 Dec': 69.0 }, now: 68.1, d1: -0.8, news: 'OPEC meeting outcome' }
+  };
   const AG = [
-    { ini: 'FT', name: 'Fatima Ta', team: 'Ehab Team', ext: '1026', tgt: 72 },
-    { ini: 'RK', name: 'Reham Kh', team: 'Ehab Team', ext: '1019', tgt: 64 },
-    { ini: 'KM', name: 'Khadhir Mo', team: 'Diab Team', ext: '1251', tgt: 48 },
-    { ini: 'SA', name: 'Salsabil Al', team: 'Turki Team', ext: '1032', tgt: 81 },
-    { ini: 'WS', name: 'Wiam Sa', team: 'Turki Team', ext: '1036', tgt: 39 }
+    { ini: 'FT', name: 'Fatima Ta', team: 'Ehab Team', target: 20, done: 14 },
+    { ini: 'RK', name: 'Reham Kh', team: 'Ehab Team', target: 20, done: 11 },
+    { ini: 'SI', name: 'Samir ib', team: 'Ehab Team', target: 18, done: 15 },
+    { ini: 'KM', name: 'Khadhir Mo', team: 'Diab Team', target: 16, done: 7 },
+    { ini: 'SA', name: 'Salsabil Al', team: 'Turki Team', target: 22, done: 17 },
+    { ini: 'WS', name: 'Wiam Sa', team: 'Turki Team', target: 16, done: 6 }
   ];
-  const L = [
-    ['Fatima Ta', '9665•••88855', 91, ['Asked about minimum deposit', 'Opened app twice today'], 'Today 4–6 PM', 'Spoke 2 days ago'],
-    ['Fatima Ta', '9665•••41207', 77, ['Requested a call back', 'Positive sentiment'], 'Tomorrow 11 AM', 'Spoke yesterday'],
-    ['Fatima Ta', '9665•••20934', 63, ['Compared account types'], 'Today 7–9 PM', 'Spoke 5 days ago'],
-    ['Reham Kh', '9665•••79534', 86, ['Funds ready this week', 'Asked for bank details'], 'Today 2–4 PM', 'Spoke today'],
-    ['Reham Kh', '9665•••13388', 68, ['Watched onboarding video'], 'Tomorrow 1 PM', 'Spoke 3 days ago'],
-    ['Khadhir Mo', '9665•••98408', 74, ['Trust concerns resolved', 'Asked about withdrawals'], 'Today 5 PM', 'Spoke 4 days ago'],
-    ['Khadhir Mo', '9665•••56021', 61, ['Started registration'], 'Tomorrow 10 AM', 'Spoke last week'],
-    ['Salsabil Al', '9665•••80430', 88, ['Account verified', 'Ready to fund'], 'Today 3 PM', 'Spoke yesterday'],
-    ['Salsabil Al', '9665•••77722', 82, ['Second call booked'], 'Today 6 PM', 'Spoke 2 days ago'],
-    ['Wiam Sa', '961•••58604', 66, ['Asked about past losses', 'Wants a small start'], 'Tomorrow 12 PM', 'Spoke 6 days ago']
+  const LEADS = [
+    { id: 'L-20418', name: 'Omar K.', country: 'Saudi Arabia', lang: 'Arabic', ag: 'Fatima Ta', sig: ['cb', 'gold', 'intent'], assets: ['gold'], last: '2 Dec', ago: 14,
+      q: { cb: ['Call me at the end of the month, after I get my salary.', '2 Dec · 4:12'], gold: ['What about gold? I hear it keeps going up.', '2 Dec · 2:40'], intent: ["What's the minimum deposit to start?", '2 Dec · 5:03'] },
+      next: 'Call today: open with the gold move, then confirm the deposit he asked about.', hist: [['2 Dec', 'Call with Fatima Ta · 6:56', 'Asked for month-end callback'], ['28 Nov', 'Status changed to Interested', ''], ['25 Nov', 'First call with Fatima Ta · 2:10', '']] },
+    { id: 'L-20377', name: 'Sara M.', country: 'UAE', lang: 'English', ag: 'Reham Kh', sig: ['cb', 'fu', 'soft'], assets: [], last: '11 Dec', ago: 5,
+      q: { cb: ["Next month I'll have the money, call me then.", '11 Dec · 1:22'], soft: ['Maybe. Send me the details first.', '11 Dec · 1:48'] },
+      next: 'Send the details she asked for, then call before the 25th.', hist: [['11 Dec', 'Call with Reham Kh · 1:54', 'Follow-up set for 23 Dec'], ['3 Dec', 'Status changed to Contacted', '']] },
+    { id: 'L-20502', name: 'Khalid A.', country: 'Kuwait', lang: 'Arabic', ag: 'Salsabil Al', sig: ['oil', 'intent'], assets: ['oil'], last: '5 Dec', ago: 11,
+      q: { oil: ['Is Brent a good time now? Prices look low.', '5 Dec · 3:10'], intent: ['How does leverage work on oil?', '5 Dec · 3:44'] },
+      next: 'Brent is lower than on his last call, the low price he was waiting for. Call with the current price.', hist: [['5 Dec', 'Call with Salsabil Al · 4:20', ''], ['1 Dec', 'Lead created', '']] },
+    { id: 'L-20190', name: 'Huda R.', country: 'Jordan', lang: 'Arabic', ag: 'Khadhir Mo', sig: ['cb', 'gold'], assets: ['gold'], last: '9 Dec', ago: 7, late: true,
+      q: { cb: ['Call me at the end of the month.', '9 Dec · 0:58'], gold: ['I only want to trade gold.', '9 Dec · 1:30'] },
+      next: 'No call in 24 hours since she was listed. Call today, she asked for month end.', hist: [['9 Dec', 'Call with Khadhir Mo · 2:05', 'Asked for month-end callback']] },
+    { id: 'L-20611', name: 'Ali S.', country: 'Saudi Arabia', lang: 'Arabic', ag: 'Salsabil Al', sig: ['gold', 'intent', 'soft'], assets: ['gold'], last: '14 Dec', ago: 2,
+      q: { gold: ['What about XAU this week?', '14 Dec · 2:15'], intent: ['What are your spreads on gold?', '14 Dec · 3:02'], soft: ['Let me think about it.', '14 Dec · 4:40'] },
+      next: 'Share gold spreads and the 24-hour move, then ask for a small first deposit.', hist: [['14 Dec', 'Call with Salsabil Al · 5:12', ''], ['10 Dec', 'Status changed to Interested', '']] },
+    { id: 'L-20733', name: 'Nour H.', country: 'Lebanon', lang: 'Arabic', ag: 'Fatima Ta', sig: ['fu', 'oil'], assets: ['oil'], last: '15 Dec', ago: 1,
+      q: { oil: ['Crude oil, is it moving?', '15 Dec · 1:05'] },
+      next: 'Follow-up is due before month end. Mention the OPEC news.', hist: [['15 Dec', 'Call with Fatima Ta · 1:40', 'Follow-up set for 24 Dec']] },
+    { id: 'L-20555', name: 'Yousef B.', country: 'Qatar', lang: 'English', ag: 'Wiam Sa', sig: ['cb', 'soft'], assets: [], last: '11 Dec', ago: 5, late: true,
+      q: { cb: ['After I get my salary, call me.', '11 Dec · 0:45'], soft: ['Maybe, send me the details.', '11 Dec · 1:10'] },
+      next: 'No call in 24 hours. Wiam is furthest from target, so think about reassigning.', hist: [['11 Dec', 'Call with Wiam Sa · 1:55', 'Asked for month-end callback']] },
+    { id: 'L-20488', name: 'Reem T.', country: 'Bahrain', lang: 'Arabic', ag: 'Samir ib', sig: ['intent', 'soft'], assets: [], last: '14 Dec', ago: 2,
+      q: { intent: ['How do I deposit by bank transfer?', '14 Dec · 2:30'], soft: ['Send me the details.', '14 Dec · 3:00'] },
+      next: 'Send the bank transfer steps, then call this week.', hist: [['14 Dec', 'Call with Samir ib · 3:20', '']] },
+    { id: 'L-20321', name: 'Fadi N.', country: 'Jordan', lang: 'Arabic', ag: 'Khadhir Mo', sig: ['oil'], assets: ['oil'], last: '15 Dec', ago: 1,
+      q: { oil: ['What about WTI?', '15 Dec · 0:50'] },
+      next: 'Cold for now. Check again if oil moves further.', hist: [['15 Dec', 'Call with Khadhir Mo · 1:10', '']] },
+    { id: 'L-20266', name: 'Laila Z.', country: 'UAE', lang: 'English', ag: 'Reham Kh', sig: ['gold', 'cb', 'intent'], assets: ['gold'], last: '2 Dec', ago: 14, conv: true,
+      q: {}, next: 'Deposit made.', hist: [['15 Dec', 'Deposit made', '']] }
   ];
-  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const pc = n => n >= 80 ? '#C2410C' : n >= 60 ? '#B45309' : '#475569';
-  const pbg = n => n >= 80 ? '#EA580C' : n >= 60 ? '#F59E0B' : '#94A3B8';
 
-  // Window: last 10 days of the month
+  /* Window and role */
   const now = new Date(), last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), from = last - 9, day = now.getDate();
-  const mon = now.toLocaleString('en', { month: 'short' }), on = day >= from;
-  document.getElementById('days').innerHTML = Array.from({ length: 10 }, (_, i) => '<i class="' + (on && from + i <= day ? 'on' : '') + (from + i === day ? ' today' : '') + '"></i>').join('');
-  document.getElementById('wTitle').textContent = on ? (last - day + 1) + (last - day ? ' days left' : ' day left') + ' in the push' : 'Opens ' + mon + ' ' + from;
-  document.getElementById('wSub').textContent = 'Active ' + mon + ' ' + from + '–' + last;
-
-  const lock = document.getElementById('lock'), live = document.getElementById('live');
-  const show = (active, preview) => { lock.hidden = active; live.hidden = !active; document.getElementById('prevNote').hidden = !preview; };
-  if (on) show(true, false);
-  else {
-    const open = new Date(now.getFullYear(), now.getMonth(), from), ms = open - now;
+  const mon = now.toLocaleString('en', { month: 'short' });
+  let demo = false; try { demo = localStorage.getItem('naraMonthEnd') === 'on'; } catch (e) {}
+  const real = day >= from, on = real || demo;
+  let role = 'admin'; try { role = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
+  const MY_TEAM = 'Ehab Team';
+  const admin = role === 'admin';
+  if (role !== 'admin' && role !== 'manager') {
+    document.querySelector('.hero').hidden = true;
+    document.getElementById('noAccess').hidden = false;
+    return;
+  }
+  if (!admin) document.querySelectorAll('[data-admin]').forEach(e => e.hidden = true);
+  document.getElementById('scope').textContent = admin ? 'The leads most likely to close before month end, across all teams.' : 'The leads most likely to close before month end, for agents in ' + MY_TEAM + '.';
+  document.getElementById('days').innerHTML = Array.from({ length: 10 }, (_, i) => '<i class="' + (real && from + i <= day ? 'on' : '') + (from + i === day ? ' today' : '') + '"></i>').join('');
+  document.getElementById('wTitle').textContent = real ? 'Month-end mode · ' + (last - day + 1) + (last - day ? ' days left' : ' day left') : demo ? 'Month-end mode (demo)' : 'Available from ' + from + ' ' + mon;
+  document.getElementById('wSub').textContent = 'Active ' + from + '–' + last + ' ' + mon;
+  document.getElementById('lock').hidden = on;
+  document.getElementById('live').hidden = !on;
+  document.getElementById('demoBar').hidden = !(demo && !real);
+  if (!on) {
+    const ms = new Date(now.getFullYear(), now.getMonth(), from) - now;
     document.getElementById('cdD').textContent = Math.floor(ms / 864e5);
     document.getElementById('cdH').textContent = Math.floor(ms % 864e5 / 36e5);
-    document.getElementById('lockT').textContent = 'Hot leads opens on ' + mon + ' ' + from;
-    show(false, false);
+    document.getElementById('lockT').textContent = 'Available from ' + from + ' ' + mon;
   }
-  document.getElementById('preview').addEventListener('click', () => show(true, true));
-  document.getElementById('exitPrev').addEventListener('click', () => { show(false, false); document.getElementById('preview').focus(); });
+  const setDemo = v => { try { localStorage.setItem('naraMonthEnd', v); } catch (e) {} location.reload(); };
+  document.getElementById('demoOn').addEventListener('click', () => setDemo('on'));
+  document.getElementById('demoOff').addEventListener('click', () => setDemo('off'));
 
-  // List
-  const q = document.getElementById('q'), team = document.getElementById('team'), agSel = document.getElementById('ag');
-  agSel.innerHTML += AG.map(a => '<option>' + esc(a.name) + '</option>').join('');
-  let min = 0;
-  document.querySelectorAll('[data-min]').forEach(b => b.addEventListener('click', () => { min = +b.dataset.min; document.querySelectorAll('[data-min]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
-  [q, team, agSel].forEach(x => x.addEventListener(x === q ? 'input' : 'change', render));
-
-  function render() {
-    const s = q.value.trim().toLowerCase();
-    const ags = AG.filter(a => (!team.value || a.team === team.value) && (!agSel.value || a.name === agSel.value));
-    const groups = ags.map(a => ({ a, leads: L.filter(l => l[0] === a.name && l[2] >= min && (!s || (l[1] + ' ' + a.name + ' ' + l[3].join(' ')).toLowerCase().includes(s))).sort((x, y) => y[2] - x[2]) })).filter(g => g.leads.length)
-      .sort((x, y) => y.leads[0][2] - x.leads[0][2]);
-    const all = groups.flatMap(g => g.leads);
-    document.getElementById('sN').textContent = all.length;
-    document.getElementById('sHi').textContent = all.filter(l => l[2] >= 80).length;
-    document.getElementById('sA').textContent = groups.length;
-    document.getElementById('sAvg').textContent = all.length ? Math.round(all.reduce((t, l) => t + l[2], 0) / all.length) + '%' : '–';
-    document.getElementById('groups').innerHTML = groups.length ? groups.map(g =>
-      '<section class="grp" aria-label="' + esc(g.a.name) + '"><div class="gh"><span class="av">' + g.a.ini + '</span><div><b>' + esc(g.a.name) + '</b><small>' + esc(g.a.team) + ' · Ext ' + g.a.ext + ' · ' + g.leads.length + ' hot ' + (g.leads.length > 1 ? 'leads' : 'lead') + '</small></div>' +
-      '<div class="tgt"><span>Monthly target</span><i><em style="width:' + g.a.tgt + '%"></em></i><b>' + g.a.tgt + '%</b></div></div>' +
-      g.leads.map((l, i) => '<div class="lead' + (i === 0 ? ' top' : '') + '"><span class="rk">' + (i + 1) + '</span>' +
-        '<div class="ln"><b class="mono">' + esc(l[1]) + '</b><small>' + esc(l[5]) + '</small></div>' +
-        '<div class="prob"><b style="color:' + pc(l[2]) + '">' + l[2] + '%</b><small>Close probability</small><span class="bar2"><em style="width:' + l[2] + '%;background:' + pbg(l[2]) + '"></em></span></div>' +
-        '<div class="why">' + l[3].map(w => '<span>' + esc(w) + '</span>').join('') + '</div>' +
-        '<div class="when"><b>' + esc(l[4]) + '</b><small>Best time to call</small></div>' +
-        '<div class="act"><button class="btn hot" type="button" data-notify="' + esc(g.a.name) + '" data-lead="' + esc(l[1]) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send to agent</button></div></div>').join('') +
-      '</section>').join('') : '<div class="empty">No hot leads match these filters.</div>';
-  }
-  render();
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-notify]'); if (!b || b.disabled) return;
-    b.disabled = true; b.innerHTML = 'Sent'; b.className = 'btn';
-    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = 'Sent ' + b.dataset.lead + ' to ' + b.dataset.notify + ' as a priority call'; document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+  if (on) {
+  /* Score each lead */
+  LEADS.forEach(l => {
+    const s = [...l.sig];
+    l.mkt = l.assets.map(a => { const m = MKT[a], at = m.at[l.last]; return { m, at, ch: (m.now - at) / at * 100 }; });
+    l.mkt.forEach(x => { if (Math.abs(x.ch) >= 3 && !s.includes('mv3')) s.push('mv3'); if (Math.abs(x.m.d1) >= 2 && !s.includes('mv24')) s.push('mv24'); if (!s.includes('news')) s.push('news'); });
+    l.parts = s.map(k => ({ k, pts: SIG[k].pts * (SIG[k].monthEnd ? 2 : 1), x2: !!SIG[k].monthEnd }));
+    l.raw = l.parts.reduce((t, p) => t + p.pts, 0); l.score = Math.min(100, l.raw);
+    l.band = l.score >= 70 ? 'hot' : l.score >= 40 ? 'warm' : 'cold';
+    const c = [];
+    if (l.late) c.push(['No call in 24h', 'dn']);
+    if (l.sig.includes('cb')) c.push(['Callback: month end', 'cb']);
+    l.mkt.filter(x => Math.abs(x.ch) >= 2).forEach(x => c.push([x.m.name + ' ' + (x.ch > 0 ? '+' : '') + x.ch.toFixed(1) + '% since ' + l.last, 'mk']));
+    if (l.sig.includes('fu')) c.push(['Follow-up due', 'fu']);
+    if (l.sig.includes('intent')) c.push(['Buying intent', '']);
+    if (l.sig.includes('soft')) c.push(['Objection softened', '']);
+    l.chips = c.slice(0, 3);
   });
+
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const BAND = { hot: ['Hot', 'Call today'], warm: ['Warm', 'Call this week'], cold: ['Cold', 'Hidden by default'] };
+  const ICON = { gold: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10h10l3 9H4z"/><path d="M9 4h6l2 5H7z" opacity=".7"/></svg>', oil: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg>' };
+  const outcome = {}, assignTo = {};
+  const scope = AG.filter(a => admin || a.team === MY_TEAM);
+  const fAg = document.getElementById('fAg');
+  fAg.innerHTML += scope.map(a => '<option>' + esc(a.name) + '</option>').join('');
+  let pick = '';
+  const owner = l => assignTo[l.id] || l.ag;
+  const inScope = l => scope.some(a => a.name === owner(l));
+
+  const visible = () => {
+    const q = document.getElementById('q').value.trim().toLowerCase(), band = document.getElementById('fBand').value, sig = document.getElementById('fSig').value,
+      team = document.getElementById('fTeam').value, ag = pick || fAg.value, lc = +document.getElementById('fLast').value, cold = document.getElementById('fCold').checked;
+    return LEADS.filter(l => inScope(l) && !l.conv
+      && (l.band !== 'cold' ? (band === 'hw' || l.band === band) : cold)
+      && (!sig || l.sig.includes(sig))
+      && (!team || AG.find(a => a.name === owner(l)).team === team)
+      && (!ag || owner(l) === ag)
+      && (!lc || l.ago <= lc)
+      && (!q || (l.name + ' ' + l.id + ' ' + l.country).toLowerCase().includes(q))
+    ).sort((a, b) => b.score - a.score);
+  };
+
+  const renderTeam = () => {
+    document.getElementById('team').innerHTML = scope.map(a => {
+      const mine = LEADS.filter(l => owner(l) === a.name && !l.conv && l.band !== 'cold');
+      const gap = a.target - a.done, p = Math.round(a.done / a.target * 100);
+      return '<button type="button" class="ag" data-ag="' + esc(a.name) + '" aria-pressed="' + (pick === a.name) + '"><span class="top"><span class="av">' + a.ini + '</span><span><b>' + esc(a.name) + '</b><small>' + esc(a.team) + '</small></span><span class="flames" style="margin-inline-start:auto">' + mine.filter(l => l.band === 'hot').length + ' hot</span></span>' +
+        '<span class="prog" aria-hidden="true"><em style="width:' + p + '%"></em></span>' +
+        '<span class="row"><span>Target <b>' + a.done + '/' + a.target + '</b></span><span>Gap <b style="color:' + (gap > 6 ? '#B91C1C' : '#0F172A') + '">' + gap + ' deals</b></span></span>' +
+        '<span class="row"><span>Hot and warm leads</span><b>' + mine.length + '</b></span></button>';
+    }).join('');
+  };
+
+  const render = () => {
+    const list = visible(), all = LEADS.filter(l => inScope(l) && !l.conv);
+    document.getElementById('sHot').textContent = all.filter(l => l.band === 'hot').length;
+    document.getElementById('sWarm').textContent = all.filter(l => l.band === 'warm').length;
+    document.getElementById('sCb').textContent = all.filter(l => l.sig.includes('cb')).length;
+    document.getElementById('sLate').textContent = all.filter(l => l.late && !outcome[l.id]).length;
+    document.getElementById('sConv').textContent = LEADS.filter(l => l.conv && inScope(l)).length + Object.values(outcome).filter(v => v === 'Deposit made').length;
+    renderTeam();
+    document.getElementById('rows').innerHTML = list.length ? list.map((l, i) =>
+      '<tr data-id="' + l.id + '"><td style="padding-inline-start:16px;font-weight:700;color:' + (i < 3 ? '#C2410C' : '#475569') + '">' + (i + 1) + '</td>' +
+      '<td class="lead"><b>' + esc(l.name) + '</b><small>' + esc(l.country) + ' · ' + esc(l.lang) + '</small></td>' +
+      '<td><div class="sc"><b>' + l.score + '</b><span class="band ' + l.band + '">' + BAND[l.band][0] + '<small>' + BAND[l.band][1] + '</small></span></div></td>' +
+      '<td><div class="chips">' + l.chips.map(c => '<span class="chip ' + c[1] + '">' + esc(c[0]) + '</span>').join('') + '</div></td>' +
+      '<td><div class="ast">' + (l.assets.length ? l.assets.map(a => '<span class="as ' + a + '">' + ICON[a] + MKT[a].name + '</span>').join('') : '<span style="color:#94A3B8">—</span>') + '</div></td>' +
+      '<td><b style="font-weight:600">' + esc(l.last) + '</b><div style="font-size:12px;color:#64748B">' + esc(owner(l)) + (assignTo[l.id] ? ' (reassigned)' : '') + '</div></td>' +
+      '<td class="next">' + esc(l.next) + '</td>' +
+      '<td><div class="acts"><button class="btn call" type="button" data-call="' + l.id + '">Call</button><select aria-label="Outcome for ' + esc(l.name) + '" data-out="' + l.id + '">' +
+      ['Update outcome', 'No answer', 'Callback set', 'Deposit made', 'Not interested'].map(o => '<option' + (outcome[l.id] === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></div></td></tr>'
+    ).join('') : '<tr><td colspan="8" class="empty">No leads match these filters.</td></tr>';
+  };
+
+  ['q', 'fBand', 'fSig', 'fTeam', 'fAg', 'fLast', 'fCold'].forEach(id => document.getElementById(id).addEventListener(id === 'q' ? 'input' : 'change', () => { if (id === 'fAg') pick = ''; render(); }));
+  document.getElementById('team').addEventListener('click', e => { const b = e.target.closest('[data-ag]'); if (!b) return; pick = pick === b.dataset.ag ? '' : b.dataset.ag; fAg.value = pick; render(); });
+
+  const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
+  const initials = n => n.split(' ').map(w => w[0]).join('');
+  const call = l => naraPhone.open({ ini: initials(l.name), name: l.name, number: '+966 5•• ••• ' + l.id.slice(-3), ext: '', mode: 'call' });
+
+  /* Lead detail panel */
+  const det = document.getElementById('det'), scrim = document.getElementById('scrim');
+  let opener = null, cur = null;
+  const spark = m => {
+    const a = m.at['2 Dec'], pts = Array.from({ length: 30 }, (_, i) => (a + (m.now - a) * i / 29) * (1 + Math.sin(i * 1.7) * 0.004));
+    const lo = Math.min(...pts), hi = Math.max(...pts);
+    return '<svg viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="' + m.name + ' price, last 30 days"><polyline fill="none" stroke="' + (m.now >= a ? '#15803D' : '#B91C1C') + '" stroke-width="2" vector-effect="non-scaling-stroke" points="' + pts.map((p, i) => (i / 29 * 300).toFixed(1) + ',' + (64 - (p - lo) / (hi - lo || 1) * 58).toFixed(1)).join(' ') + '"/></svg>';
+  };
+  const open = l => {
+    cur = l; opener = document.activeElement;
+    document.getElementById('dAv').textContent = initials(l.name);
+    document.getElementById('dT').textContent = l.name;
+    document.getElementById('dS').textContent = l.country + ' · ' + l.lang + ' · ' + l.id;
+    const first = l.name.split(' ')[0];
+    const quotes = l.sig.filter(k => l.q[k]).map(k => '<div class="quote"><q>' + esc(l.q[k][0]) + '</q><small><span>' + esc(SIG[k].label) + ' · ' + esc(l.q[k][1]) + '</span><a href="call-review.html">Play recording</a></small></div>').join('');
+    const mkt = l.mkt.map(x => '<div class="mkt"><b>' + x.m.name + '</b> <span class="sub">· ' + esc(x.m.news) + '</span><div class="r"><div><span>At last call (' + esc(l.last) + ')</span><b>$' + x.at.toLocaleString() + '</b></div><div><span>Now</span><b>$' + x.m.now.toLocaleString() + '</b></div><div><span>Change</span><b style="color:' + (x.ch >= 0 ? '#15803D' : '#B91C1C') + '">' + (x.ch > 0 ? '+' : '') + x.ch.toFixed(1) + '%</b></div></div>' + spark(x.m) + '<div class="sub">Last 30 days · 24 hours ' + (x.m.d1 > 0 ? '+' : '') + x.m.d1 + '%</div></div>').join('');
+    const line = l.assets.includes('gold') ? 'Hi ' + first + ', gold has moved since we spoke on ' + l.last + ', and I wanted to walk you through what that means for you.'
+      : l.assets.includes('oil') ? 'Hi ' + first + ', you asked about oil last time. Brent has moved since ' + l.last + ', so I wanted to share the new price with you.'
+      : 'Hi ' + first + ', you asked me to get back to you before the end of the month, so here I am.';
+    document.getElementById('dB').innerHTML =
+      '<div class="big"><b>' + l.score + '</b><div><span class="band ' + l.band + '">' + BAND[l.band][0] + ' · ' + BAND[l.band][1] + '</span><div class="sub" style="margin-top:4px">Potential score out of 100' + (l.raw > 100 ? ' (' + l.raw + ' points, capped at 100)' : '') + '</div></div></div>' +
+      '<div><h3>Why this score</h3><table class="brk"><tbody>' + l.parts.map(p => '<tr><td>' + esc(SIG[p.k].label) + (p.x2 ? '<span class="x2">×2 month end</span>' : '') + '</td><td>+' + p.pts + '</td></tr>').join('') + '</tbody><tfoot><tr><td>Total</td><td>' + l.score + '</td></tr></tfoot></table></div>' +
+      (quotes ? '<div><h3>What the lead said</h3><div style="display:flex;flex-direction:column;gap:8px">' + quotes + '</div></div>' : '') +
+      (mkt ? '<div><h3>Market</h3><div style="display:flex;flex-direction:column;gap:8px">' + mkt + '</div></div>' : '') +
+      '<div><h3>Suggested opening</h3><div class="say"><q>' + esc(line) + '</q><ul><li>' + esc(l.next) + '</li>' + (l.sig.includes('intent') ? '<li>Answer the deposit or pricing question from the last call.</li>' : '') + '<li>Agree on a clear next step before the call ends.</li></ul></div></div>' +
+      '<div><h3>Assigned agent</h3><div class="assign"><select id="dAssign" aria-label="Assign to">' + scope.map(a => '<option' + (owner(l) === a.name ? ' selected' : '') + '>' + esc(a.name) + '</option>').join('') + '</select><button class="btn" type="button" id="dAssignBtn">Reassign</button></div></div>' +
+      '<div><h3>Lead history</h3><ul class="hist">' + l.hist.map(h => '<li><b style="font-weight:600">' + esc(h[1]) + '</b><small>' + esc(h[0]) + (h[2] ? ' · ' + esc(h[2]) : '') + '</small></li>').join('') + '</ul></div>';
+    det.hidden = false; scrim.hidden = false; document.getElementById('dX').focus();
+    document.getElementById('dAssignBtn').addEventListener('click', () => {
+      const v = document.getElementById('dAssign').value;
+      if (v === l.ag) delete assignTo[l.id]; else assignTo[l.id] = v;
+      render(); toast(l.name + ' is now assigned to ' + v);
+    });
+  };
+  const close = () => { det.hidden = true; scrim.hidden = true; if (opener) opener.focus(); };
+  document.getElementById('dX').addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !det.hidden) close(); });
+  document.getElementById('dCall').addEventListener('click', () => { if (cur) { close(); call(cur); } });
+  const rows = document.getElementById('rows');
+  rows.addEventListener('click', e => {
+    const c = e.target.closest('[data-call]'); if (c) { call(LEADS.find(l => l.id === c.dataset.call)); return; }
+    if (e.target.closest('select')) return;
+    const tr = e.target.closest('tr[data-id]'); if (tr) open(LEADS.find(l => l.id === tr.dataset.id));
+  });
+  rows.addEventListener('change', e => {
+    const s = e.target.closest('[data-out]'); if (!s) return;
+    const l = LEADS.find(x => x.id === s.dataset.out);
+    if (s.value === 'Update outcome') delete outcome[l.id]; else { outcome[l.id] = s.value; toast('Outcome saved for ' + l.name + ': ' + s.value); }
+    render();
+  });
+  render();
+  }
 }
 </script>
 </body>

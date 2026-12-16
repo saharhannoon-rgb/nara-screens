@@ -18,9 +18,9 @@
   };
   const MENU = [
     ['My day', [['dashboard', 'Dashboard', 'grid'], ['advanced-dashboard', 'Advanced dashboard', 'chart']]],
-    ['Clients', [['lead-management', 'Lead management', 'leads'], ['hot-leads', 'Hot leads', 'flame']]],
+    ['Clients', [['lead-management', 'Lead management', 'leads']]],
     ['Calls', [['live-calls', 'Live calls', 'live'], ['call-history', 'Call history', 'history']]],
-    ['Agents', [['agent-monitoring', 'Agent monitoring', 'monitor'], ['agent-dashboard', 'Agent dashboard', 'agentDash'], ['agents', 'Agents', 'agents'], ['teams', 'Teams', 'teams'], ['managers', 'Managers', 'managers'], ['agent-targets', 'Agent targets', 'target']]],
+    ['Agents', [['agent-monitoring', 'Agent monitoring', 'monitor'], ['agent-dashboard', 'Agent dashboard', 'agentDash'], ['agents', 'Agents', 'agents'], ['teams', 'Teams', 'teams'], ['managers', 'Managers', 'managers'], ['agent-targets', 'Agent targets', 'target'], ['hot-leads', 'Hot leads', 'flame']]],
     ['Reports', [['cdr-report', 'CDR report', 'report']]]
   ];
   /* Pages that exist in this repo; others show as "soon". */
@@ -43,8 +43,12 @@
   #nav a.on svg{color:#0B6E99}
   #nav a .live{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#DC2626;color:#FFFFFF;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
   #nav.mini a{position:relative}#nav.mini a .live{position:absolute;top:2px;right:6px;margin:0;min-width:16px;height:16px;font-size:10px}
+  #nav a .lbl{white-space:nowrap}
+  #nav a .addon{margin-left:6px;padding:1px 7px;border-radius:999px;background:#FFEDD5;color:#9A3412;font-size:10px;font-weight:700;white-space:nowrap}
+  #nav a.off{opacity:.5;cursor:not-allowed}#nav a.off:hover{background:transparent}#nav a.off svg{color:#94A3B8!important}
+  #nav.mini .addon{display:none}
   #nav a .hot{margin-left:auto;padding:1px 8px;border-radius:999px;background:#FFEDD5;color:#9A3412;font-size:11px;font-weight:700}
-  #nav a[href="hot-leads.html"] svg{color:#EA580C}
+  #nav a[href="hot-leads.html"] svg{color:#EA580C}#nav a[href="hot-leads.html"] .live{margin-left:auto}
   #nav.mini .hot{display:none}
   #nav a .soon{margin-left:auto;font-size:11px;color:#94A3B8;font-weight:500}
   #nav .user{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #EEF2F6}
@@ -64,7 +68,9 @@
   const LIVE_NOW = 6;
   /* Hot leads opens in the last 10 days of each month */
   const NOW = new Date(), LAST = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0).getDate();
-  const HOT_FROM = LAST - 9, HOT_ON = NOW.getDate() >= HOT_FROM;
+  const HOT_FROM = LAST - 9;
+  let HOT_DEMO = false; try { HOT_DEMO = localStorage.getItem('naraMonthEnd') === 'on'; } catch (e) {}
+  const HOT_ON = HOT_DEMO || NOW.getDate() >= HOT_FROM, HOT_COUNT = 7;
   const MON = NOW.toLocaleString('en', { month: 'short' });
   let ROLE = 'admin'; try { ROLE = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
   const hidden = HIDE[ROLE] || [];
@@ -81,7 +87,8 @@
       '<button class="toggle" type="button" aria-label="Collapse menu" title="Collapse menu">' + svg('panel') + '</button></div>' +
       '<nav>' + menu.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
         const ready = READY.includes(id);
-        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? (HOT_ON ? '<span class="hot">Live</span>' : '<span class="soon" title="Opens ' + MON + ' ' + HOT_FROM + '">' + MON + ' ' + HOT_FROM + '</span>') : '') + (id === 'live-calls' && ROLE !== 'agent' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
+        const off = id === 'hot-leads' && !HOT_ON;
+        return '<a ' + (off ? 'aria-disabled="true" class="off' + (id === active ? ' on' : '') + '" title="Available from ' + HOT_FROM + ' ' + MON + '"' : 'href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '"') + '>' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? '<span class="addon">Paid add-on</span>' + (HOT_ON ? '<span class="live" aria-label="' + HOT_COUNT + ' hot leads">' + HOT_COUNT + '</span>' : '') : '') + (id === 'live-calls' && ROLE !== 'agent' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('') : ''; }).join('') + '</nav>' +
       (() => {
         const R = { admin: ['Afaq Admin', 'Administrator', 'AA'], manager: ['Afaq Manager', 'Manager', 'AM'], lead: ['Afaq Team Lead', 'Team lead', 'TL'], agent: ['Afaq Agent', 'Retention agent', 'AG'] };

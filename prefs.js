@@ -99,6 +99,13 @@
     'Very likely (80%+)': 'مرجّح جداً (80%+)', 'Call these first': 'اتصل بهؤلاء أولاً', 'Agents with hot leads': 'موظفون لديهم عملاء جاهزون', 'Avg. close probability': 'متوسط احتمالية الإغلاق',
     'Across all agents': 'لكل الموظفين', 'Of the selected team': 'من الفريق المختار', 'Of listed leads': 'من العملاء المعروضين', 'Monthly target': 'الهدف الشهري',
     'Best time to call': 'أفضل وقت للاتصال', 'Send to agent': 'إرسال للموظف', 'Sent': 'تم الإرسال', 'Search lead or agent…': 'ابحث عن عميل أو موظف…', 'No hot leads match these filters.': 'لا يوجد عملاء يطابقون هذه الفلاتر.',
+    'Paid add-on': 'إضافة مدفوعة', 'Team summary': 'ملخص الفريق', 'Warm leads': 'عملاء دافئون', 'Call today': 'اتصل اليوم', 'Call this week': 'اتصل هذا الأسبوع',
+    'Month-end callbacks': 'طلبات اتصال نهاية الشهر', 'No call in 24 hours': 'بدون اتصال منذ 24 ساعة', 'Need a call now': 'تحتاج اتصالاً الآن', 'Converted this window': 'تحويلات هذه الفترة',
+    'Why this lead': 'لماذا هذا العميل', 'Interest': 'الاهتمام', 'Last call': 'آخر مكالمة', 'Next action': 'الإجراء التالي', 'Lead': 'العميل', 'Call': 'اتصال', 'Call lead': 'الاتصال بالعميل',
+    'Hot and warm': 'ساخن ودافئ', 'Hot only': 'ساخن فقط', 'Warm only': 'دافئ فقط', 'All signals': 'كل الإشارات', 'Month-end callback': 'اتصال نهاية الشهر', 'Gold': 'الذهب', 'Oil': 'النفط',
+    'Follow-up due': 'متابعة مستحقة', 'Any last call': 'أي آخر مكالمة', 'Show cold': 'إظهار البارد', 'Why this score': 'سبب التقييم', 'What the lead said': 'ما قاله العميل', 'Market': 'السوق',
+    'Suggested opening': 'افتتاحية مقترحة', 'Assigned agent': 'الموظف المسؤول', 'Reassign': 'إعادة التعيين', 'Lead history': 'سجل العميل', 'Play recording': 'تشغيل التسجيل', 'Total': 'المجموع',
+    "You don't have access to this page": 'ليس لديك صلاحية لهذه الصفحة', 'Turn on month-end demo': 'تشغيل عرض نهاية الشهر', 'Turn off demo': 'إيقاف العرض',
     'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];
