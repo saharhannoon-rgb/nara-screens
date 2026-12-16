@@ -54,6 +54,17 @@
   #phTab[hidden]{display:none}
   #phTab{transition:right .15s,left .15s}#phTab.open{right:min(380px,100%);z-index:46}
   html[dir=rtl] #phTab.open{right:auto;left:min(380px,100%)}
+  #phMini{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:49;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;background:#0F172A;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.3);font-family:Inter,system-ui,sans-serif;max-width:calc(100vw - 24px)}
+  #phMini[hidden]{display:none}
+  #phMini .d{width:8px;height:8px;border-radius:50%;background:#4ADE80;flex:none;animation:phP 1.6s infinite}
+  @keyframes phP{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+  #phMini .n{font-size:13px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #phMini .m{font:600 14px "JetBrains Mono",ui-monospace,monospace;min-width:44px}
+  #phMini button{height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+  #phMini button:hover{background:rgba(255,255,255,.16)}
+  #phMini button[aria-pressed=true]{background:#fff;color:#0F172A}
+  #phMini .hu{background:#DC2626;border-color:#DC2626}#phMini .hu:hover{background:#B91C1C}
+  @media(prefers-reduced-motion:reduce){#phMini .d{animation:none}}
   #phone .ph-note{font-size:13px;color:#475569;line-height:1.5;text-align:center}
   `;
   document.head.appendChild(css);
@@ -94,7 +105,14 @@
       <button class="ph-hang" type="button" data-ph="hang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.9 9.8"/><path d="M22 2L2 22"/></svg>Hang up</button>
     </div>
   </div>`;
-  const ready = () => document.body.appendChild(el);
+  const mini = document.createElement('div');
+  mini.id = 'phMini'; mini.hidden = true; mini.setAttribute('role', 'region'); mini.setAttribute('aria-label', 'Call controls');
+  mini.innerHTML = '<span class="d" aria-hidden="true"></span><span class="n" id="mnN"></span><span class="m" id="mnT" role="timer">0:00</span>' +
+    '<button type="button" data-mn="mute" aria-pressed="false" aria-label="Mute" title="Mute"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button>' +
+    '<button type="button" data-mn="hold" aria-pressed="false" aria-label="Hold" title="Hold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>' +
+    '<button type="button" data-mn="open" aria-label="Open phone" title="Open phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>' +
+    '<button type="button" class="hu" data-mn="hang"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L2 22"/><path d="M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.9 9.8"/></svg>Hang up</button>';
+  const ready = () => { document.body.appendChild(el); document.body.appendChild(mini); };
   document.body ? ready() : document.addEventListener('DOMContentLoaded', ready);
   const $ = id => el.querySelector('#' + id);
   let timer = null, secs = 0, cur = null;
@@ -109,7 +127,9 @@
   const hide = () => { el.hidden = true; if (tab) tab.focus(); };
   const view = (inCall) => { if (inCall && !tab) makeTab(); if (!inCall && tab && !canDial) { tab.remove(); tab = null; }
     $('phCall').hidden = !inCall; $('phDial').hidden = inCall; if (tab) tab.classList.toggle('oncall', inCall); setTabText(); };
-  const stop = (fire) => { clearInterval(timer); timer = null; el.hidden = true; const c = cur; cur = null; view(false); if (fire && c && c.onEnd) c.onEnd(); };
+  const syncMini = () => { mini.hidden = !cur || !el.hidden; if (cur) mini.querySelector('#mnN').textContent = cur.name; mini.querySelector('#mnT').textContent = $('phT').textContent; ['mute', 'hold'].forEach(k => mini.querySelector('[data-mn=' + k + ']').setAttribute('aria-pressed', el.querySelector('[data-ph=' + k + ']').getAttribute('aria-pressed'))); };
+  new MutationObserver(() => syncMini()).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+  const stop = (fire) => { clearInterval(timer); timer = null; el.hidden = true; const c = cur; cur = null; view(false); syncMini(); if (fire && c && c.onEnd) c.onEnd(); };
   window.naraPhone = {
     open(c) {
       if (cur && cur.onEnd && cur !== c) cur.onEnd();
@@ -126,7 +146,7 @@
       const token = c; setTimeout(() => {
         if (cur !== token) return;
         chip.className = 'ph-chip ' + m[1]; chip.textContent = m[0]; $('phNote').textContent = m[2];
-        timer = setInterval(() => { secs++; $('phT').textContent = fmt(secs); }, 1000);
+        timer = setInterval(() => { secs++; $('phT').textContent = fmt(secs); mini.querySelector('#mnT').textContent = fmt(secs); }, 1000);
       }, 1500);
       el.hidden = false; el.querySelector('[data-ph=hang]').focus();
     },
@@ -184,7 +204,14 @@
     const a = b.dataset.ph;
     if (a === 'hang') stop(true);
     if (a === 'close') hide();
-    if (a === 'mute' || a === 'hold' || a === 'pad') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (a === 'pad') $('phPad').hidden = !on; }
+    if (a === 'mute' || a === 'hold' || a === 'pad') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); syncMini(); if (a === 'pad') $('phPad').hidden = !on; }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) hide(); });
+  mini.addEventListener('click', e => {
+    const b = e.target.closest('[data-mn]'); if (!b) return;
+    const a = b.dataset.mn;
+    if (a === 'hang') { stop(true); return; }
+    if (a === 'open') { document.querySelectorAll('.drawer').forEach(d => d.hidden = true); const sc = document.getElementById('scrim'); if (sc) sc.hidden = true; naraPhone.openIdle(); return; }
+    const pb = el.querySelector('[data-ph=' + a + ']'); pb.setAttribute('aria-pressed', pb.getAttribute('aria-pressed') !== 'true'); syncMini();
+  });
 })();
