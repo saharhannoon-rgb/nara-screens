@@ -58,8 +58,8 @@ html[dir=rtl] .say{border-left:0;border-right:4px solid #0B8FC6;padding:4px 18px
 .menu button{display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 12px;border:none;background:none;border-radius:10px;text-align:start;color:#0F172A}
 .menu button:hover{background:#F1F5F9}.menu button b{display:block;font-size:14px}.menu button small{display:block;font-size:13px;color:#64748B;margin-top:2px}
 .menu .danger b,.menu .danger svg{color:#B91C1C}.menu hr{border:0;border-top:1px solid #EEF2F6;margin:4px 6px}
-.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:40}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#FFFFFF;border-left:1px solid #E2E8F0;z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.12)}
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:47}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#FFFFFF;border-left:1px solid #E2E8F0;z-index:48;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.12)}
 .dh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #E2E8F0}
 .dh b{font-size:17px}
 .live{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#DCFCE7;color:#166534;font-size:11px;font-weight:700}
@@ -232,7 +232,7 @@ html[dir=rtl] .clock{text-align:left}
   document.getElementById('wave').innerHTML = Array.from({ length: 60 }, (_, i) => '<i style="animation-delay:' + ((i * 37 % 100) / 100).toFixed(2) + 's"></i>').join('');
 
   const scrim = document.getElementById('scrim');
-  const drawer = (el, btn, on) => { el.hidden = !on; scrim.hidden = !on; btn.setAttribute('aria-expanded', on); if (on) el.querySelector('[data-close]').focus(); else btn.focus(); };
+  const drawer = (el, btn, on) => { if (on) { const ph = document.getElementById('phone'); if (ph) ph.hidden = true; } el.hidden = !on; scrim.hidden = !on; btn.setAttribute('aria-expanded', on); if (on) el.querySelector('[data-close]').focus(); else btn.focus(); };
   const tr = document.getElementById('tr'), trBtn = document.getElementById('trBtn');
   const chat = document.getElementById('chat'), msgBtn = document.getElementById('msgBtn');
   trBtn.addEventListener('click', () => drawer(tr, trBtn, true));
