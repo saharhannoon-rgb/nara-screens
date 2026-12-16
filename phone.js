@@ -63,7 +63,7 @@
   <div class="ph-h"><span class="ph-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
   <div><b>NaraFX Phone</b><small>${role === 'agent' ? 'Fatima Ta · Ext 1026' : (ROLE[role] || 'Administrator') + ' · Ext 1999'}</small></div>
   <span class="ph-q" title="Connection quality"><i></i>Good</span>
-  <button class="ph-x" type="button" aria-label="Close phone" data-ph="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <button class="ph-x" type="button" aria-label="Hide phone" title="Hide phone. The call keeps going." data-ph="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
   <div class="ph-b">
     <div class="ph-c"><div class="ph-l">Status</div><div class="ph-st" id="phSt"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Your status</small><b id="phStT">Available</b></div></div>
       <div class="ph-sts" role="group" aria-label="Set your status"><button type="button" data-st="available" aria-pressed="true"><i style="background:#16A34A"></i>Available</button><button type="button" data-st="away" aria-pressed="false"><i style="background:#D97706"></i>Away</button></div></div>
@@ -104,7 +104,9 @@
     talk: ['Talking', '', 'Agent and customer can hear you.', '57', 'Join conference'],
     call: ['Talking', '', "You're on the call.", '', 'Direct call']
   };
-  const view = (inCall) => { $('phCall').hidden = !inCall; $('phDial').hidden = inCall; if (tab) tab.classList.toggle('oncall', inCall); setTabText(); };
+  const hide = () => { el.hidden = true; if (tab) tab.focus(); };
+  const view = (inCall) => { if (inCall && !tab) makeTab(); if (!inCall && tab && !canDial) { tab.remove(); tab = null; }
+    $('phCall').hidden = !inCall; $('phDial').hidden = inCall; if (tab) tab.classList.toggle('oncall', inCall); setTabText(); };
   const stop = (fire) => { clearInterval(timer); timer = null; el.hidden = true; const c = cur; cur = null; view(false); if (fire && c && c.onEnd) c.onEnd(); };
   window.naraPhone = {
     open(c) {
@@ -147,14 +149,19 @@
   const mount = () => {
     setStatus(status);
     if (!canDial) { document.querySelectorAll('.btn').forEach(b => { if (b.textContent.trim() === 'Phone') b.hidden = true; }); view(false); return; }
-    tab = document.createElement('button'); tab.id = 'phTab'; tab.type = 'button';
-    tab.innerHTML = '<span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="t"><i></i><span></span></span>';
-    document.body.appendChild(tab);
-    tab.addEventListener('click', () => el.hidden ? naraPhone.openIdle() : (el.hidden = true));
+    makeTab();
     document.querySelectorAll('.btn').forEach(b => { if (b.textContent.trim() === 'Phone') b.addEventListener('click', () => naraPhone.openIdle()); });
     if (!canSupervise) el.querySelector('.ph-hint').hidden = true;
     view(false);
   };
+  function makeTab() {
+    if (tab) return;
+    tab = document.createElement('button'); tab.id = 'phTab'; tab.type = 'button';
+    tab.innerHTML = '<span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="t"><i></i><span></span></span>';
+    document.body.appendChild(tab);
+    tab.addEventListener('click', () => el.hidden ? naraPhone.openIdle() : hide());
+    setTabText();
+  }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount();
   el.addEventListener('click', e => { const s2 = e.target.closest('[data-st]'); if (s2) setStatus(s2.dataset.st); const k = e.target.closest('[data-k]'); if (k) { $('phIn').value += k.dataset.k; $('phErr').textContent = ''; } });
   el.addEventListener('input', e => { if (e.target.id === 'phIn') $('phErr').textContent = ''; });
@@ -171,8 +178,9 @@
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-ph]'); if (!b) return;
     const a = b.dataset.ph;
-    if (a === 'close' || a === 'hang') stop(true);
+    if (a === 'hang') stop(true);
+    if (a === 'close') hide();
     if (a === 'mute' || a === 'hold' || a === 'pad') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (a === 'pad') $('phPad').hidden = !on; }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) stop(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) hide(); });
 })();
