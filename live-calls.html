@@ -43,7 +43,9 @@ button{cursor:pointer}
 .view button{width:36px;padding:0;justify-content:center}
 .view button[aria-pressed=true]{color:#0B6E99}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.lc{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;border-top:4px solid #CBD5E1}
+.lc{cursor:pointer;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;border-top:4px solid #CBD5E1}
+.lc:hover{border-color:#94A3B8;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+#rows tr{cursor:pointer}#rows tr:hover td{background:#F8FBFD}
 .lc.critical{border-top-color:#DC2626}.lc.high{border-top-color:#EA580C}.lc.normal{border-top-color:#0B6E99}
 .lc header{display:flex;align-items:flex-start;gap:12px}
 .av{width:40px;height:40px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
@@ -255,8 +257,13 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
       naraPhone.open({ ini: c.ini, name: c.name, team: c.team, ext: c.ext, mode: 'whisper', onEnd: () => { delete mode[c.cid]; render(); } });
       return;
     }
-    const b = e.target.closest('[data-listen]'); if (!b) return;
-    location.href = 'active-call.html?id=' + b.dataset.listen;
+    const b = e.target.closest('[data-listen]');
+    if (b) { location.href = 'active-call.html?id=' + b.dataset.listen; return; }
+    if (e.target.closest('button, a, select, input, #menu')) return;
+    const card = e.target.closest('.lc[data-id], #rows tr');
+    if (!card) return;
+    const id = card.dataset.id || (card.querySelector('[data-listen]') || {}).dataset?.listen;
+    if (id) location.href = 'active-call.html?id=' + id;
   });
 
   const menu = document.getElementById('menu'), modal = document.getElementById('modal');
