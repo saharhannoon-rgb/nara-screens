@@ -16,6 +16,7 @@ select,input{height:38px;border-radius:9px;border:1px solid #CBD5E1;background:#
 th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:12px 10px;border-bottom:1px solid #E2E8F0;white-space:nowrap;background:#F8FAFC}
 td{padding:12px 10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
 .fl>select,.fl>label{flex:0 1 168px}
+[hidden]{display:none!important}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -535,6 +536,28 @@ document.querySelectorAll('[aria-label="Date range"] button').forEach(function(b
     const a = document.createElement('a'); a.href = 'call-review.html'; a.textContent = b.textContent; a.style.cssText = 'color:inherit;text-decoration:none';
     b.textContent = ''; b.appendChild(a);
   });
+}
+</script>
+<script>
+{
+  const nameOf = el => (el.querySelector('.ag b') || {}).textContent || '';
+  let n = 0;
+  document.querySelectorAll('.tw tbody tr').forEach(tr => { const ok = naraScope.can(nameOf(tr).trim()); tr.hidden = !ok; if (ok) n++; });
+  document.querySelectorAll('#cards .cc').forEach(c => { c.hidden = !naraScope.can(nameOf(c).trim()); });
+  document.querySelectorAll('select[aria-label="Agent"] option').forEach(o => { if (o.index && !naraScope.can(o.textContent)) o.remove(); });
+  const tSel = document.querySelector('select[aria-label="Team"]');
+  if (tSel) { tSel.innerHTML = '<option>All teams</option>' + (naraScope.teams || ['Ehab Team', 'Diab Team', 'Turki Team', 'Muazz Team']).map(t => '<option>' + t + '</option>').join(''); if (naraScope.role === 'agent' || (naraScope.teams && naraScope.teams.length === 1)) tSel.hidden = true; }
+  if (naraScope.role === 'agent') { const a = document.querySelector('select[aria-label="Agent"]'); if (a) a.hidden = true; }
+  if (naraScope.role !== 'admin') {
+    const vis = [...document.querySelectorAll('.tw tbody tr:not([hidden])')];
+    const txt = tr => tr.textContent;
+    const set = (label, v) => document.querySelectorAll('span').forEach(s => { if (s.textContent.trim() === label && s.nextElementSibling) s.nextElementSibling.textContent = v; });
+    set('Total calls', vis.length); set('High probability', vis.filter(tr => /\b(6\d|[7-9]\d)%/.test(tr.children[10] ? tr.children[10].textContent : '')).length);
+    set('Deals closed', vis.filter(tr => tr.children[8] && tr.children[8].textContent.trim() === 'Yes').length); set('Risk flagged', vis.filter(tr => /Flagged/.test(txt(tr))).length);
+    document.querySelectorAll('.pg .nav button').forEach(b => { const t = b.textContent.trim(); if (/^(2|3|232)$/.test(t)) b.hidden = true; if (/Next/.test(t)) b.setAttribute('aria-disabled', 'true'); });
+    document.querySelectorAll('.pg .gap').forEach(g => g.hidden = true);
+    document.querySelectorAll('span').forEach(s => { if (s.textContent.trim() === '2,317 calls') s.textContent = n + (n === 1 ? ' call' : ' calls') + ' · ' + naraScope.label(); if (s.textContent.trim() === '1–10 of 2,317 calls') s.textContent = n + (n === 1 ? ' call' : ' calls'); });
+  }
 }
 </script>
 </body>

@@ -266,7 +266,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
   let demo = false; try { demo = localStorage.getItem('naraMonthEnd') === 'on'; } catch (e) {}
   const real = day >= from, on = real || demo;
   let role = 'admin'; try { role = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
-  const MY_TEAM = 'Ehab Team';
+  const MY_TEAMS = naraScope.teams || [];
   const admin = role === 'admin';
   if (role !== 'admin' && role !== 'manager') {
     document.querySelector('.hero').hidden = true;
@@ -274,7 +274,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
     return;
   }
   if (!admin) document.querySelectorAll('[data-admin]').forEach(e => e.hidden = true);
-  document.getElementById('scope').textContent = admin ? 'The leads most likely to close before month end, across all teams.' : 'The leads most likely to close before month end, for agents in ' + MY_TEAM + '.';
+  document.getElementById('scope').textContent = admin ? 'The leads most likely to close before month end, across all teams.' : 'The leads most likely to close before month end, for agents in ' + MY_TEAMS.join(' and ') + '.';
   document.getElementById('days').innerHTML = Array.from({ length: last - from + 1 }, (_, i) => '<i class="' + (real && from + i <= day ? 'on' : '') + (from + i === day ? ' today' : '') + '"></i>').join('');
   document.getElementById('wTitle').textContent = real ? 'Month-end mode · ' + (last - day + 1) + (last - day ? ' days left' : ' day left') : demo ? 'Month-end mode (demo)' : 'Available from ' + from + ' ' + mon;
   document.getElementById('wSub').textContent = 'Active ' + from + '–' + last + ' ' + mon;
@@ -314,7 +314,7 @@ html[dir=rtl] .hist li::before{left:auto;right:-6px}
   const BAND = { hot: ['Hot', 'Call today'], warm: ['Warm', 'Call this week'], cold: ['Cold', 'Hidden by default'] };
   const ICON = { gold: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10h10l3 9H4z"/><path d="M9 4h6l2 5H7z" opacity=".7"/></svg>', oil: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg>' };
   const outcome = {}, assignTo = {};
-  const scope = AG.filter(a => admin || a.team === MY_TEAM);
+  const scope = AG.filter(a => admin || MY_TEAMS.includes(a.team));
   const fAg = document.getElementById('fAg');
   fAg.innerHTML += scope.map(a => '<option>' + esc(a.name) + '</option>').join('');
   let pick = '';

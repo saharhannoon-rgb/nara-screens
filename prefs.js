@@ -9,6 +9,24 @@
   const role = get('naraRole', 'admin');
   if (role !== 'lead' && role !== 'manager') root.classList.add('no-sup');
 
+  /* ---------- Data scope by role ----------
+     Agent: own calls. Team lead: own team. Manager: the teams they manage. Admin: everything. */
+  const TEAM_OF = {
+    'Samir ib': 'Ehab Team', 'Haidar Al': 'Ehab Team', 'Amir Ab': 'Ehab Team', 'Fatima Ta': 'Ehab Team', 'Reham Kh': 'Ehab Team',
+    'Khaled A': 'Diab Team', 'Khadhir Mo': 'Diab Team', 'Musa Ha': 'Diab Team',
+    'Razan Al': 'Turki Team', 'Jannat Ki': 'Turki Team', 'Salsabil Al': 'Turki Team', 'Wiam Sa': 'Turki Team', 'Ablaa Ali': 'Turki Team',
+    'Bechir Ab': 'Muazz Team'
+  };
+  const MY = { admin: { teams: null }, manager: { teams: ['Ehab Team', 'Diab Team'] }, lead: { teams: ['Ehab Team'] }, agent: { me: 'Fatima Ta', teams: ['Ehab Team'] } }[role] || { teams: null };
+  const norm = n => String(n).replace(/…$/, '').trim();
+  window.naraScope = {
+    role, me: MY.me || null, teams: MY.teams,
+    teamOf: n => TEAM_OF[norm(n)],
+    can(name) { name = norm(name); if (role === 'agent') return name === MY.me; if (!MY.teams) return true; return MY.teams.includes(TEAM_OF[name]); },
+    canTeam(t) { return !MY.teams || MY.teams.includes(t); },
+    label() { return role === 'agent' ? 'Your calls only' : !MY.teams ? 'All teams' : MY.teams.join(' and '); }
+  };
+
   /* ---------- Dark mode ---------- */
   const css = document.createElement('style');
   css.textContent =
@@ -106,7 +124,7 @@
     'Follow-up due': 'متابعة مستحقة', 'Any last call': 'أي آخر مكالمة', 'Show cold': 'إظهار البارد', 'Why this score': 'سبب التقييم', 'What the lead said': 'ما قاله العميل', 'Market': 'السوق',
     'Suggested opening': 'افتتاحية مقترحة', 'Assigned agent': 'الموظف المسؤول', 'Reassign': 'إعادة التعيين', 'Lead history': 'سجل العميل', 'Play recording': 'تشغيل التسجيل', 'Total': 'المجموع',
     "You don't have access to this page": 'ليس لديك صلاحية لهذه الصفحة', 'Turn on month-end demo': 'تشغيل عرض نهاية الشهر', 'Turn off demo': 'إيقاف العرض',
-    'Billing': 'الفوترة', 'Settings': 'الإعدادات', 'IP allow-list': 'قائمة عناوين IP المسموحة', 'Break': 'استراحة', 'Offline': 'غير متصل', 'Available': 'متاح', 'On call': 'في مكالمة', 'Dial a number or extension': 'اطلب رقماً أو تحويلة', 'Number or Ext': 'رقم أو تحويلة', 'Direct call': 'اتصال مباشر', 'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
+    'Billing': 'الفوترة', 'Settings': 'الإعدادات', 'IP allow-list': 'قائمة عناوين IP المسموحة', 'Break': 'استراحة', 'Offline': 'غير متصل', 'Available': 'متاح', 'On call': 'في مكالمة', 'Dial a number or extension': 'اطلب رقماً أو تحويلة', 'Number or Ext': 'رقم أو تحويلة', 'Direct call': 'اتصال مباشر', 'Your calls only': 'مكالماتك فقط', 'Showing': 'يعرض', "You're not on a call right now.": 'لست في مكالمة الآن.', 'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const orig = new WeakMap();

@@ -133,7 +133,8 @@
   /* Status, side tab and dial pad. The dialer is for team leads and managers. */
   const ST = { available: ['Available', ''], break: ['Break', 'break'], offline: ['Offline', 'offline'] };
   let status = 'available'; try { status = localStorage.getItem('naraStatus') || 'available'; } catch (e) {}
-  const canDial = role === 'lead' || role === 'manager';
+  const canDial = role === 'lead' || role === 'manager' || role === 'agent';
+  const canSupervise = role === 'lead' || role === 'manager';
   let tab = null;
   function setTabText() { if (!tab) return; tab.querySelector('.t span').textContent = cur ? 'On call' : ST[status][0]; tab.className = cur ? 'oncall' : ST[status][1]; tab.setAttribute('aria-label', 'Phone: ' + (cur ? 'On call' : ST[status][0])); }
   const setStatus = s2 => {
@@ -150,6 +151,7 @@
     document.body.appendChild(tab);
     tab.addEventListener('click', () => el.hidden ? naraPhone.openIdle() : (el.hidden = true));
     document.querySelectorAll('.btn').forEach(b => { if (b.textContent.trim() === 'Phone') b.addEventListener('click', () => naraPhone.openIdle()); });
+    if (!canSupervise) el.querySelector('.ph-hint').hidden = true;
     view(false);
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount();
@@ -160,7 +162,7 @@
     const v = $('phIn').value.replace(/\s/g, '');
     if (!/^[0-9*#+]{3,}$/.test(v)) { $('phErr').textContent = 'Enter a number or extension first.'; $('phIn').focus(); return; }
     const code = v.slice(0, 2), ext = v.slice(2);
-    const mode = { '55': 'whisper', '56': 'listen', '57': 'talk' }[code];
+    const mode = canSupervise ? { '55': 'whisper', '56': 'listen', '57': 'talk' }[code] : undefined;
     $('phIn').value = '';
     if (mode && ext.length >= 3) naraPhone.open({ name: 'Ext ' + ext, ext, mode });
     else naraPhone.open({ ini: '#', name: v, number: v, ext: '', mode: 'call' });

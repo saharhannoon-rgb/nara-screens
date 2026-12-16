@@ -123,7 +123,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
 <section class="top">
 <div class="ttl">
 <span class="big" id="nLive">6</span>
-<div><span class="stream"><i></i>Streaming</span><h1>Live calls</h1></div>
+<div><span class="stream"><i></i>Streaming</span><h1>Live calls</h1><div id="scopeNote" style="font-size:13px;color:#64748B;margin-top:2px"></div></div>
 </div>
 <div class="stats">
 <div class="stat"><span>Need attention</span><b id="sAtt" style="color:#C2410C">4</b></div>
@@ -182,6 +182,10 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
     { ini: 'RA', name: 'Razan Al', cid: '817431', pbx: 'pbx-nara-1797346793.68629', team: 'Turki Team', ext: '1032', since: '4:59 PM', type: 'Sales', dur: 621, level: 'critical', alert: 'Agent targets the offer at people in financial distress', score: 30, q: 30, comp: true },
     { ini: 'JK', name: 'Jannat Ki', cid: '818418', pbx: 'pbx-nara-1797345144.67434', team: 'Turki Team', ext: '1036', since: '4:32 PM', type: 'Sales', dur: 2269, level: 'critical', alert: 'Agent asks for unnecessary sensitive details', score: 70, q: 70, comp: true }
   ];
+  for (let i = C.length - 1; i >= 0; i--) if (!naraScope.can(C[i].name)) C.splice(i, 1);
+  document.querySelectorAll('#team option').forEach(o => { if (o.value === '' ? false : !naraScope.canTeam(o.textContent)) o.remove(); });
+  if (naraScope.role === 'agent' || (naraScope.teams && naraScope.teams.length === 1)) document.getElementById('team').hidden = true;
+  document.getElementById('scopeNote').textContent = 'Showing: ' + naraScope.label();
   const LV = { critical: 'Critical', high: 'High', normal: 'Normal' };
   const fmt = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
   const scol = n => n < 50 ? '#DC2626' : n < 70 ? '#D97706' : '#16A34A';
@@ -220,7 +224,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
 
   const render = () => {
     const list = shown();
-    document.getElementById('cards').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">No live calls match these filters.</div>';
+    document.getElementById('cards').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (C.length ? 'No live calls match these filters.' : naraScope.role === 'agent' ? "You're not on a call right now." : 'No live calls right now.') + '</div>';
     document.getElementById('rows').innerHTML = list.length ? list.map(row).join('') : '<tr><td colspan="9" style="text-align:center;padding:32px;color:#475569">No live calls match these filters.</td></tr>';
     document.getElementById('cnt').textContent = list.length ? '1–' + list.length + ' of ' + list.length : '0 calls';
     document.getElementById('cards').hidden = view !== 'cards';
@@ -231,8 +235,8 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
     const att = C.filter(c => c.level !== 'normal').length, sc = C.filter(c => c.score != null);
     document.getElementById('nLive').textContent = C.length;
     document.getElementById('sAtt').textContent = att; document.getElementById('tAtt').textContent = att;
-    document.getElementById('sAvg').textContent = Math.round(sc.reduce((a, c) => a + c.score, 0) / sc.length);
-    document.getElementById('sLong').textContent = fmt(Math.max(...C.map(c => c.dur)));
+    document.getElementById('sAvg').textContent = sc.length ? Math.round(sc.reduce((a, c) => a + c.score, 0) / sc.length) : '–';
+    document.getElementById('sLong').textContent = C.length ? fmt(Math.max(...C.map(c => c.dur))) : '–';
   };
 
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
@@ -301,7 +305,7 @@ tr.critical td:first-child{box-shadow:inset 3px 0 0 #DC2626}tr.high td:first-chi
   setInterval(() => {
     C.forEach(c => c.dur++);
     document.querySelectorAll('.t[data-cid]').forEach(el => { const c = C.find(x => x.cid === el.dataset.cid); if (c) el.textContent = fmt(c.dur); });
-    document.getElementById('sLong').textContent = fmt(Math.max(...C.map(c => c.dur)));
+    if (C.length) document.getElementById('sLong').textContent = fmt(Math.max(...C.map(c => c.dur)));
   }, 1000);
 
   stats(); render();
