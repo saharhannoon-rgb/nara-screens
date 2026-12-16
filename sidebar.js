@@ -3,6 +3,7 @@
   const ICON = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     chart: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    flame: '<path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-1.9 1.5-2.9 3-4.9 1.5 2 3 3 3 4.9 0 1.8-1.3 3.1-3 3.1z"/>',
     leads: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h6"/>',
     live: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
     history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -17,13 +18,13 @@
   };
   const MENU = [
     ['My day', [['dashboard', 'Dashboard', 'grid'], ['advanced-dashboard', 'Advanced dashboard', 'chart']]],
-    ['Clients', [['lead-management', 'Lead management', 'leads']]],
+    ['Clients', [['lead-management', 'Lead management', 'leads'], ['hot-leads', 'Hot leads', 'flame']]],
     ['Calls', [['live-calls', 'Live calls', 'live'], ['call-history', 'Call history', 'history']]],
     ['Agents', [['agent-monitoring', 'Agent monitoring', 'monitor'], ['agent-dashboard', 'Agent dashboard', 'agentDash'], ['agents', 'Agents', 'agents'], ['teams', 'Teams', 'teams'], ['managers', 'Managers', 'managers'], ['agent-targets', 'Agent targets', 'target']]],
     ['Reports', [['cdr-report', 'CDR report', 'report']]]
   ];
   /* Pages that exist in this repo; others show as "soon". */
-  const READY = ['advanced-dashboard', 'live-calls', 'call-history'];
+  const READY = ['advanced-dashboard', 'hot-leads', 'live-calls', 'call-history'];
 
   const svg = (k) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
   const css = `
@@ -42,6 +43,9 @@
   #nav a.on svg{color:#0B6E99}
   #nav a .live{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#DC2626;color:#FFFFFF;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
   #nav.mini a{position:relative}#nav.mini a .live{position:absolute;top:2px;right:6px;margin:0;min-width:16px;height:16px;font-size:10px}
+  #nav a .hot{margin-left:auto;padding:1px 8px;border-radius:999px;background:#FFEDD5;color:#9A3412;font-size:11px;font-weight:700}
+  #nav a[href="hot-leads.html"] svg{color:#EA580C}
+  #nav.mini .hot{display:none}
   #nav a .soon{margin-left:auto;font-size:11px;color:#94A3B8;font-weight:500}
   #nav .user{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #EEF2F6}
   #nav .av{width:34px;height:34px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
@@ -55,9 +59,13 @@
   @media(max-width:900px){.app{flex-direction:column}#nav{position:static;height:auto;width:100%}#nav nav{display:none}#nav.open nav{display:block}#nav .user{display:none}}
   `;
   /* What each role does NOT see in the menu. */
-  const HIDE = { admin: [], manager: ['managers', 'cdr-report'], lead: ['teams', 'managers', 'cdr-report'], agent: [] };
+  const HIDE = { admin: [], manager: ['managers', 'cdr-report'], lead: ['teams', 'managers', 'cdr-report', 'hot-leads'], agent: [] };
   const BRAND = { manager: 'NaraFX', lead: 'NaraFX', agent: 'NaraFX' };
   const LIVE_NOW = 6;
+  /* Hot leads opens in the last 10 days of each month */
+  const NOW = new Date(), LAST = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0).getDate();
+  const HOT_FROM = LAST - 9, HOT_ON = NOW.getDate() >= HOT_FROM;
+  const MON = NOW.toLocaleString('en', { month: 'short' });
   let ROLE = 'admin'; try { ROLE = localStorage.getItem('naraRole') || 'admin'; } catch (e) {}
   const hidden = HIDE[ROLE] || [];
   /* Agents get a single short section. */
@@ -73,7 +81,7 @@
       '<button class="toggle" type="button" aria-label="Collapse menu" title="Collapse menu">' + svg('panel') + '</button></div>' +
       '<nav>' + menu.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
         const ready = READY.includes(id);
-        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'live-calls' && ROLE !== 'agent' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
+        return '<a href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '">' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? (HOT_ON ? '<span class="hot">Live</span>' : '<span class="soon" title="Opens ' + MON + ' ' + HOT_FROM + '">' + MON + ' ' + HOT_FROM + '</span>') : '') + (id === 'live-calls' && ROLE !== 'agent' ? '<span class="live" aria-label="' + LIVE_NOW + ' live calls">' + LIVE_NOW + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('') : ''; }).join('') + '</nav>' +
       (() => {
         const R = { admin: ['Afaq Admin', 'Administrator', 'AA'], manager: ['Afaq Manager', 'Manager', 'AM'], lead: ['Afaq Team Lead', 'Team lead', 'TL'], agent: ['Afaq Agent', 'Retention agent', 'AG'] };

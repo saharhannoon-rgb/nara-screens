@@ -94,7 +94,12 @@
     'Your status': 'حالتك', 'Active': 'نشط', 'Good': 'جيد', 'Listening': 'استماع', 'Whispering': 'همس', 'Talking': 'تحدث', 'AFAQ Phone': 'هاتف آفاق', 'Status': 'الحالة',
     'Agent speaking': 'الموظف يتحدث', 'Client speaking': 'العميل يتحدث', 'Write a message to the agent…': 'اكتب رسالة للموظف…',
     "You're whispering. Only the agent can hear you.": 'أنت تهمس الآن. الموظف فقط يسمعك.',
-    'Dialing…': 'جارٍ الاتصال…', 'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
+    'Dialing…': 'جارٍ الاتصال…', 'Hot leads': 'العملاء الأكثر جاهزية', 'Add-on': 'إضافة مدفوعة', "Each agent's leads most likely to convert now, ranked for the end-of-month push.": 'العملاء الأقرب للتحويل الآن لكل موظف، مرتّبين لدفعة نهاية الشهر.',
+    'Hot leads opens soon': 'تُفتح قريباً', 'See a preview': 'عرض معاينة', 'Close preview': 'إغلاق المعاينة', 'days': 'أيام', 'hours': 'ساعات',
+    'Very likely (80%+)': 'مرجّح جداً (80%+)', 'Call these first': 'اتصل بهؤلاء أولاً', 'Agents with hot leads': 'موظفون لديهم عملاء جاهزون', 'Avg. close probability': 'متوسط احتمالية الإغلاق',
+    'Across all agents': 'لكل الموظفين', 'Of the selected team': 'من الفريق المختار', 'Of listed leads': 'من العملاء المعروضين', 'Monthly target': 'الهدف الشهري',
+    'Best time to call': 'أفضل وقت للاتصال', 'Send to agent': 'إرسال للموظف', 'Sent': 'تم الإرسال', 'Search lead or agent…': 'ابحث عن عميل أو موظف…', 'No hot leads match these filters.': 'لا يوجد عملاء يطابقون هذه الفلاتر.',
+    'Dark mode': 'الوضع الداكن', 'Light mode': 'الوضع الفاتح'
   };
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const orig = new WeakMap();

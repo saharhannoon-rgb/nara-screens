@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARA — Hot leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F3F8FB;color:#0F172A;font-family:Inter,system-ui,sans-serif}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.pg{padding:16px 28px 48px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}.crumb b{color:#0F172A}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;text-decoration:none}
+.btn.pri{border:none;background:#0B6E99;color:#FFFFFF}
+.btn.hot{border:1px solid #FDBA74;background:#FFF7ED;color:#9A3412}.btn.hot:hover{background:#FFEDD5}.lead.top .btn.hot{border:none;background:#EA580C;color:#FFFFFF}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.ttl{display:flex;align-items:center;gap:14px}
+.fl{width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#FDBA74,#EA580C);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.ttl h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.addon{padding:3px 10px;border-radius:999px;background:#F5F3FF;color:#5B21B6;font-size:12px;font-weight:700}
+.ttl p{margin:4px 0 0;font-size:15px;color:#475569}
+.window{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12}
+.window b{display:block;font-size:15px}.window small{font-size:13px}
+.days{display:flex;gap:3px}.days i{width:10px;height:22px;border-radius:3px;background:#FED7AA}.days i.on{background:#EA580C}.days i.today{outline:2px solid #7C2D12;outline-offset:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px}
+.stat span{display:block;font-size:13px;color:#475569;font-weight:500}.stat b{display:block;font-size:26px;line-height:1.3}.stat small{display:block;font-size:12px;color:#64748B}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:12px}
+.filters select,.filters input{height:40px;border-radius:10px;border:1px solid #CBD5E1;padding:0 10px;font-size:14px;background:#FFFFFF}
+.filters input{flex:1 1 220px;min-width:0}
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:10px;background:#EEF2F6}
+.seg button{height:32px;padding:0 12px;border:none;border-radius:7px;background:transparent;color:#475569;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.grp{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #EEF2F6;background:#FCFDFE}
+.av{width:38px;height:38px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.gh b{font-size:16px}.gh small{display:block;font-size:12px;color:#64748B}
+.tgt{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#475569}
+.tgt i{display:block;width:140px;height:8px;border-radius:999px;background:#EEF2F6;overflow:hidden}.tgt i em{display:block;height:100%;background:#0B6E99;border-radius:999px}
+.lead{display:grid;grid-template-columns:44px minmax(180px,1.2fr) 150px minmax(220px,2fr) 140px auto;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #EEF2F6}
+.lead:last-child{border-bottom:0}
+.rk{width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.lead.top .rk{background:#FFEDD5;color:#9A3412}
+.ln b{display:block;font-size:15px}.ln small{font-size:12px;color:#64748B}
+.prob b{font-size:20px}.prob small{display:block;font-size:12px;color:#64748B}
+.bar2{display:block;height:6px;border-radius:999px;background:#EEF2F6;margin-top:6px;overflow:hidden}.bar2 em{display:block;height:100%;border-radius:999px}
+.why{display:flex;flex-wrap:wrap;gap:6px}
+.why span{padding:3px 9px;border-radius:999px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:500}
+.when b{display:block;font-size:14px}.when small{font-size:12px;color:#64748B}
+.empty{padding:40px 16px;text-align:center;color:#475569;background:#FFFFFF;border:1px dashed #CBD5E1;border-radius:16px}
+.note{font-size:12px;color:#64748B}
+.lock{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.lock .fl{width:72px;height:72px;border-radius:20px;filter:grayscale(.4)}
+.lock h2{margin:0;font-size:24px}.lock p{margin:0;max-width:520px;font-size:15px;line-height:1.6;color:#475569}
+.cd{display:flex;gap:10px}.cd div{min-width:84px;padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #EEF2F6}.cd b{display:block;font-size:26px}.cd span{font-size:12px;color:#64748B}
+.prev{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#F5F3FF;border:1px solid #DDD6FE;color:#4C1D95;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0F172A;color:#FFFFFF;padding:10px 16px;border-radius:10px;font-size:14px}
+@media(max-width:1100px){.lead{grid-template-columns:44px minmax(0,1fr) 120px;}.lead .why,.lead .when{grid-column:2/-1}.lead .act{grid-column:2/-1}}
+</style>
+<script src="prefs.js"></script>
+</head>
+<body>
+<div class="app">
+<aside id="nav" data-active="hot-leads"></aside>
+<div class="page">
+<div class="pg">
+
+<div class="bar">
+<nav class="crumb" aria-label="Breadcrumb"><span>Clients</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Hot leads</b></nav>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<button class="btn" type="button">Phone</button>
+<button class="btn pri" type="button">Command view</button>
+<button type="button" data-pref="lang" class="btn" style="padding:0 12px"><span class="lbl-lang">ع</span></button>
+<button type="button" data-pref="theme" class="btn" style="width:40px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+</div>
+
+<section class="hero">
+<div class="ttl">
+<span class="fl"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-1.9 1.5-2.9 3-4.9 1.5 2 3 3 3 4.9 0 1.8-1.3 3.1-3 3.1z"/></svg></span>
+<div><h1>Hot leads <span class="addon">Add-on</span></h1><p>Each agent's leads most likely to convert now, ranked for the end-of-month push.</p></div>
+</div>
+<div class="window" aria-label="Active window">
+<div class="days" id="days" aria-hidden="true"></div>
+<div><b id="wTitle"></b><small id="wSub"></small></div>
+</div>
+</section>
+
+<!-- Locked state, outside the last 10 days -->
+<section class="lock" id="lock" hidden>
+<span class="fl"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.4-6.1-4.2-8.4-.4 2-1.4 3.3-2.8 4.1.2-3.5-1.3-6.6-4-8.9-.3 4.1-3 6.3-3 10.5C5 18.8 7.6 22 12 22z"/></svg></span>
+<h2 id="lockT">Hot leads opens soon</h2>
+<p>Hot leads is active in the last 10 days of each month, when your teams push to hit their monthly targets. Rankings refresh from the latest calls when it opens.</p>
+<div class="cd"><div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">0</b><span>hours</span></div></div>
+<button class="btn" type="button" id="preview">See a preview</button>
+</section>
+
+<!-- Active state -->
+<div id="live" hidden>
+<div class="prev" id="prevNote" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Preview. Hot leads isn't active yet, so these rankings are for a look only.</span><button class="btn" type="button" id="exitPrev" style="margin-inline-start:auto;height:34px">Close preview</button></div>
+
+<section class="stats" aria-label="Summary" style="margin-top:18px">
+<div class="stat"><span>Hot leads</span><b id="sN">0</b><small>Across all agents</small></div>
+<div class="stat"><span>Very likely (80%+)</span><b id="sHi" style="color:#C2410C">0</b><small>Call these first</small></div>
+<div class="stat"><span>Agents with hot leads</span><b id="sA">0</b><small>Of the selected team</small></div>
+<div class="stat"><span>Avg. close probability</span><b id="sAvg">0%</b><small>Of listed leads</small></div>
+</section>
+
+<section class="filters" aria-label="Filters" style="margin-top:18px">
+<input id="q" type="search" placeholder="Search lead or agent…" aria-label="Search">
+<select id="team" aria-label="Team"><option value="">All teams</option><option>Ehab Team</option><option>Diab Team</option><option>Turki Team</option></select>
+<select id="ag" aria-label="Agent"><option value="">All agents</option></select>
+<div class="seg" role="group" aria-label="Likelihood"><button type="button" data-min="0" aria-pressed="true">All</button><button type="button" data-min="80" aria-pressed="false">80%+</button><button type="button" data-min="60" aria-pressed="false">60%+</button></div>
+</section>
+<p class="note" style="margin:10px 2px 0">Sample leads for the design. Real rankings come from each lead's call history and recent activity.</p>
+
+<div id="groups" style="display:flex;flex-direction:column;gap:16px;margin-top:12px"></div>
+</div>
+
+</div>
+</div>
+</div>
+<script src="sidebar.js"></script>
+<script>
+{
+  const AG = [
+    { ini: 'FT', name: 'Fatima Ta', team: 'Ehab Team', ext: '1026', tgt: 72 },
+    { ini: 'RK', name: 'Reham Kh', team: 'Ehab Team', ext: '1019', tgt: 64 },
+    { ini: 'KM', name: 'Khadhir Mo', team: 'Diab Team', ext: '1251', tgt: 48 },
+    { ini: 'SA', name: 'Salsabil Al', team: 'Turki Team', ext: '1032', tgt: 81 },
+    { ini: 'WS', name: 'Wiam Sa', team: 'Turki Team', ext: '1036', tgt: 39 }
+  ];
+  const L = [
+    ['Fatima Ta', '9665•••88855', 91, ['Asked about minimum deposit', 'Opened app twice today'], 'Today 4–6 PM', 'Spoke 2 days ago'],
+    ['Fatima Ta', '9665•••41207', 77, ['Requested a call back', 'Positive sentiment'], 'Tomorrow 11 AM', 'Spoke yesterday'],
+    ['Fatima Ta', '9665•••20934', 63, ['Compared account types'], 'Today 7–9 PM', 'Spoke 5 days ago'],
+    ['Reham Kh', '9665•••79534', 86, ['Funds ready this week', 'Asked for bank details'], 'Today 2–4 PM', 'Spoke today'],
+    ['Reham Kh', '9665•••13388', 68, ['Watched onboarding video'], 'Tomorrow 1 PM', 'Spoke 3 days ago'],
+    ['Khadhir Mo', '9665•••98408', 74, ['Trust concerns resolved', 'Asked about withdrawals'], 'Today 5 PM', 'Spoke 4 days ago'],
+    ['Khadhir Mo', '9665•••56021', 61, ['Started registration'], 'Tomorrow 10 AM', 'Spoke last week'],
+    ['Salsabil Al', '9665•••80430', 88, ['Account verified', 'Ready to fund'], 'Today 3 PM', 'Spoke yesterday'],
+    ['Salsabil Al', '9665•••77722', 82, ['Second call booked'], 'Today 6 PM', 'Spoke 2 days ago'],
+    ['Wiam Sa', '961•••58604', 66, ['Asked about past losses', 'Wants a small start'], 'Tomorrow 12 PM', 'Spoke 6 days ago']
+  ];
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pc = n => n >= 80 ? '#C2410C' : n >= 60 ? '#B45309' : '#475569';
+  const pbg = n => n >= 80 ? '#EA580C' : n >= 60 ? '#F59E0B' : '#94A3B8';
+
+  // Window: last 10 days of the month
+  const now = new Date(), last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), from = last - 9, day = now.getDate();
+  const mon = now.toLocaleString('en', { month: 'short' }), on = day >= from;
+  document.getElementById('days').innerHTML = Array.from({ length: 10 }, (_, i) => '<i class="' + (on && from + i <= day ? 'on' : '') + (from + i === day ? ' today' : '') + '"></i>').join('');
+  document.getElementById('wTitle').textContent = on ? (last - day + 1) + (last - day ? ' days left' : ' day left') + ' in the push' : 'Opens ' + mon + ' ' + from;
+  document.getElementById('wSub').textContent = 'Active ' + mon + ' ' + from + '–' + last;
+
+  const lock = document.getElementById('lock'), live = document.getElementById('live');
+  const show = (active, preview) => { lock.hidden = active; live.hidden = !active; document.getElementById('prevNote').hidden = !preview; };
+  if (on) show(true, false);
+  else {
+    const open = new Date(now.getFullYear(), now.getMonth(), from), ms = open - now;
+    document.getElementById('cdD').textContent = Math.floor(ms / 864e5);
+    document.getElementById('cdH').textContent = Math.floor(ms % 864e5 / 36e5);
+    document.getElementById('lockT').textContent = 'Hot leads opens on ' + mon + ' ' + from;
+    show(false, false);
+  }
+  document.getElementById('preview').addEventListener('click', () => show(true, true));
+  document.getElementById('exitPrev').addEventListener('click', () => { show(false, false); document.getElementById('preview').focus(); });
+
+  // List
+  const q = document.getElementById('q'), team = document.getElementById('team'), agSel = document.getElementById('ag');
+  agSel.innerHTML += AG.map(a => '<option>' + esc(a.name) + '</option>').join('');
+  let min = 0;
+  document.querySelectorAll('[data-min]').forEach(b => b.addEventListener('click', () => { min = +b.dataset.min; document.querySelectorAll('[data-min]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+  [q, team, agSel].forEach(x => x.addEventListener(x === q ? 'input' : 'change', render));
+
+  function render() {
+    const s = q.value.trim().toLowerCase();
+    const ags = AG.filter(a => (!team.value || a.team === team.value) && (!agSel.value || a.name === agSel.value));
+    const groups = ags.map(a => ({ a, leads: L.filter(l => l[0] === a.name && l[2] >= min && (!s || (l[1] + ' ' + a.name + ' ' + l[3].join(' ')).toLowerCase().includes(s))).sort((x, y) => y[2] - x[2]) })).filter(g => g.leads.length)
+      .sort((x, y) => y.leads[0][2] - x.leads[0][2]);
+    const all = groups.flatMap(g => g.leads);
+    document.getElementById('sN').textContent = all.length;
+    document.getElementById('sHi').textContent = all.filter(l => l[2] >= 80).length;
+    document.getElementById('sA').textContent = groups.length;
+    document.getElementById('sAvg').textContent = all.length ? Math.round(all.reduce((t, l) => t + l[2], 0) / all.length) + '%' : '–';
+    document.getElementById('groups').innerHTML = groups.length ? groups.map(g =>
+      '<section class="grp" aria-label="' + esc(g.a.name) + '"><div class="gh"><span class="av">' + g.a.ini + '</span><div><b>' + esc(g.a.name) + '</b><small>' + esc(g.a.team) + ' · Ext ' + g.a.ext + ' · ' + g.leads.length + ' hot ' + (g.leads.length > 1 ? 'leads' : 'lead') + '</small></div>' +
+      '<div class="tgt"><span>Monthly target</span><i><em style="width:' + g.a.tgt + '%"></em></i><b>' + g.a.tgt + '%</b></div></div>' +
+      g.leads.map((l, i) => '<div class="lead' + (i === 0 ? ' top' : '') + '"><span class="rk">' + (i + 1) + '</span>' +
+        '<div class="ln"><b class="mono">' + esc(l[1]) + '</b><small>' + esc(l[5]) + '</small></div>' +
+        '<div class="prob"><b style="color:' + pc(l[2]) + '">' + l[2] + '%</b><small>Close probability</small><span class="bar2"><em style="width:' + l[2] + '%;background:' + pbg(l[2]) + '"></em></span></div>' +
+        '<div class="why">' + l[3].map(w => '<span>' + esc(w) + '</span>').join('') + '</div>' +
+        '<div class="when"><b>' + esc(l[4]) + '</b><small>Best time to call</small></div>' +
+        '<div class="act"><button class="btn hot" type="button" data-notify="' + esc(g.a.name) + '" data-lead="' + esc(l[1]) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send to agent</button></div></div>').join('') +
+      '</section>').join('') : '<div class="empty">No hot leads match these filters.</div>';
+  }
+  render();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-notify]'); if (!b || b.disabled) return;
+    b.disabled = true; b.innerHTML = 'Sent'; b.className = 'btn';
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = 'Sent ' + b.dataset.lead + ' to ' + b.dataset.notify + ' as a priority call'; document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+  });
+}
+</script>
+</body>
+</html>
