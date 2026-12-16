@@ -49,7 +49,7 @@
   #nav.mini a{position:relative}#nav.mini a .live{position:absolute;top:2px;right:6px;margin:0;min-width:16px;height:16px;font-size:10px}
   #nav a .lbl{white-space:nowrap}
   #nav a .addon{margin-left:6px;padding:1px 7px;border-radius:999px;background:#FFEDD5;color:#9A3412;font-size:10px;font-weight:700;white-space:nowrap}
-  #nav a.off{opacity:.5;cursor:not-allowed}#nav a.off:hover{background:transparent}#nav a.off svg{color:#94A3B8!important}
+  #nav a.off{opacity:.55}#nav a.off:hover{opacity:.8}#nav a.off svg{color:#94A3B8!important}
   #nav.mini .addon{display:none}
   #nav a .hot{margin-left:auto;padding:1px 8px;border-radius:999px;background:#FFEDD5;color:#9A3412;font-size:11px;font-weight:700}
   #nav a[href="hot-leads.html"] svg{color:#EA580C}#nav a[href="hot-leads.html"] .live{margin-left:auto}
@@ -92,7 +92,7 @@
       '<nav>' + menu.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
         const ready = READY.includes(id);
         const off = id === 'hot-leads' && !HOT_ON;
-        return '<a ' + (off ? 'aria-disabled="true" class="off' + (id === active ? ' on' : '') + '" title="Available from ' + HOT_FROM + ' ' + MON + '"' : 'href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '"') + '>' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? '<span class="addon">Paid add-on</span>' + (HOT_ON ? '<span class="live" aria-label="' + HOT_COUNT + ' hot leads">' + HOT_COUNT + '</span>' : '') : '') + (id === 'live-calls' ? '<span class="live" aria-label="' + (ROLE === 'agent' ? 1 : LIVE_NOW) + ' live calls">' + (ROLE === 'agent' ? 1 : LIVE_NOW) + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
+        return '<a ' + (off ? 'href="hot-leads.html" class="off' + (id === active ? ' on' : '') + '" title="Available from ' + HOT_FROM + ' ' + MON + '"' + (id === active ? ' aria-current="page"' : '') : 'href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '"') + '>' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? '<span class="addon">Paid add-on</span>' + (HOT_ON ? '<span class="live" aria-label="' + HOT_COUNT + ' hot leads">' + HOT_COUNT + '</span>' : '') : '') + (id === 'live-calls' ? '<span class="live" aria-label="' + (ROLE === 'agent' ? 1 : LIVE_NOW) + ' live calls">' + (ROLE === 'agent' ? 1 : LIVE_NOW) + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('') : ''; }).join('') + '</nav>' +
       (() => {
         const R = { admin: ['Nara Admin', 'Administrator', 'NA'], manager: ['Nara Manager', 'Manager', 'AM'], lead: ['Nara Team Lead', 'Team lead', 'TL'], agent: ['Fatima Ta', 'Retention agent', 'FT'] };
