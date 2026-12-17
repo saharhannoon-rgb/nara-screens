@@ -1,0 +1,42 @@
+/* Sample leads for the design. Client names and phone numbers are masked because the site is public. */
+window.NARA_LEADS = [
+  { id: '6586447665', name: 'Lead-6586•••665', status: 'New', account: 'Active', calls: 4, last: '17/12/2026 01:42 pm', brief: '', next: '', priority: 'Low' },
+  { id: '817289', name: 'Lead 817289', status: 'Unreachable', account: 'Active', calls: 4, last: '17/12/2026 01:42 pm',
+    brief: 'The agent made two short call attempts. The latest call focused on reinforcing trust in account managers\u2019 competence without clear customer interaction. The previous call was incomplete or recorded no meaningful engagement.',
+    next: 'Retry contacting the customer after a short period to verify reachability.',
+    reason: 'Calls were very short and lacked real customer interaction, suggesting the message didn\u2019t land or the customer wasn\u2019t available.', timing: 'Within one week', priority: 'Low' },
+  { id: '817372', name: 'Lead 817372', status: 'Follow-up required', account: 'Active', calls: 20, last: '17/12/2026 01:42 pm',
+    brief: 'Razan from NaraFX contacted the client to activate her investment wallet. The client showed initial interest in learning and future investing but declined an immediate deposit due to current unemployment and financial constraints. It was agreed to send educational content.',
+    next: 'Send a WhatsApp message with simplified educational content on trading basics and offer a free, non-binding consultation.',
+    reason: 'The client is interested but can\u2019t deposit now; light educational follow-up keeps the relationship warm.', timing: 'Within 3 days', priority: 'Medium' },
+  { id: '6587330610', name: 'Lead-6587•••610', status: 'New', account: 'Active', calls: 10, last: '17/12/2026 01:42 pm', brief: '', next: '', priority: 'Low' },
+  { id: '6588536302', name: 'Lead-6588•••302', status: 'New', account: 'Active', calls: 16, last: '17/12/2026 01:41 pm',
+    brief: 'Agent James Williams from NaraFX called the client regarding the AI software program. The short call (88 seconds) was tense, with the caller repeatedly asking for the agent\u2019s identity before acknowledging knowledge of the company.',
+    next: 'Re-contact after a short interval to formally verify identity and build trust before presenting program details.',
+    reason: 'The client was suspicious about who was calling; trust must come before the offer.', timing: 'Within one week', priority: 'Medium' },
+  { id: '6582587304', name: 'Lead-6582•••304', status: 'New', account: 'Active', calls: 14, last: '17/12/2026 01:41 pm', brief: '', next: '', priority: 'Low' },
+  { id: '818548', name: 'Lead 818548', status: 'New', account: 'Active', calls: 4, last: '17/12/2026 01:41 pm', brief: '', next: '', priority: 'Low' },
+  { id: '817394', name: 'Lead 817394', status: 'New', account: 'Active', calls: 26, last: '17/12/2026 01:41 pm', brief: '', next: '', priority: 'Low' },
+  { id: '816902', name: 'Lead 816902', status: 'Call back requested', account: 'Active', calls: 7, last: '17/12/2026 01:39 pm',
+    brief: 'The client asked to be called back in the evening after work. He confirmed interest in gold and wants to hear about account types.',
+    next: 'Call back today after 6 PM and present the account types with a focus on gold.',
+    reason: 'The client set the time himself and showed clear interest.', timing: 'Today', priority: 'High' },
+  { id: '815774', name: 'Lead 815774', status: 'Interested', account: 'Active', calls: 11, last: '17/12/2026 01:36 pm',
+    brief: 'The client opened a demo account last week and asked about the minimum deposit and withdrawal times.',
+    next: 'Share the deposit options and walk the client through the first deposit.',
+    reason: 'Questions about deposit and withdrawal show the client is close to funding.', timing: 'Within 2 days', priority: 'High' },
+  { id: '814210', name: 'Lead 814210', status: 'Objection', account: 'Suspended', calls: 9, last: '17/12/2026 01:30 pm',
+    brief: 'The client lost money with another broker and is worried about risk. He listened but said he is not ready to trust a new company.',
+    next: 'Send the regulation details and a short risk-management guide, then follow up.',
+    reason: 'The objection is about trust after a past loss, not about the product.', timing: 'Within one week', priority: 'Medium' },
+  { id: '813655', name: 'Lead 813655', status: 'Deposited / Converted', account: 'Active', calls: 18, last: '17/12/2026 01:22 pm',
+    brief: 'The client made a first deposit of 500 dollars and placed two trades on EUR/USD with the account manager\u2019s guidance.',
+    next: 'Schedule a check-in call next week to review the trades.',
+    reason: 'A new depositor needs early support to stay active.', timing: 'Next week', priority: 'Medium' }
+];
+window.NARA_STATUS = {
+  'New': ['#E0F0FA', '#0B5E86'], 'Contacted': ['#E8EDF5', '#334155'], 'Interested': ['#E3F5EA', '#166534'],
+  'Follow-up required': ['#FDF0D2', '#8A5300'], 'Objection': ['#FDE8DD', '#9A3412'], 'Call back requested': ['#EFE8FB', '#5B32A8'],
+  'Deposited / Converted': ['#D8F1E2', '#0F5A2E'], 'Not interested': ['#EEF0F3', '#4B5563'], 'Unreachable': ['#EEF0F3', '#374151'],
+  'Lost': ['#FBE4E4', '#991B1B'], 'Unmapped': ['#F4F5F7', '#64748B']
+};

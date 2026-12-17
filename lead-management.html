@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARA — Lead management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F8FB}
+a{color:#0B6E99}a:hover{color:#08506F}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
+select,input{height:38px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;padding:0 10px;box-sizing:border-box}
+[hidden]{display:none!important}
+.wrap{font-family:Inter,system-ui,sans-serif;color:#0F172A;min-height:100vh;box-sizing:border-box;padding:16px 28px 40px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px}.crumb span:first-child{color:#475569}.crumb b{font-weight:600}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{margin:0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:6px 0 0;font-size:15px;color:#475569}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px}
+.tile{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:inherit}
+button.tile:hover{border-color:#94C3D9}
+button.tile[aria-pressed=true]{border-color:#0B6E99;box-shadow:inset 0 0 0 1px #0B6E99}
+.tile span{font-size:12px;color:#475569;font-weight:500}.tile b{font-size:22px;font-weight:700}
+.box{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fl select{width:180px}
+.srch{position:relative;display:flex}.srch svg{position:absolute;left:10px;top:11px}.srch input{width:290px;padding-left:32px}
+.reset{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:0;background:transparent;color:#475569;font-size:14px;font-weight:500;border-radius:9px}
+.reset:hover{background:#F1F5F9}
+.rt{display:flex;align-items:center;gap:10px}
+.count{font-size:14px;color:#475569}.count b{color:#0F172A}
+.vt{display:inline-flex;padding:3px;gap:2px;border-radius:9px;background:#EEF2F6}
+.vt button{width:34px;height:32px;border-radius:7px;border:0;background:transparent;color:#475569;display:flex;align-items:center;justify-content:center}
+.vt button[aria-pressed=true]{background:#FFFFFF;color:#0B6E99;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.av{width:40px;height:40px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.muted{color:#94A3B8}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding:0 16px 16px}
+.card{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid #E2E8F0;border-radius:14px;background:#FFFFFF;cursor:pointer;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#94C3D9;box-shadow:0 4px 14px rgba(15,23,42,.06);color:inherit}
+.card:focus-visible,.tw tbody tr:focus-visible{outline:2px solid #0B6E99;outline-offset:2px}
+.card.act{box-shadow:inset 3px 0 0 #E89B0C}
+.ch{display:flex;align-items:center;gap:12px}.ch div{flex:1;min-width:0}
+.ch b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch small{font-size:12px;color:#64748B}
+.brief{background:#F6FAFD;border:1px solid #E5EEF5;border-radius:10px;padding:10px 12px}
+.lab{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#0B6E99;text-transform:uppercase}
+.brief p{margin:6px 0 0;font-size:13px;line-height:19px;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:57px}
+.brief p.muted{color:#94A3B8}
+.meta{display:flex;gap:24px;font-size:12px;color:#64748B}.meta b{display:block;margin-top:2px;font-size:14px;font-weight:600;color:#0F172A;font-variant-numeric:tabular-nums}
+.nx{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #EEF2F6;padding-top:12px;margin-top:auto}
+.nx svg{flex:none;margin-top:2px}
+.nx div{min-width:0}.nx small{display:block;font-size:12px;color:#64748B}
+.nx p{margin:2px 0 0;font-size:13px;line-height:19px;color:#0F172A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx p.muted{color:#94A3B8}
+/* table */
+.tw{overflow-x:auto;border-top:1px solid #E2E8F0}
+.tw table{width:100%;border-collapse:collapse;min-width:1100px}
+.tw th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:12px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.tw td{padding:12px 14px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+.tw tbody tr{cursor:pointer}.tw tbody tr:hover td{background:#F8FBFD}
+.tw tr.act td:first-child{box-shadow:inset 3px 0 0 #E89B0C}
+[dir=rtl] .tw tr.act td:first-child{box-shadow:inset -3px 0 0 #E89B0C}
+[dir=rtl] .card.act{box-shadow:inset -3px 0 0 #E89B0C}
+.lc b{display:block;font-weight:600;white-space:nowrap}.lc small{font-size:12px;color:#64748B}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:19px;color:#334155;max-width:340px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{padding:40px 16px;text-align:center;color:#475569}
+.pg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #E2E8F0}
+.pg label{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}.pg select{width:76px;height:36px}
+.pg .nav{display:flex;align-items:center;gap:6px}
+.pg .nav button{height:36px;min-width:36px;padding:0 12px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:500}
+.pg .nav button.on{background:#0B6E99;border-color:#0B6E99;color:#FFFFFF;font-weight:600}
+.pg .nav button:disabled{color:#94A3B8;cursor:default}
+.pg .gap{color:#64748B;padding:0 4px}
+.note{font-size:12px;color:#64748B;margin:0}
+</style>
+<script src="prefs.js"></script>
+<script src="leads-data.js"></script>
+</head>
+<body>
+<div class="app">
+<aside id="nav" data-active="lead-management"></aside>
+<div class="page">
+<div class="wrap">
+<header class="top">
+<nav aria-label="Breadcrumb" class="crumb"><span>Clients</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Lead management</b></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: none; background: #0B6E99; color: #FFFFFF; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Command view</button><button type="button" data-pref="lang" class="prefbtn" style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lbl-lang">ع</span></button><button type="button" data-pref="theme" class="prefbtn" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button type="button" aria-label="Notifications" title="Notifications" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+</div>
+</header>
+
+<section class="hero">
+<div><h1>Lead management</h1><p>Review every lead, prioritize the next action, and keep follow-up moving.</p></div>
+<div class="tiles">
+<div class="tile"><span>Total leads</span><b>14,708</b></div>
+<button type="button" class="tile" data-quick="act" aria-pressed="false"><span>Action required</span><b style="color:#B45309" id="qAct">0</b></button>
+<button type="button" class="tile" data-quick="Follow-up required" aria-pressed="false"><span>Follow-up required</span><b style="color:#8A5300" id="qFol">0</b></button>
+<button type="button" class="tile" data-quick="New" aria-pressed="false"><span>New</span><b style="color:#0B5E86" id="qNew">0</b></button>
+</div>
+</section>
+
+<section class="box" aria-label="Leads">
+<div class="bar">
+<div class="fl">
+<label class="srch"><span class="sr">Search leads</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="q" placeholder="Search name, phone or lead ID…"></label>
+<select id="fs" aria-label="Lead status"><option value="">All lead statuses</option><option>New</option><option>Contacted</option><option>Interested</option><option>Follow-up required</option><option>Objection</option><option>Call back requested</option><option>Deposited / Converted</option><option>Not interested</option><option>Unreachable</option><option>Lost</option><option>Unmapped</option></select>
+<select id="fa" aria-label="Account status"><option value="">All account statuses</option><option>Active</option><option>Suspended</option><option>Closed</option></select>
+<select id="fn" aria-label="Next action"><option value="">All next actions</option><option value="act">Action required</option></select>
+<button type="button" class="reset" id="reset"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+</div>
+<div class="rt">
+<span class="count" id="count" aria-live="polite"></span>
+<div class="vt" role="group" aria-label="View">
+<button type="button" id="vCard" aria-pressed="true" aria-label="Card view" title="Card view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+<button type="button" id="vList" aria-pressed="false" aria-label="List view" title="List view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+</div>
+</div>
+</div>
+
+<div class="cards" id="cards"></div>
+<div class="tw" id="list" hidden>
+<table>
+<thead><tr><th>Lead</th><th>Lead status</th><th>AI brief</th><th>Last call <span aria-hidden="true">↓</span></th><th>Calls</th><th>Next action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="empty" id="empty" hidden>No leads match these filters. <button type="button" class="reset" data-reset style="display:inline-flex;color:#0B6E99">Reset filters</button></div>
+
+<div class="pg">
+<label>Rows <select id="per" aria-label="Rows per page"><option>6</option><option selected>10</option><option>25</option></select></label>
+<span class="note">Sample leads for the design. Names and numbers are masked.</span>
+<div class="nav" id="pages"></div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script src="sidebar.js"></script>
+<script src="phone.js"></script>
+<script>
+(function () {
+  const L = window.NARA_LEADS, S = window.NARA_STATUS;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pill = s => '<span class="pill" style="background:' + S[s][0] + ';color:' + S[s][1] + '">' + s + '</span>';
+  const ini = n => /^Lead/.test(n) ? (n.match(/\d/) && n.indexOf('-') > -1 ? 'CI' : 'LE') : n.slice(0, 2).toUpperCase();
+  const url = l => 'lead-details.html?id=' + l.id;
+  const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const SPARK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>';
+  let view = 'card', page = 1, quick = '';
+  try { view = localStorage.getItem('leadView') || 'card'; } catch (e) {}
+
+  $('qAct').textContent = L.filter(l => l.next).length;
+  $('qFol').textContent = L.filter(l => l.status === 'Follow-up required').length;
+  $('qNew').textContent = L.filter(l => l.status === 'New').length;
+
+  const list = () => {
+    const q = $('q').value.trim().toLowerCase(), s = $('fs').value, a = $('fa').value, n = $('fn').value;
+    return L.filter(l => (!q || (l.name + ' ' + l.id).toLowerCase().includes(q)) && (!s || l.status === s) && (!a || l.account === a) && (!n || l.next));
+  };
+  const card = l => '<a class="card' + (l.next ? ' act' : '') + '" href="' + url(l) + '">' +
+    '<div class="ch"><span class="av" aria-hidden="true">' + ini(l.name) + '</span><div><b>' + esc(l.name) + '</b><small>ID: ' + l.id + '</small></div>' + pill(l.status) + '</div>' +
+    '<div class="brief"><span class="lab">' + SPARK + 'AI brief</span><p' + (l.brief ? '' : ' class="muted"') + '>' + esc(l.brief || 'No brief yet') + '</p></div>' +
+    '<div class="meta"><span>Calls<b>' + l.calls + '</b></span><span>Last call<b>' + l.last + '</b></span><span>Account<b>' + l.account + '</b></span></div>' +
+    '<div class="nx">' + ARROW + '<div><small>Next action</small><p' + (l.next ? '' : ' class="muted"') + '>' + esc(l.next || 'No next action yet') + '</p></div></div></a>';
+  const row = l => '<tr tabindex="0" data-href="' + url(l) + '"' + (l.next ? ' class="act"' : '') + '>' +
+    '<td><div class="lc"><b>' + esc(l.name) + '</b><small>ID: ' + l.id + '</small></div></td><td>' + pill(l.status) + '</td>' +
+    '<td><div class="clamp' + (l.brief ? '' : ' muted') + '">' + esc(l.brief || 'No brief yet') + '</div></td>' +
+    '<td class="num">' + l.last + '</td><td class="num"><b>' + l.calls + '</b></td>' +
+    '<td><div class="clamp' + (l.next ? '' : ' muted') + '">' + esc(l.next || 'No next action yet') + '</div></td></tr>';
+
+  function render() {
+    const all = list(), per = +$('per').value, pages = Math.max(1, Math.ceil(all.length / per));
+    if (page > pages) page = pages;
+    const cur = all.slice((page - 1) * per, page * per);
+    $('cards').innerHTML = cur.map(card).join('');
+    $('rows').innerHTML = cur.map(row).join('');
+    $('cards').hidden = view !== 'card' || !all.length;
+    $('list').hidden = view !== 'list' || !all.length;
+    $('empty').hidden = !!all.length;
+    $('vCard').setAttribute('aria-pressed', view === 'card'); $('vList').setAttribute('aria-pressed', view === 'list');
+    $('count').innerHTML = 'Showing <b>' + cur.length + '</b> of <b>' + all.length + '</b>';
+    let h = '<button type="button" data-p="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + ' aria-label="Previous page">‹ Prev</button>';
+    for (let i = 1; i <= pages; i++) h += '<button type="button" data-p="' + i + '"' + (i === page ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>';
+    h += '<button type="button" data-p="' + (page + 1) + '"' + (page === pages ? ' disabled' : '') + ' aria-label="Next page">Next ›</button>';
+    $('pages').innerHTML = h;
+    document.querySelectorAll('[data-quick]').forEach(b => b.setAttribute('aria-pressed', quick === b.dataset.quick));
+  }
+  ['q', 'fs', 'fa', 'fn', 'per'].forEach(id => $(id).addEventListener('input', () => { page = 1; quick = ''; render(); }));
+  const reset = () => { $('q').value = ''; $('fs').value = ''; $('fa').value = ''; $('fn').value = ''; quick = ''; page = 1; render(); };
+  $('reset').addEventListener('click', reset);
+  document.querySelector('[data-reset]').addEventListener('click', reset);
+  document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.quick, off = quick === v; reset();
+    if (!off) { quick = v; if (v === 'act') $('fn').value = 'act'; else $('fs').value = v; }
+    render();
+  }));
+  $('pages').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) { page = +b.dataset.p; render(); } });
+  const setView = v => { view = v; try { localStorage.setItem('leadView', v); } catch (e) {} render(); };
+  $('vCard').addEventListener('click', () => setView('card'));
+  $('vList').addEventListener('click', () => setView('list'));
+  $('rows').addEventListener('click', e => { const r = e.target.closest('tr[data-href]'); if (r) location.href = r.dataset.href; });
+  $('rows').addEventListener('keydown', e => { const r = e.target.closest('tr[data-href]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.href = r.dataset.href; } });
+  render();
+})();
+</script>
+</body>
+</html>

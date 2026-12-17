@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARA — Lead details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F8FB}
+a{color:#0B6E99}a:hover{color:#08506F}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{font-family:Inter,system-ui,sans-serif;color:#0F172A;min-height:100vh;box-sizing:border-box;padding:16px 28px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px}.crumb a{color:#475569;text-decoration:none}.crumb a:hover{color:#0B6E99;text-decoration:underline}.crumb b{font-weight:600}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ttl{display:flex;align-items:center;gap:12px}
+.back{width:38px;height:38px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:flex;align-items:center;justify-content:center}
+.back:hover{background:#F1F5F9;color:#0F172A}
+.ttl h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:500}
+.btn:hover{background:#F8FAFC}
+.btn.pri{background:#0B6E99;border-color:#0B6E99;color:#FFFFFF;font-weight:600}
+.btn.pri:hover{background:#095C80}
+.btn:disabled{background:#E2E8F0;border-color:#E2E8F0;color:#64748B;cursor:default}
+.saved{font-size:13px;color:#166534;font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px}
+.box{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:18px 20px}
+.box h2{margin:0 0 14px;font-size:17px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+.box h2 small{font-size:13px;color:#64748B;font-weight:500}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:13px;font-weight:600;color:#334155}
+.f input,.f select{height:40px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;padding:0 12px;box-sizing:border-box;width:100%}
+.f input:focus,.f select:focus{outline:2px solid #0B6E99;outline-offset:0;border-color:#0B6E99}
+.ov{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0;font-size:14px}
+.ov dt{color:#64748B}.ov dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.int{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.blk{background:#F6FAFD;border:1px solid #E5EEF5;border-radius:12px;padding:12px 14px}
+.blk.w2{grid-column:span 2}
+.blk.nx{background:#EEF7FC;border-color:#CFE6F2}
+.blk span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0B6E99;text-transform:uppercase;letter-spacing:.05em}
+.blk p{margin:6px 0 0;font-size:14px;line-height:21px;color:#1E293B}
+.blk.muted p{color:#94A3B8}
+.pr select{margin-top:6px;height:36px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:14px;padding:0 10px;width:100%}
+.upd{font-size:13px;color:#64748B;font-weight:500}
+.tw{overflow-x:auto;margin:0 -20px}
+.tw table{width:100%;border-collapse:collapse;min-width:980px}
+.tw th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:11px 14px;background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{padding-left:20px}
+.tw td{padding:12px 14px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+.tw tbody tr{cursor:pointer}.tw tbody tr:hover td{background:#F8FBFD}
+.tw tbody tr:focus-visible{outline:2px solid #0B6E99;outline-offset:-2px}
+.sum{font-size:13px;line-height:19px;color:#334155;max-width:440px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.out{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600}
+.chev{color:#94A3B8;width:24px}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;font-size:14px;color:#475569}
+.note{font-size:12px;color:#64748B}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.int{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.form,.int{grid-template-columns:1fr}.blk.w2{grid-column:auto}}
+</style>
+<script src="prefs.js"></script>
+<script src="leads-data.js"></script>
+</head>
+<body>
+<div class="app">
+<aside id="nav" data-active="lead-management"></aside>
+<div class="page">
+<div class="wrap">
+<header class="top">
+<nav aria-label="Breadcrumb" class="crumb"><span style="color:#475569">Clients</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><a href="lead-management.html">Lead management</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b id="crumbName">Lead</b></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: none; background: #0B6E99; color: #FFFFFF; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Command view</button><button type="button" data-pref="lang" class="prefbtn" style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lbl-lang">ع</span></button><button type="button" data-pref="theme" class="prefbtn" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button type="button" aria-label="Notifications" title="Notifications" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+</div>
+</header>
+
+<div class="head">
+<div class="ttl"><a class="back" href="lead-management.html" aria-label="Back to leads" title="Back to leads"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a><h1 id="ttl">Lead</h1><span id="ttlPill"></span></div>
+<div class="btns"><span class="saved" id="saved" role="status"></span><button type="button" class="btn" id="callBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call lead</button><button type="button" class="btn pri" id="save" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7M8 21v-7h8v7"/></svg>Save changes</button></div>
+</div>
+
+<div class="grid">
+<section class="box" aria-labelledby="hCi">
+<h2 id="hCi">Client information</h2>
+<div class="form">
+<div class="f"><label for="fFirst">First name</label><input id="fFirst" data-ed></div>
+<div class="f"><label for="fLast">Last name</label><input id="fLast" data-ed></div>
+<div class="f"><label for="fPhone">Phone number</label><input id="fPhone" data-ed inputmode="tel"></div>
+<div class="f"><label for="fAcc">Account status</label><select id="fAcc" data-ed><option>Active</option><option>Suspended</option><option>Closed</option></select></div>
+<div class="f"><label for="fStat">Confirmed lead status</label><select id="fStat" data-ed></select></div>
+</div>
+</section>
+<section class="box" aria-labelledby="hOv">
+<h2 id="hOv">Lead overview</h2>
+<dl class="ov">
+<dt>Lead ID</dt><dd><span id="oId"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-label="Locked"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></dd>
+<dt>Total calls</dt><dd id="oCalls"></dd>
+<dt>Last call</dt><dd id="oLast"></dd>
+<dt>Brief updated</dt><dd id="oBrief"></dd>
+<dt>Next action updated</dt><dd id="oNext"></dd>
+</dl>
+</section>
+</div>
+
+<section class="box" aria-labelledby="hInt">
+<h2 id="hInt"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0B6E99" aria-hidden="true" style="align-self:center"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Lead intelligence <small class="upd" id="intUpd"></small></h2>
+<div class="int">
+<div class="blk w2" id="bBrief"><span>AI brief</span><p></p></div>
+<div class="blk nx w2" id="bNext"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next action</span><p></p></div>
+<div class="blk w2" id="bReason"><span>Reason</span><p></p></div>
+<div class="blk" id="bTiming"><span>Timing</span><p></p></div>
+<div class="blk pr"><span><label for="fPri">Priority</label></span><select id="fPri" data-ed><option>High</option><option>Medium</option><option>Low</option></select></div>
+</div>
+</section>
+
+<section class="box" aria-labelledby="hCh">
+<h2 id="hCh">Call history <small id="chCount"></small></h2>
+<div class="tw">
+<table>
+<thead><tr><th>Date</th><th>Agent</th><th>Duration</th><th>Outcome</th><th>AI summary</th><th>Status</th><th><span class="sr">Open</span></th></tr></thead>
+<tbody id="calls"></tbody>
+</table>
+</div>
+<div class="pg"><span class="note">Sample data for the design. Client details are masked.</span><span id="chRange"></span></div>
+</section>
+</div>
+</div>
+</div>
+<script src="sidebar.js"></script>
+<script src="phone.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const S = window.NARA_STATUS, id = new URLSearchParams(location.search).get('id') || '817289';
+  const l = window.NARA_LEADS.find(x => x.id === id) || window.NARA_LEADS[1];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pill = s => '<span class="pill" style="background:' + S[s][0] + ';color:' + S[s][1] + '">' + s + '</span>';
+  document.title = 'NARA — ' + l.name;
+  $('ttl').textContent = l.name; $('crumbName').textContent = l.name; $('ttlPill').innerHTML = pill(l.status);
+  $('fFirst').value = 'Cl•••'; $('fLast').value = 'Ab•••'; $('fPhone').value = '9665•••' + l.id.slice(-4);
+  $('fAcc').value = l.account;
+  $('fStat').innerHTML = Object.keys(S).map(s => '<option' + (s === l.status ? ' selected' : '') + '>' + s + '</option>').join('');
+  $('fPri').value = l.priority || 'Low';
+  const upd = l.brief ? '9/12/2026 04:18 pm' : '—';
+  $('oId').textContent = l.id; $('oCalls').textContent = l.calls; $('oLast').textContent = l.last; $('oBrief').textContent = upd; $('oNext').textContent = l.next ? upd : '—';
+  $('intUpd').textContent = l.brief ? 'Updated ' + upd : 'Not generated yet';
+  const fill = (el, t, empty) => { $(el).querySelector('p').textContent = t || empty; $(el).classList.toggle('muted', !t); };
+  fill('bBrief', l.brief, 'No brief yet'); fill('bNext', l.next, 'No next action yet'); fill('bReason', l.reason, '—'); fill('bTiming', l.timing, '—');
+
+  const SUMS = [
+    ['17/12/2026 01:42 pm', 'Raghad Al', '0:21', '', '', 'Skipped'],
+    ['17/12/2026 01:41 pm', 'Raghad Al', '0:09', '', '', 'Skipped'],
+    ['9/12/2026 04:16 pm', 'Hala Am', '1:03', 'No', 'The agent made a brief call focused on reinforcing confidence in the account management team and praised the account managers\u2019 performance and reliability.', 'Evaluated'],
+    ['8/12/2026 03:09 pm', 'Hala Am', '1:03', 'No', 'The recording has only one short agent line in the first seconds. No customer interaction was recorded, so intent and outcome can\u2019t be analyzed.', 'Evaluated'],
+    ['5/12/2026 11:20 am', 'Hala Am', '4:37', 'Yes', 'The client asked about account types and agreed to receive the details on WhatsApp.', 'Evaluated'],
+    ['2/12/2026 02:05 pm', 'Raghad Al', '0:48', '', '', 'Skipped']
+  ];
+  const n = Math.min(l.calls, SUMS.length), rows = SUMS.slice(0, n);
+  const OUT = { Yes: ['#DCF3E5', '#166534'], No: ['#FDE2E2', '#B42318'] };
+  const ST = { Skipped: ['#EEF0F3', '#475569'], Evaluated: ['#DCF3E5', '#166534'] };
+  $('calls').innerHTML = rows.map(r => '<tr tabindex="0" data-href="call-review.html">' +
+    '<td class="num">' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + r[2] + '</td>' +
+    '<td>' + (r[3] ? '<span class="out" style="background:' + OUT[r[3]][0] + ';color:' + OUT[r[3]][1] + '">' + r[3] + '</span>' : '<span style="color:#94A3B8">—</span>') + '</td>' +
+    '<td>' + (r[4] ? '<div class="sum">' + esc(r[4]) + '</div>' : '<span style="color:#94A3B8">—</span>') + '</td>' +
+    '<td><span class="pill" style="background:' + ST[r[5]][0] + ';color:' + ST[r[5]][1] + '">' + r[5] + '</span></td>' +
+    '<td class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></td></tr>').join('');
+  $('chCount').textContent = l.calls + ' calls';
+  $('chRange').textContent = 'Latest ' + n + ' of ' + l.calls;
+  $('calls').addEventListener('click', e => { const r = e.target.closest('tr[data-href]'); if (r) location.href = r.dataset.href; });
+  $('calls').addEventListener('keydown', e => { const r = e.target.closest('tr[data-href]'); if (r && e.key === 'Enter') location.href = r.dataset.href; });
+
+  const save = $('save'), saved = $('saved');
+  const snap = () => [...document.querySelectorAll('[data-ed]')].map(x => x.value).join('|');
+  let base = snap();
+  document.querySelectorAll('[data-ed]').forEach(x => x.addEventListener('input', () => { save.disabled = snap() === base; saved.textContent = ''; }));
+  save.addEventListener('click', () => { base = snap(); save.disabled = true; $('ttlPill').innerHTML = pill($('fStat').value); saved.textContent = 'Changes saved'; });
+  $('callBtn').addEventListener('click', () => window.naraPhone && naraPhone.open({ ini: 'CL', name: l.name, team: '', ext: '', number: $('fPhone').value, mode: 'call' }));
+})();
+</script>
+</body>
+</html>
