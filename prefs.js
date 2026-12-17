@@ -55,7 +55,7 @@
   const AR = {
     'My day': 'يومي', 'Clients': 'العملاء', 'Calls': 'المكالمات', 'Agents': 'الوكلاء', 'Reports': 'التقارير',
     'Dashboard': 'لوحة التحكم', 'Advanced dashboard': 'لوحة التحكم المتقدمة', 'Lead management': 'إدارة العملاء المحتملين',
-    'Live calls': 'المكالمات المباشرة', 'Call history': 'سجل المكالمات', 'Agent monitoring': 'مراقبة الوكلاء',
+    'Live calls': 'المكالمات المباشرة', 'Call history': 'المكالمات الأخيرة', 'Agent monitoring': 'مراقبة الوكلاء',
     'Agent dashboard': 'لوحة الوكلاء', 'Teams': 'الفرق', 'Managers': 'المديرون', 'Agent targets': 'أهداف الوكلاء',
     'CDR report': 'تقرير سجلات المكالمات', 'Soon': 'قريباً', 'Powered by Convext': 'بدعم من Convext',
     'Administrator': 'مسؤول', 'Manager': 'مدير', 'Team lead': 'قائد فريق', 'Agent': 'وكيل', 'Retention agent': 'وكيل احتفاظ', 'Admin': 'مدير النظام',
