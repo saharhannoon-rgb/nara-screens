@@ -20,8 +20,23 @@ a{color:#0B6E99}
 .btn:hover{border-color:#94A3B8}
 .btn.pri{border:none;background:#0B6E99;color:#FFFFFF}
 .btn[aria-pressed=true]{background:#0B6E99;border-color:#0B6E99;color:#fff}
-.btn.play{border-color:#0B6E99;color:#0B6E99;font-weight:600}
-.btn.play[aria-pressed=true]{background:#E8F3F8;color:#064E6F}
+.rec{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 14px 8px 8px;border:1px solid #E3E8EF;border-radius:12px;background:#FFFFFF}
+.rec[hidden]{display:none}
+.rec .pb{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#1F73E8;color:#FFFFFF;display:grid;place-items:center;cursor:pointer}
+.rec .pb:hover{background:#185FC4}
+.rec .pb:focus-visible{outline:2px solid #1F73E8;outline-offset:2px}
+.rec .lab{flex:none;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#3A4556}
+.rec .bars{display:flex;align-items:center;gap:2px;height:16px}
+.rec .bars i{width:2px;border-radius:2px;background:#1F73E8;height:40%}
+.rec[data-on] .bars i{animation:rb .9s ease-in-out infinite}
+.rec .bars i:nth-child(2){height:80%;animation-delay:.1s}.rec .bars i:nth-child(3){height:55%;animation-delay:.2s}.rec .bars i:nth-child(4){height:100%;animation-delay:.3s}.rec .bars i:nth-child(5){height:65%;animation-delay:.4s}.rec .bars i:nth-child(6){height:85%;animation-delay:.5s}.rec .bars i:nth-child(7){height:45%;animation-delay:.6s}
+@keyframes rb{50%{transform:scaleY(.4)}}
+.rec .trk{position:relative;flex:1;height:10px;border-radius:5px;background:#E6E9F2;cursor:pointer}
+.rec .trk b{position:absolute;top:0;bottom:0;background:#A9C4EC}
+.rec .trk b.g{background:#A8D8C0}
+.rec .trk .head{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#7A8496;border:2px solid #FFFFFF;box-shadow:0 1px 3px rgba(16,24,40,.3)}
+.rec .t{flex:none;font-size:12px;color:#5B6576;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.rec[data-on] .bars i{animation:none}}
 .btn.wh[aria-pressed=true]{background:#6D28D9;border-color:#6D28D9}
 .card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px}
 .hero{padding:20px 22px;display:flex;flex-direction:column;gap:18px}
@@ -154,11 +169,16 @@ html[dir=rtl] .clock{text-align:left}
 <div class="acts">
 <button class="btn" type="button" id="trBtn" aria-controls="tr" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Transcript</button>
 <button class="btn" type="button" id="lis" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span>Listen</span></button>
-<button class="btn play" type="button" id="play" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play recording</span></button>
 <button class="btn" type="button" id="msgBtn" aria-controls="chat" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Send message</button>
 <button class="btn wh" data-sup type="button" id="wh" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span>Voice whisper</span></button>
 <button class="btn" data-sup type="button" id="actBtn" aria-haspopup="menu" aria-expanded="false">Call actions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Command view</button>
+</div>
+<div class="rec" id="rec" hidden>
+<button class="pb" type="button" id="play" aria-pressed="false" aria-label="Play recording"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<span class="lab">RECORDING<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+<div class="trk" id="trk" role="slider" tabindex="0" aria-label="Recording position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b style="left:10%;width:6%"></b><b class="g" style="left:16%;width:4%"></b><b style="left:20%;width:9%"></b><b style="left:47%;width:43%"></b><b class="g" style="left:98.5%;width:1.5%"></b><span class="head" id="head" style="left:0%"></span></div>
+<span class="t" id="recT">0:00</span>
 </div>
 <div class="whisper-on" id="whOn" hidden><i></i><span>You're whispering. Only the agent can hear you.</span></div>
 </section>
@@ -302,14 +322,24 @@ html[dir=rtl] .clock{text-align:left}
 
   // Listen and whisper use the shared phone panel
   const lis = document.getElementById('lis'), wh = document.getElementById('wh'), whOn = document.getElementById('whOn');
-  const play = document.getElementById('play');
-  const setPlay = on => { play.setAttribute('aria-pressed', on); play.querySelector('span').textContent = on ? 'Pause recording' : 'Play recording'; play.querySelector('svg').innerHTML = on ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M8 5v14l11-7z"/>'; };
+  const play = document.getElementById('play'), rec = document.getElementById('rec'), trk = document.getElementById('trk'), head = document.getElementById('head'), recT = document.getElementById('recT');
+  const LEN = 819; let pos = 0, pt = null;
+  const rfmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+  const seek = v => { pos = Math.max(0, Math.min(LEN, v)); const pc = pos / LEN * 100; head.style.left = pc + '%'; trk.setAttribute('aria-valuenow', Math.round(pc)); trk.setAttribute('aria-valuetext', rfmt(pos)); recT.textContent = rfmt(pos); };
+  const setPlay = on => {
+    play.setAttribute('aria-pressed', on); play.setAttribute('aria-label', on ? 'Pause recording' : 'Play recording');
+    play.querySelector('svg').innerHTML = on ? '<path d="M9 5v14M15 5v14"/>' : '<path d="M8 5v14l11-7z"/>';
+    if (on) rec.setAttribute('data-on', ''); else rec.removeAttribute('data-on');
+    clearInterval(pt); pt = on ? setInterval(() => { if (pos >= LEN) { setPlay(false); return; } seek(pos + 1); }, 1000) : null;
+  };
   play.addEventListener('click', () => setPlay(play.getAttribute('aria-pressed') !== 'true'));
-  const reset = () => { lis.setAttribute('aria-pressed', 'false'); lis.querySelector('span').textContent = 'Listen'; wh.setAttribute('aria-pressed', 'false'); wh.querySelector('span').textContent = 'Voice whisper'; whOn.hidden = true; setPlay(false); play.hidden = true; };
+  trk.addEventListener('click', e => { const r = trk.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width; if (document.dir === 'rtl' || document.documentElement.dir === 'rtl') x = 1 - x; seek(x * LEN); });
+  trk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seek(pos + 5); else if (e.key === 'ArrowLeft') seek(pos - 5); else return; e.preventDefault(); });
+  const reset = () => { lis.setAttribute('aria-pressed', 'false'); lis.querySelector('span').textContent = 'Listen'; wh.setAttribute('aria-pressed', 'false'); wh.querySelector('span').textContent = 'Voice whisper'; whOn.hidden = true; setPlay(false); seek(0); rec.hidden = true; };
   const start = mode => {
     reset();
     naraPhone.open({ ini, name, team, ext, mode, onEnd: reset });
-    if (mode === 'listen') { lis.setAttribute('aria-pressed', 'true'); lis.querySelector('span').textContent = 'Listening…'; play.hidden = false; }
+    if (mode === 'listen') { lis.setAttribute('aria-pressed', 'true'); lis.querySelector('span').textContent = 'Listening…'; rec.hidden = false; }
     if (mode === 'whisper') { wh.setAttribute('aria-pressed', 'true'); wh.querySelector('span').textContent = 'Stop whisper'; whOn.hidden = false; }
   };
   lis.addEventListener('click', () => lis.getAttribute('aria-pressed') === 'true' ? naraPhone.close() : start('listen'));
