@@ -20,9 +20,9 @@
   };
   const MENU = [
     ['My day', [['dashboard', 'Dashboard', 'grid'], ['advanced-dashboard', 'Advanced dashboard', 'chart']]],
-    ['Clients', [['lead-management', 'Lead management', 'leads']]],
+    ['Clients', [['lead-management', 'Lead management', 'leads'], ['hot-leads', 'Hot leads', 'flame']]],
     ['Calls', [['live-calls', 'Live calls', 'live'], ['call-history', 'Call history', 'history']]],
-    ['Agents', [['agent-monitoring', 'Agent monitoring', 'monitor'], ['agent-dashboard', 'Agent dashboard', 'agentDash'], ['agents', 'Agents', 'agents'], ['teams', 'Teams', 'teams'], ['managers', 'Managers', 'managers'], ['agent-targets', 'Agent targets', 'target'], ['hot-leads', 'Hot leads', 'flame']]],
+    ['Agents', [['agent-monitoring', 'Agent monitoring', 'monitor'], ['agent-dashboard', 'Agent dashboard', 'agentDash'], ['agents', 'Agents', 'agents'], ['teams', 'Teams', 'teams'], ['managers', 'Managers', 'managers'], ['agent-targets', 'Agent targets', 'target']]],
     ['Reports', [['cdr-report', 'CDR report', 'report']]],
     ['Billing', [['billing', 'Billing', 'billing']]],
     ['Settings', [['ip-allow-list', 'IP allow-list', 'shield']]]
