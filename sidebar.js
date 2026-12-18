@@ -28,7 +28,7 @@
     ['Settings', [['ip-allow-list', 'IP allow-list', 'shield']]]
   ];
   /* Pages that exist in this repo; others show as "soon". */
-  const READY = ['advanced-dashboard', 'lead-management', 'hot-leads', 'live-calls', 'call-history'];
+  const READY = ['dashboard', 'advanced-dashboard', 'lead-management', 'hot-leads', 'live-calls', 'call-history'];
 
   const svg = (k) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
   const css = `
@@ -90,7 +90,7 @@
       '<div class="top"><div class="brand"><b>' + (BRAND[ROLE] || 'NaraFX') + '</b><small>Powered by Convext</small></div>' +
       '<button class="toggle" type="button" aria-label="Collapse menu" title="Collapse menu">' + svg('panel') + '</button></div>' +
       '<nav>' + menu.map(([sec, all]) => { const items = all.filter(([id]) => !hidden.includes(id)); return items.length ? '<h3>' + sec + '</h3>' + items.map(([id, label, ic]) => {
-        const ready = READY.includes(id);
+        const ready = READY.includes(id) && !(ROLE === 'agent' && id === 'dashboard');
         const off = id === 'hot-leads' && !HOT_ON;
         return '<a ' + (off ? 'href="hot-leads.html" class="off' + (id === active ? ' on' : '') + '" title="Available from ' + HOT_FROM + ' ' + MON + '"' + (id === active ? ' aria-current="page"' : '') : 'href="' + (ready ? id + '.html' : '#') + '"' + (id === active ? ' class="on" aria-current="page"' : '') + ' title="' + label + '"') + '>' + svg(ic) + '<span class="lbl">' + label + '</span>' + (id === 'hot-leads' ? '<span class="addon">Paid add-on</span>' + (HOT_ON ? '<span class="live" aria-label="' + HOT_COUNT + ' hot leads">' + HOT_COUNT + '</span>' : '') : '') + (id === 'live-calls' ? '<span class="live" aria-label="' + (ROLE === 'agent' ? 1 : LIVE_NOW) + ' live calls">' + (ROLE === 'agent' ? 1 : LIVE_NOW) + '</span>' : '') + (ready ? '' : '<span class="soon">Soon</span>') + '</a>';
       }).join('') : ''; }).join('') + '</nav>' +

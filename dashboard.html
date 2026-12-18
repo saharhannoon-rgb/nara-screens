@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NARA — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F8FB}
+a{color:#0B6E99}a:hover{color:#08506F}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{font-family:Inter,system-ui,sans-serif;color:#0F172A;min-height:100vh;box-sizing:border-box;padding:16px 28px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px}.crumb span{color:#475569}.crumb b{font-weight:600}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.hero small{display:block;font-size:13px;color:#64748B;font-weight:500}
+.hero h1{margin:4px 0 0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ask{position:relative;display:flex;align-items:center}
+.ask svg.s{position:absolute;left:12px;color:#0B6E99}
+.ask input{width:330px;height:40px;box-sizing:border-box;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;padding:0 44px 0 36px;font-size:14px;color:#0F172A}
+.ask input:focus{outline:2px solid #0B6E99;outline-offset:0;border-color:#0B6E99}
+.ask button{position:absolute;right:5px;width:30px;height:30px;border-radius:8px;border:0;background:#0B6E99;color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:#E8EEF4}
+.seg button{height:34px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#334155;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{background:#FFFFFF;color:#0B6E99;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.box{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:20px}
+.box h2{margin:0;font-size:17px;font-weight:700}
+.box .sub{margin:2px 0 0;font-size:13px;color:#64748B}
+.row1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+.pulse{display:flex;align-items:center;gap:28px}
+.ring{position:relative;width:176px;height:176px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-size:48px;line-height:52px;font-weight:700;letter-spacing:-.02em}
+.ring .c span{font-size:12px;font-weight:600;color:#475569}
+.ring .c em{font-style:normal;font-size:12px;font-weight:600;color:#B42318;margin-top:2px}
+.mot{flex:1;min-width:0}
+.mot h3{margin:0 0 12px;font-size:14px;font-weight:700}
+.mot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.mot li{display:grid;grid-template-columns:130px 1fr 40px;align-items:center;gap:10px;font-size:14px}
+.mot li span{display:flex;align-items:center;gap:8px}
+.mot li i{width:10px;height:10px;border-radius:3px;flex:none}
+.mot .tr{height:8px;border-radius:99px;background:#EEF2F6;overflow:hidden}.mot .tr i{display:block;height:100%;border-radius:99px;width:auto}
+.mot li b{text-align:right;font-variant-numeric:tabular-nums}
+.brief{display:flex;flex-direction:column;gap:14px;background:linear-gradient(135deg,#FFFFFF 55%,#EEF7FC)}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0B6E99;letter-spacing:.05em;text-transform:uppercase}
+.risk{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#FDE8E8;color:#B42318;font-size:12px;font-weight:700}
+.brief p{margin:0;font-size:15px;line-height:23px;color:#1E293B}
+.brief p a{font-weight:600}
+.follow{text-decoration:none;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600}
+.follow:hover{border-color:#0B6E99;color:#0B6E99}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid #EEF2F6;padding-top:14px;margin-top:auto}
+.kpi span{font-size:13px;color:#475569;font-weight:500}
+.kpi b{display:block;font-size:28px;line-height:34px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi em{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:12px;font-weight:600}
+.dn{color:#B42318}.up{color:#15803D}
+.kpi em small{color:#64748B;font-weight:500;margin-left:4px}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:12px 16px 12px 20px}
+.lv{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#0B6E99}
+.lv i{width:8px;height:8px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pu 1.8s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.ls{display:flex;flex-wrap:wrap;gap:22px}
+.ls span{font-size:13px;color:#475569}.ls b{color:#0F172A;font-size:15px;margin-left:6px;font-variant-numeric:tabular-nums}
+.ls .warn b{color:#B45309}
+.lk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;text-decoration:none}
+.lk:hover{border-color:#0B6E99;color:#0B6E99}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sigs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sig{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;border-radius:12px;border:1px solid #E2E8F0;background:#FFFFFF;text-align:left;color:inherit;font:inherit}
+.sig:hover{border-color:#9CC9DE}
+.sig[aria-selected=true]{border-color:#0B6E99;background:#F2F9FC;box-shadow:inset 0 0 0 1px #0B6E99}
+.sig span{display:block;font-size:13px;font-weight:600;color:#475569}
+.sig b{display:block;font-size:26px;line-height:32px;font-weight:700;margin-top:2px}
+.sig em{font-style:normal;font-size:12px;font-weight:600}
+.sig em.ok{color:#15803D}.sig em.bad{color:#B42318}.sig em.flat{color:#64748B}
+.mini{width:44px;height:44px;flex:none;transform:rotate(-90deg)}
+.drv{margin-top:16px}
+.drv h3{margin:0 0 10px;font-size:13px;font-weight:600;color:#475569}
+.drv ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.drv li{display:grid;grid-template-columns:28px 160px 1fr 48px;align-items:center;gap:12px;font-size:14px}
+.drv li small{font-size:12px;color:#94A3B8;font-variant-numeric:tabular-nums}
+.drv .tr{height:8px;border-radius:99px;background:#EEF2F6;overflow:hidden}.drv .tr i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.drv li b{text-align:right;font-variant-numeric:tabular-nums}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sp{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;border:1px solid #EEF2F6;background:#FAFCFD}
+.sp .k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.sp .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.sp b{font-size:17px;font-weight:700;margin-top:4px}
+.sp p{margin:0;font-size:13px;color:#475569}
+.sp.empty b{color:#94A3B8;font-weight:600;font-size:15px}
+.cq{width:100%;border-collapse:collapse;margin-top:10px}
+.cq th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:8px 10px;border-bottom:1px solid #E2E8F0}
+.cq td{padding:10px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+.cq tr:last-child td{border-bottom:0}
+.cq .n{text-align:right;font-variant-numeric:tabular-nums}
+.ag{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:#E6F2F8;color:#0B4F6E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.ag small{display:block;font-size:12px;color:#64748B}
+.scr{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;border-radius:999px;background:#FDE8E8;color:#B42318;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.view{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;text-decoration:none}
+.note{font-size:12px;color:#64748B;margin:0}
+@media(max-width:1200px){.row1,.row3{grid-template-columns:1fr}.sigs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.pulse{flex-direction:column}.sigs{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}.drv li{grid-template-columns:24px 100px 1fr 40px}.ask input{width:100%}}
+@media(prefers-reduced-motion:reduce){.lv i{animation:none}}
+[dir=rtl] .ask svg.s{left:auto;right:12px}[dir=rtl] .ask input{padding:0 36px 0 44px}[dir=rtl] .ask button{right:auto;left:5px}
+[dir=rtl] .ls b{margin-left:0;margin-right:6px}[dir=rtl] .kpi em small{margin-left:0;margin-right:4px}
+[dir=rtl] .lk{margin-left:0;margin-right:auto}[dir=rtl] .mot li b,[dir=rtl] .drv li b,[dir=rtl] .cq .n{text-align:left}[dir=rtl] .cq th{text-align:right}
+</style>
+<script src="prefs.js"></script>
+</head>
+<body>
+<div class="app">
+<aside id="nav" data-active="dashboard"></aside>
+<div class="page">
+<div class="wrap">
+<header class="top">
+<nav aria-label="Breadcrumb" class="crumb"><span>My day</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Dashboard</b></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: none; background: #0B6E99; color: #FFFFFF; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Command view</button><button type="button" data-pref="lang" class="prefbtn" style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:600;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lbl-lang">ع</span></button><button type="button" data-pref="theme" class="prefbtn" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button type="button" aria-label="Notifications" title="Notifications" style="width:40px;height:40px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+</div>
+</header>
+
+<section class="hero">
+<div><small id="today">Friday, 18 December 2026</small><h1 id="hi">Good evening, Nara Admin</h1></div>
+<div class="ctl">
+<form class="ask" action="advanced-dashboard.html" role="search">
+<svg class="s" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>
+<label class="sr" for="askIn">Ask super AI</label>
+<input id="askIn" name="q" placeholder="Ask super AI: who needs coaching?">
+<button type="submit" aria-label="Ask"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+<div class="seg" role="group" aria-label="Period" id="period">
+<button type="button" aria-pressed="true">Today</button><button type="button" aria-pressed="false">Yesterday</button><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false" aria-label="Custom range" title="Custom range"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+</div>
+</div>
+</section>
+
+<div class="row1">
+<section class="box" aria-labelledby="hPulse">
+<h2 id="hPulse">Team pulse</h2><p class="sub">How agents sound across today's calls</p>
+<div class="pulse" style="margin-top:14px">
+<div class="ring" role="img" aria-label="Team pulse 79 out of 100, down 4%">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#EEF2F6" stroke-width="12"/><g id="ringSegs"></g></svg>
+<div class="c"><b>79</b><span>Team pulse</span><em>↓ 4%</em></div>
+</div>
+<div class="mot"><h3>Agent motivation</h3><ul id="mot"></ul></div>
+</div>
+</section>
+
+<section class="box brief" aria-labelledby="hBrief">
+<div class="bh"><span class="tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><span id="hBrief">Super AI brief · Today</span></span><span class="risk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Risk</span></div>
+<p><a href="call-history.html">James James</a> has an average score of 16 over 13 calls in this period. Coaching intervention recommended.</p>
+<a class="follow" href="advanced-dashboard.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ask a follow-up</a>
+<div class="kpis">
+<div class="kpi"><span>Calls today</span><b>3,215</b><em class="dn">↓ 35.3%<small>vs yesterday</small></em></div>
+<div class="kpi"><span>Conversion</span><b>2.8%</b><em class="dn">↓ 56.2%<small>vs yesterday</small></em></div>
+<div class="kpi"><span>Revenue MTD</span><b>$1.3M</b><em class="up">↑ 13,687.2%<small>vs last month</small></em></div>
+</div>
+</section>
+</div>
+
+<section class="box live" aria-label="Live now">
+<span class="lv"><i aria-hidden="true"></i>Live now</span>
+<div class="ls"><span>Active<b id="lvA">6</b></span><span class="warn">Need attention<b id="lvN">2</b></span><span>Avg score<b>64</b></span><span>Longest<b id="lvL">12:41</b></span><span>Online agents<b>18</b></span></div>
+<a class="lk" href="live-calls.html">Live calls<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+<section class="box" aria-labelledby="hSig">
+<div class="sh"><h2 id="hSig">Team signals</h2><span class="sub">Pick a signal to see who drives it</span></div>
+<div class="sigs" role="tablist" aria-label="Team signals" id="sigs"></div>
+<div class="drv" role="tabpanel" id="drv" aria-live="polite"><h3 id="drvT"></h3><ol id="drvL"></ol></div>
+</section>
+
+<div class="row3">
+<section class="box" aria-labelledby="hSpot">
+<h2 id="hSpot">Spotlight</h2><p class="sub">Who stood out in this period</p>
+<div class="spot">
+<div class="sp"><span class="k" style="color:#0B6E99"><span class="ic" style="background:#E6F2F8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>Top performer</span><b>Jay S.</b><p>Score 33 · 8 calls today</p></div>
+<div class="sp"><span class="k" style="color:#B42318"><span class="ic" style="background:#FDE8E8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>Needs attention</span><b>Esra K.</b><p>Score 6 · Needs coaching review</p></div>
+<div class="sp"><span class="k" style="color:#15803D"><span class="ic" style="background:#E3F5EA"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>Most improved</span><b>Jay S.</b><p>+11 pts vs prior period average</p></div>
+<div class="sp empty"><span class="k" style="color:#B45309"><span class="ic" style="background:#FDF0D2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></span>Biggest deal today</span><b>No deals yet today</b><p>It will show here once a deal closes.</p></div>
+</div>
+</section>
+
+<section class="box" aria-labelledby="hCq">
+<h2 id="hCq">Coaching queue</h2><p class="sub">Agents with the lowest scores</p>
+<table class="cq">
+<thead><tr><th>Agent</th><th class="n">Calls</th><th class="n">Score</th><th><span class="sr">Action</span></th></tr></thead>
+<tbody id="cq"></tbody>
+</table>
+</section>
+</div>
+<p class="note">Sample data for the design.</p>
+</div>
+</div>
+</div>
+<script src="sidebar.js"></script>
+<script src="phone.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const d = new Date(), h = d.getHours();
+  let ar = false; try { ar = localStorage.getItem('naraLang') === 'ar'; } catch (e) {}
+  $('today').textContent = d.toLocaleDateString(ar ? 'ar' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const role = (window.naraScope && naraScope.role) || 'admin';
+  const NAME = { admin: 'Nara Admin', manager: 'Nara Manager', lead: 'Nara Team Lead' }[role] || 'Nara Admin';
+  $('hi').textContent = ar ? (h < 12 ? 'صباح الخير، ' : 'مساء الخير، ') + NAME : (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ', ' + NAME;
+
+  const MOT = [['High energy', 21, '#0B6E99'], ['Engaged', 39, '#4F6BDB'], ['Neutral', 31, '#A3ADBB'], ['Low / fatigued', 9, '#E8A20C']];
+  $('mot').innerHTML = MOT.map(m => '<li><span><i style="background:' + m[2] + '"></i>' + m[0] + '</span><span class="tr"><i style="width:' + m[1] / 39 * 100 + '%;background:' + m[2] + '"></i></span><b>' + m[1] + '%</b></li>').join('');
+  const C = 2 * Math.PI * 50; let off = 0;
+  $('ringSegs').innerHTML = MOT.map(m => { const len = C * m[1] / 100, gap = 3; const s = '<circle cx="60" cy="60" r="50" fill="none" stroke="' + m[2] + '" stroke-width="12" stroke-dasharray="' + Math.max(len - gap, 0) + ' ' + C + '" stroke-dashoffset="' + -off + '"/>'; off += len; return s; }).join('');
+
+  const SIG = [
+    ['Energy', 58, '↓ 11%', 'bad', '#0B6E99', 'Highest energy', [['Amanda', 72], ['Bella', 67], ['Jay S.', 66], ['Jerry Y.', 65], ['Angel', 64]]],
+    ['Stress', 32, '↑ 12% · watch', 'bad', '#E4572E', 'Most stressed', [['Esra K.', 61], ['James James', 55], ['Abra O.', 48], ['Andy G.', 44], ['Angel', 39]]],
+    ['Focus', 63, '→ stable', 'flat', '#4F6BDB', 'Most focused', [['Jay S.', 81], ['Bella', 77], ['Amanda', 74], ['Jerry Y.', 70], ['Angel', 66]]],
+    ['Talk', 68, '↓ 3% · improving', 'ok', '#E8A20C', 'Talks the most', [['Andy G.', 79], ['James James', 76], ['Jerry Y.', 72], ['Amanda', 70], ['Bella', 69]]],
+    ['Silence', 19, '↓ 8% · great', 'ok', '#64748B', 'Longest silences', [['Abra O.', 34], ['Esra K.', 31], ['Angel', 26], ['Andy G.', 22], ['Jay S.', 18]]]
+  ];
+  let cur = 0;
+  const ring = (v, c) => '<svg class="mini" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#EEF2F6" stroke-width="5"/><circle cx="22" cy="22" r="17" fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (2 * Math.PI * 17 * v / 100) + ' 200"/></svg>';
+  function draw() {
+    $('sigs').innerHTML = SIG.map((s, i) => '<button type="button" class="sig" role="tab" id="sg' + i + '" aria-controls="drv" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? 0 : -1) + '"><div><span>' + s[0] + '</span><b>' + s[1] + '%</b><em class="' + s[3] + '">' + s[2] + '</em></div>' + ring(s[1], s[4]) + '</button>').join('');
+    const s = SIG[cur];
+    $('drv').setAttribute('aria-labelledby', 'sg' + cur);
+    $('drvT').textContent = s[5];
+    $('drvL').innerHTML = s[6].map((a, i) => '<li><small>' + String(i + 1).padStart(2, '0') + '</small><span>' + a[0] + '</span><span class="tr"><i style="width:' + a[1] + '%;background:' + s[4] + '"></i></span><b>' + a[1] + '%</b></li>').join('');
+  }
+  $('sigs').addEventListener('click', e => { const b = e.target.closest('.sig'); if (!b) return; cur = +b.id.slice(2); draw(); $('sg' + cur).focus(); });
+  $('sigs').addEventListener('keydown', e => { const k = e.key; if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return; e.preventDefault(); const rtl = document.documentElement.dir === 'rtl'; const step = (k === 'ArrowRight') !== rtl ? 1 : -1; cur = k === 'Home' ? 0 : k === 'End' ? SIG.length - 1 : (cur + step + SIG.length) % SIG.length; draw(); $('sg' + cur).focus(); });
+  draw();
+
+  const CQ = [['Esra K', 'Alex team', 2, 5.6], ['James James', 'Alex team', 13, 15.8], ['Abra O', 'Alex team', 2, 18.1], ['Andy Ge', 'Alex team', 18, 18.5], ['Angel', 'Alex team', 9, 18.5]];
+  const ini = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  $('cq').innerHTML = CQ.map(a => '<tr><td><div class="ag"><span class="av" aria-hidden="true">' + ini(a[0]) + '</span><div><b>' + a[0] + '</b><small>' + a[1] + '</small></div></div></td><td class="n">' + a[2] + '</td><td class="n"><span class="scr">' + a[3] + '</span></td><td class="n"><a class="view" href="call-history.html" aria-label="View calls for ' + a[0] + '">View calls<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td></tr>').join('');
+
+  document.querySelectorAll('#period button').forEach(b => b.addEventListener('click', () => document.querySelectorAll('#period button').forEach(x => x.setAttribute('aria-pressed', x === b))));
+  if (role === 'agent') location.replace('live-calls.html');
+})();
+</script>
+</body>
+</html>
