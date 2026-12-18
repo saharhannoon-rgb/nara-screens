@@ -111,6 +111,67 @@ button{cursor:pointer}
 [dir=rtl] .ask svg.s{left:auto;right:12px}[dir=rtl] .ask input{padding:0 36px 0 44px}[dir=rtl] .ask button{right:auto;left:5px}
 [dir=rtl] .ls b{margin-left:0;margin-right:6px}[dir=rtl] .kpi em small{margin-left:0;margin-right:4px}
 [dir=rtl] .lk{margin-left:0;margin-right:auto}[dir=rtl] .mot li b,[dir=rtl] .drv li b,[dir=rtl] .cq .n{text-align:left}[dir=rtl] .cq th{text-align:right}
+
+/* supervisor view */
+.dr{display:flex;align-items:center;gap:8px}
+.dr label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:600;color:#64748B}
+.dr input{height:38px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:13px;padding:0 8px}
+.dr span{color:#94A3B8;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.st{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.st .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.st span{display:block;font-size:13px;color:#475569;font-weight:500}
+.st b{display:block;font-size:24px;line-height:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.st small{font-size:12px;color:#64748B}
+.mon .mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.mon .mh div{display:flex;align-items:center;gap:10px}
+.cnt{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#E3F5EA;color:#166534;font-size:12px;font-weight:700}
+.cnt i{width:7px;height:7px;border-radius:50%;background:#16A34A}
+.lcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lc{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.lc:hover{border-color:#9CC9DE;color:inherit;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+.lc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#0B6E99}
+.lc.high::before{background:#E8A20C}.lc.critical::before{background:#DC2626}
+.lc .r{display:flex;align-items:center;gap:10px}.lc .r div{flex:1;min-width:0}
+.lc .r b{display:block;font-size:14px}.lc .r small{font-size:12px;color:#64748B}
+.lc .tm{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.lc .al{font-size:12px;line-height:17px;color:#8A5300;background:#FDF5E4;border-radius:8px;padding:6px 8px}
+.lc.critical .al{color:#991B1B;background:#FDECEC}
+.lc .ok{font-size:12px;color:#64748B}
+.emp{display:flex;align-items:center;justify-content:center;gap:14px;padding:30px 16px;border-radius:12px;background:#F6FAFD;color:#475569;font-size:14px}
+.emp b{display:block;color:#0F172A;font-size:15px}
+.row4{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.side{display:flex;flex-direction:column;gap:16px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pt{width:100%;border-collapse:collapse}
+.ptw{overflow-x:auto;margin:0 -20px}
+.pt th{font-size:12px;font-weight:600;color:#475569;text-align:left;padding:10px 14px;background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.pt th:first-child,.pt td:first-child{padding-left:20px}
+.pt td{padding:11px 14px;border-bottom:1px solid #EEF2F6;font-size:14px;vertical-align:middle}
+.pt .sc{font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:nowrap}
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.z{opacity:.55}
+.tp{display:flex;align-items:center;gap:8px;min-width:170px}
+.tp .tr{flex:1;height:8px;border-radius:99px;background:#EEF2F6;overflow:hidden}.tp .tr i{display:block;height:100%;border-radius:99px;background:#0B6E99}
+.tp small{font-size:12px;color:#475569;white-space:nowrap;font-variant-numeric:tabular-nums}
+.none{font-size:13px;color:#94A3B8;white-space:nowrap}
+.ag b,.ag small{white-space:nowrap}
+.pt{min-width:860px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;font-size:14px;color:#475569}
+.pf .nav{display:flex;gap:6px}
+.pf button{height:34px;padding:0 12px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:14px;font-weight:500}
+.pf button:disabled{color:#94A3B8;cursor:default}
+.fn{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.fs .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.fs .t b{font-variant-numeric:tabular-nums}
+.fs .tr{display:block;height:10px;border-radius:99px;background:#EEF2F6;overflow:hidden;margin-top:6px}.fs .tr i{display:block;height:100%;border-radius:99px;min-width:6px}
+.drop{align-self:center;display:inline-flex;align-items:center;gap:4px;margin:6px 0;height:22px;padding:0 9px;border-radius:999px;background:#FDECEC;color:#B42318;font-size:12px;font-weight:600}
+@media(max-width:1560px){.row4{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:900px){.side{grid-template-columns:1fr}}
+@media(max-width:1200px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+[dir=rtl] .pt th{text-align:right}[dir=rtl] .pt th:first-child,[dir=rtl] .pt td:first-child{padding-left:14px;padding-right:20px}[dir=rtl] .lc::before{left:auto;right:0}
 </style>
 <script src="prefs.js"></script>
 </head>
@@ -126,6 +187,7 @@ button{cursor:pointer}
 </div>
 </header>
 
+<div id="adminView" style="display:contents">
 <section class="hero">
 <div><small id="today">Friday, 18 December 2026</small><h1 id="hi">Good evening, Nara Admin</h1></div>
 <div class="ctl">
@@ -196,6 +258,51 @@ button{cursor:pointer}
 </table>
 </section>
 </div>
+</div>
+<div id="supView" hidden style="display:contents">
+<section class="hero">
+<div><small id="today2"></small><h1 id="hi2"></h1><p class="sub" id="manage" style="margin:4px 0 0;font-size:14px;color:#475569"></p></div>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Period" id="period2"><button type="button" aria-pressed="false">Today</button><button type="button" aria-pressed="true">Yesterday</button><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">Last 30 days</button></div>
+<div class="dr"><label>From<input type="datetime-local" value="2026-12-17T00:00" aria-label="From"></label><span aria-hidden="true">–</span><label>To<input type="datetime-local" value="2026-12-17T23:59" aria-label="To"></label></div>
+</div>
+</section>
+
+<div class="stats">
+<div class="st"><span class="ic" style="background:#FDE8E8;color:#B42318"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><div><span>Alerts</span><b id="sAl">0</b></div></div>
+<div class="st"><span class="ic" style="background:#E6F2F8;color:#0B6E99"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><span>Total calls</span><b id="sCalls">0</b></div></div>
+<div class="st"><span class="ic" style="background:#EEF0FC;color:#4F6BDB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><span>Avg score</span><b id="sAvg">0</b></div></div>
+<div class="st"><span class="ic" style="background:#E3F5EA;color:#15803D"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><span>Conversion</span><b>3%</b></div></div>
+<div class="st"><span class="ic" style="background:#FDF0D2;color:#B45309"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg></span><div><span>On target</span><b id="sOn">0</b><small id="sOnOf"></small></div></div>
+</div>
+
+<section class="box mon" aria-labelledby="hMon">
+<div class="mh"><div><h2 id="hMon">Live call monitor</h2><span class="cnt"><i aria-hidden="true"></i><span id="mCnt">0</span>&nbsp;active</span></div><a class="lk" href="live-calls.html" style="margin:0">Open live calls<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="lcs" id="lcs"></div>
+<div class="emp" id="lcEmpty" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M2 2l20 20"/></svg><div><b>No live calls right now</b>New live calls will appear here automatically when agents connect.</div></div>
+</section>
+
+<div class="row4">
+<section class="box" aria-labelledby="hPerf">
+<div class="ph"><h2 id="hPerf">Agent performance vs target</h2><div class="seg" role="group" aria-label="Target period" id="tgt"><button type="button" aria-pressed="true">Daily</button><button type="button" aria-pressed="false">Monthly</button></div></div>
+<div class="ptw"><table class="pt">
+<thead><tr><th>Agent</th><th>Score</th><th>Calls</th><th>Results</th><th>Revenue</th><th>Target progress</th></tr></thead>
+<tbody id="perf"></tbody>
+</table></div>
+<div class="pf"><span id="pfR"></span><div class="nav"><button type="button" id="pPrev">‹ Prev</button><button type="button" id="pNext">Next ›</button></div></div>
+</section>
+<div class="side">
+<section class="box" aria-labelledby="hCq2">
+<h2 id="hCq2">Coaching queue</h2><p class="sub">Agents with the lowest scores</p>
+<table class="cq"><thead><tr><th>Agent</th><th class="n">Calls</th><th class="n">Score</th><th><span class="sr">Action</span></th></tr></thead><tbody id="cq2"></tbody></table>
+</section>
+<section class="box" aria-labelledby="hFn">
+<h2 id="hFn">Drop-off funnel</h2><p class="sub">Where calls stop moving forward</p>
+<div class="fn" id="fn"></div>
+</section>
+</div>
+</div>
+</div>
 <p class="note">Sample data for the design.</p>
 </div>
 </div>
@@ -242,6 +349,51 @@ button{cursor:pointer}
   $('cq').innerHTML = CQ.map(a => '<tr><td><div class="ag"><span class="av" aria-hidden="true">' + ini(a[0]) + '</span><div><b>' + a[0] + '</b><small>' + a[1] + '</small></div></div></td><td class="n">' + a[2] + '</td><td class="n"><span class="scr">' + a[3] + '</span></td><td class="n"><a class="view" href="call-history.html" aria-label="View calls for ' + a[0] + '">View calls<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td></tr>').join('');
 
   document.querySelectorAll('#period button').forEach(b => b.addEventListener('click', () => document.querySelectorAll('#period button').forEach(x => x.setAttribute('aria-pressed', x === b))));
+
+  if (role === 'manager' || role === 'lead') {
+    $('today2').textContent = $('today').textContent; $('hi2').textContent = $('hi').textContent;
+    document.getElementById('adminView').remove();
+    $('supView').hidden = false;
+    const AG = [
+      ['Grace.B B', 'Ehab Team', 0, 0, 0, 0, 0, 0, null], ['Simon G', 'Ehab Team', 0, 0, 0, 0, 0, 0, null], ['Abra O', 'Ehab Team', 18, 80, 0, 0, 2, 0, null], ['James James', 'Ehab Team', 16, 358, 2, 0, 11, 0, null],
+      ['Raj.Ve ve', 'Ehab Team', 0, 0, 0, 0, 0, 0, null], ['Angel', 'Ehab Team', 19, 391, 1, 0, 8, 0, null], ['Jerry Young', 'Ehab Team', 22, 306, 0, 0, 3, 0, null], ['Samir ib', 'Ehab Team', 41, 112, 3, 1, 2, 450, [1, 2]],
+      ['Haidar Al', 'Ehab Team', 38, 96, 2, 0, 4, 0, [0, 2]], ['Amir Ab', 'Ehab Team', 29, 140, 1, 0, 5, 0, null], ['Fatima Ta', 'Ehab Team', 47, 88, 4, 1, 1, 300, [1, 1]], ['Reham Kh', 'Ehab Team', 26, 75, 1, 0, 3, 0, null],
+      ['David Wilson', 'Diab Team', 19, 422, 1, 0, 6, 0, null], ['Feras EL', 'Diab Team', 32, 2, 1, 0, 1, 0, null], ['Britney', 'Diab Team', 24, 413, 1, 0, 11, 0, null], ['Khaled A', 'Diab Team', 35, 120, 2, 0, 3, 0, [0, 3]],
+      ['Khadhir Mo', 'Diab Team', 21, 99, 0, 0, 4, 0, null], ['Musa Ha', 'Diab Team', 27, 64, 1, 0, 2, 0, null], ['Esra K', 'Diab Team', 1, 7, 0, 0, 2, 0, null], ['Jay S', 'Diab Team', 44, 31, 2, 0, 1, 0, null]
+    ].filter(a => naraScope.canTeam(a[1]));
+    const calls = AG.reduce((t, a) => t + a[3], 0), scored = AG.filter(a => a[3] > 0);
+    $('manage').textContent = 'Managing ' + AG.length + ' agents in ' + naraScope.teams.join(' and ') + ' with ' + calls.toLocaleString('en-US') + ' calls in this period.';
+    $('sCalls').textContent = calls.toLocaleString('en-US');
+    $('sAvg').textContent = Math.round(scored.reduce((t, a) => t + a[2], 0) / scored.length);
+    const on = AG.filter(a => a[8] && a[8][0] >= a[8][1]).length, wt = AG.filter(a => a[8]).length;
+    $('sOn').textContent = on; $('sOnOf').textContent = 'of ' + wt + ' with targets';
+    const LIVE = [['SI', 'Samir ib', '818314', 'Ehab Team', '1019', 8, 'normal', ''], ['HA', 'Haidar Al', '818381', 'Ehab Team', '1026', 40, 'normal', ''], ['KA', 'Khaled A', '818956', 'Diab Team', '1251', 148, 'high', 'Agent stuck in the opening stage for 2 min'], ['AA', 'Amir Ab', '816418', 'Ehab Team', '1021', 412, 'high', 'Agent talking for 91 s without letting the client speak']].filter(c => naraScope.canTeam(c[3]));
+    $('sAl').textContent = LIVE.filter(c => c[7]).length;
+    $('mCnt').textContent = LIVE.length; $('lcEmpty').hidden = LIVE.length > 0;
+    const tf = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    $('lcs').innerHTML = LIVE.map(c => '<a class="lc ' + c[6] + '" href="active-call.html?id=' + c[2] + '"><div class="r"><span class="av" aria-hidden="true">' + c[0] + '</span><div><b>' + c[1] + '</b><small>' + c[3] + ' · Ext ' + c[4] + '</small></div><span class="tm" data-s="' + c[5] + '">' + tf(c[5]) + '</span></div>' + (c[7] ? '<div class="al">' + c[7] + '</div>' : '<div class="ok">No alerts on this call</div>') + '</a>').join('');
+    setInterval(() => document.querySelectorAll('.lc .tm').forEach(t => { const v = +t.dataset.s + 1; t.dataset.s = v; t.textContent = tf(v); }), 1000);
+    const scol = v => v >= 40 ? '#15803D' : v >= 25 ? '#B45309' : '#B42318';
+    const chip = (n, l, bg, fg) => '<span class="chip' + (n ? '' : ' z') + '" style="background:' + bg + ';color:' + fg + '">' + n + ' ' + l + '</span>';
+    let pg = 0; const PER = 10, sorted = AG.slice().sort((a, b) => b[3] - a[3]);
+    const drawPerf = () => {
+      const cur = sorted.slice(pg * PER, pg * PER + PER);
+      $('perf').innerHTML = cur.map(a => '<tr><td><div class="ag"><span class="av" aria-hidden="true">' + ini(a[0]) + '</span><div><b>' + a[0] + '</b><small>' + a[1] + '</small></div></div></td>' +
+        '<td class="sc" style="color:' + (a[3] ? scol(a[2]) : '#94A3B8') + '">' + (a[3] ? a[2] : '—') + '</td><td class="num">' + a[3] + '</td>' +
+        '<td><div class="chips">' + chip(a[4], 'Interested', '#E6F2F8', '#0B5E86') + chip(a[5], 'Deposit', '#E3F5EA', '#166534') + chip(a[6], 'Bad', '#FDE8E8', '#B42318') + '</div></td>' +
+        '<td class="num" style="font-weight:600;color:' + (a[7] ? '#15803D' : '#94A3B8') + '">$' + a[7].toLocaleString('en-US') + '</td>' +
+        '<td>' + (a[8] ? '<div class="tp"><span class="tr"><i style="width:' + Math.min(100, a[8][0] / a[8][1] * 100) + '%;background:' + (a[8][0] >= a[8][1] ? '#16A34A' : '#0B6E99') + '"></i></span><small>' + a[8][0] + ' / ' + a[8][1] + ' deposits</small></div>' : '<span class="none">No daily target assigned</span>') + '</td></tr>').join('');
+      const pages = Math.ceil(sorted.length / PER);
+      $('pfR').textContent = (pg * PER + 1) + '–' + (pg * PER + cur.length) + ' of ' + sorted.length;
+      $('pPrev').disabled = pg === 0; $('pNext').disabled = pg >= pages - 1;
+    };
+    $('pPrev').addEventListener('click', () => { pg--; drawPerf(); }); $('pNext').addEventListener('click', () => { pg++; drawPerf(); });
+    drawPerf();
+    document.querySelectorAll('#tgt button,#period2 button').forEach(b => b.addEventListener('click', () => b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b))));
+    $('cq2').innerHTML = AG.filter(a => a[3] > 0).sort((a, b) => a[2] - b[2]).slice(0, 5).map(a => '<tr><td><div class="ag"><span class="av" aria-hidden="true">' + ini(a[0]) + '</span><div><b>' + a[0] + '</b><small>' + a[1] + '</small></div></div></td><td class="n">' + a[3] + '</td><td class="n"><span class="scr">' + a[2] + '</span></td><td class="n"><a class="view" href="call-history.html" aria-label="View calls for ' + a[0] + '">View<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></td></tr>').join('');
+    const F = [['Connected', calls, '#0B6E99'], ['Pitched', Math.round(calls * 0.03), '#0B6E99'], ['Objection phase', Math.round(calls * 0.0033), '#E8A20C'], ['Deposited', AG.reduce((t, a) => t + a[5], 0), '#16A34A']];
+    $('fn').innerHTML = F.map((f, i) => (i ? '<span class="drop">↓ ' + (F[i - 1][1] ? Math.round((1 - f[1] / F[i - 1][1]) * 100) : 0) + '% drop</span>' : '') + '<div class="fs"><div class="t"><span>' + f[0] + '</span><b style="color:' + f[2] + '">' + f[1].toLocaleString('en-US') + '</b></div><span class="tr"><i style="width:' + (calls ? f[1] / calls * 100 : 0) + '%;background:' + f[2] + '"></i></span></div>').join('');
+  } else { $('supView').remove(); }
   if (role === 'agent') location.replace('live-calls.html');
 })();
 </script>
